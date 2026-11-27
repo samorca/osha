@@ -1,7 +1,7 @@
 image:
-  repository: otgh
-  tag: dev
-  pullPolicy: IfNotPresent
+  repository: docker.io/samorca/osha-otgh
+  tag: latest
+  pullPolicy: Never
 
 replicaCount: 1
 

@@ -20,7 +20,7 @@ spec:
       containers:
         - name: otgh
 
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Never
 
           resources:
             requests:

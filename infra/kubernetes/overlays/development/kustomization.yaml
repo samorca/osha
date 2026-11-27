@@ -39,8 +39,8 @@ labels:
 
 images:
   - name: osha
-    newName: osha
-    newTag: dev
+    newName: docker.io/samorca/osha
+    newTag: latest
 
 
 # -------------------------------------------------------------------
@@ -116,6 +116,10 @@ patches:
         value: 1
 
       - op: replace
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: Never
+
+      - op: replace
         path: /spec/template/spec/containers/0/resources/requests/cpu
         value: "100m"
 
@@ -148,6 +152,10 @@ patches:
         value: 1
 
       - op: replace
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: Never
+
+      - op: replace
         path: /spec/template/spec/containers/0/resources/requests/cpu
         value: "100m"
 
@@ -178,6 +186,10 @@ patches:
       - op: replace
         path: /spec/replicas
         value: 1
+
+      - op: replace
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: Never
 
       - op: replace
         path: /spec/template/spec/containers/0/resources/requests/cpu

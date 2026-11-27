@@ -19,7 +19,7 @@ service:
   port: 8082
 
 osha:
-  endpoint: http://osha-api.osha-system.svc.cluster.local:8088/api/v1/otgh/batches
+  endpoint: http://osha-api.osha.svc.cluster.local:8088/api/v1/otgh/batches
 
 # -----------------------------------------------------------------------------
 # Container image
@@ -246,7 +246,7 @@ networkPolicy:
       - from:
           - namespaceSelector:
               matchLabels:
-                kubernetes.io/metadata.name: osha-system
+                kubernetes.io/metadata.name: osha
         ports:
           - protocol: TCP
             port: 8082

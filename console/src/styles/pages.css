@@ -1,0 +1,487 @@
+/* =========================================================
+   OSHA Console
+   Shared Page Styles
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   Page Workspace
+   --------------------------------------------------------- */
+
+.console-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Page Navigation
+   --------------------------------------------------------- */
+
+.page-navigation {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: var(--space-1);
+
+  margin-bottom: var(--space-5);
+  padding:
+    var(--space-1);
+
+  overflow-x: auto;
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+
+  scrollbar-width: none;
+}
+
+.page-navigation::-webkit-scrollbar {
+  display: none;
+}
+
+
+.page-navigation__link {
+  display: inline-flex;
+  align-items: center;
+
+  flex: 0 0 auto;
+
+  min-height: 2rem;
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-medium);
+
+  white-space: nowrap;
+
+  transition:
+    color
+      var(--duration-fast)
+      var(--ease-standard),
+    background-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.page-navigation__link:hover {
+  color:
+    var(--color-text-primary);
+
+  background:
+    var(--color-surface-hover);
+}
+
+
+.page-navigation__link--active {
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.09);
+}
+
+
+/* ---------------------------------------------------------
+   Page Toolbar
+   --------------------------------------------------------- */
+
+.page-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  width: 100%;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-4);
+}
+
+
+.page-toolbar__left,
+.page-toolbar__right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2);
+}
+
+
+/* ---------------------------------------------------------
+   Page Filters
+   --------------------------------------------------------- */
+
+.page-filters {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+
+  width: 100%;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-4);
+
+  margin-bottom:
+    var(--space-5);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+/* ---------------------------------------------------------
+   Page Summary Grid
+   --------------------------------------------------------- */
+
+.page-summary-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  width: 100%;
+
+  gap:
+    var(--space-4);
+}
+
+
+/* ---------------------------------------------------------
+   Workspace Grid
+   --------------------------------------------------------- */
+
+.workspace-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  width: 100%;
+
+  gap:
+    var(--space-4);
+}
+
+
+.workspace-card {
+  display: flex;
+  align-items: flex-start;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-4);
+
+  color:
+    inherit;
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+
+  box-shadow:
+    var(--shadow-xs);
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard),
+    box-shadow
+      var(--duration-fast)
+      var(--ease-standard),
+    transform
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.workspace-card:hover {
+  background:
+    var(--color-surface-secondary);
+
+  border-color:
+    var(--color-border-strong);
+
+  box-shadow:
+    var(--shadow-sm);
+
+  transform:
+    translateY(-1px);
+}
+
+
+.workspace-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 2.5rem;
+  height: 2.5rem;
+
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.08);
+
+  border:
+    1px solid
+    rgba(6, 182, 212, 0.14);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.workspace-card__content {
+  flex: 1;
+
+  min-width: 0;
+}
+
+
+.workspace-card__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap:
+    var(--space-2);
+}
+
+
+.workspace-card__title {
+  margin: 0;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.workspace-card__description {
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+.workspace-card__chevron {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-text-muted);
+
+  transition:
+    color
+      var(--duration-fast)
+      var(--ease-standard),
+    transform
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.workspace-card:hover
+.workspace-card__chevron {
+  color:
+    var(--color-brand-400);
+
+  transform:
+    translateX(2px);
+}
+
+
+/* ---------------------------------------------------------
+   Page Two Column Layout
+   --------------------------------------------------------- */
+
+.page-split {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(20rem, 1fr);
+
+  gap:
+    var(--space-4);
+}
+
+
+.page-split--equal {
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+}
+
+
+/* ---------------------------------------------------------
+   Page Technical Value
+   --------------------------------------------------------- */
+
+.page-technical-value {
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+/* ---------------------------------------------------------
+   Page Placeholder
+   --------------------------------------------------------- */
+
+.page-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  min-height: 18rem;
+
+  width: 100%;
+
+  padding:
+    var(--space-8);
+
+  color:
+    var(--color-text-tertiary);
+
+  text-align: center;
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 1200px) {
+  .page-summary-grid,
+  .workspace-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .page-split {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+
+@media (max-width: 600px) {
+  .page-summary-grid,
+  .workspace-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .page-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .page-toolbar__left,
+  .page-toolbar__right {
+    width: 100%;
+  }
+
+  .page-filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Reduced Motion
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-card,
+  .workspace-card__chevron,
+  .page-navigation__link {
+    transition: none;
+  }
+
+  .workspace-card:hover,
+  .workspace-card:hover
+  .workspace-card__chevron {
+    transform: none;
+  }
+}

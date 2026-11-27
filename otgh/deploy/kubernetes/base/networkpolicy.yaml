@@ -18,7 +18,7 @@ spec:
     - from:
         - namespaceSelector:
             matchLabels:
-              kubernetes.io/metadata.name: osha-system
+              kubernetes.io/metadata.name: osha
       ports:
         - protocol: TCP
           port: 8082

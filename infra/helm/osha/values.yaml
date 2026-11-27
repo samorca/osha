@@ -105,6 +105,16 @@ database:
 
 
 # ----------------------------------------------------------------
+# OTGH ingestion authentication
+# ----------------------------------------------------------------
+
+otgh:
+  ingestToken:
+    existingSecret: osha-otgh-credentials
+    secretKey: OSHA_OTGH_INGEST_TOKEN
+
+
+# ----------------------------------------------------------------
 # Capacity forecasting
 # ----------------------------------------------------------------
 

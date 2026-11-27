@@ -1,0 +1,434 @@
+/* =========================================================
+   OSHA Console
+   Resource Health
+   ========================================================= */
+
+.resource-health {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Summary
+   --------------------------------------------------------- */
+
+.resource-health__summary {
+  display: flex;
+  align-items: center;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-4);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.resource-health__summary-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 2.5rem;
+  height: 2.5rem;
+
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.08);
+
+  border:
+    1px solid
+    rgba(6, 182, 212, 0.14);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.resource-health__summary-content {
+  min-width: 0;
+}
+
+
+.resource-health__summary-value {
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-2xl);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+
+  line-height: 1;
+}
+
+
+.resource-health__summary-label {
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+/* ---------------------------------------------------------
+   Health Items
+   --------------------------------------------------------- */
+
+.resource-health__items {
+  display: grid;
+
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.resource-health__item {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.resource-health__item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 2rem;
+  height: 2rem;
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.resource-health__item-content {
+  min-width: 0;
+}
+
+
+.resource-health__item-value {
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-lg);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+
+  line-height: 1;
+}
+
+
+.resource-health__item-label {
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* ---------------------------------------------------------
+   Healthy
+   --------------------------------------------------------- */
+
+.resource-health__item--healthy
+.resource-health__item-icon {
+  color:
+    var(--color-success);
+
+  background:
+    var(--color-success-soft);
+}
+
+
+/* ---------------------------------------------------------
+   Warning
+   --------------------------------------------------------- */
+
+.resource-health__item--warning
+.resource-health__item-icon {
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-warning-soft);
+}
+
+
+/* ---------------------------------------------------------
+   Critical
+   --------------------------------------------------------- */
+
+.resource-health__item--critical
+.resource-health__item-icon {
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+}
+
+
+/* ---------------------------------------------------------
+   Offline
+   --------------------------------------------------------- */
+
+.resource-health__item--offline
+.resource-health__item-icon {
+  color:
+    var(--color-offline);
+
+  background:
+    var(--color-unknown-soft);
+}
+
+
+/* ---------------------------------------------------------
+   Unknown
+   --------------------------------------------------------- */
+
+.resource-health__item--unknown
+.resource-health__item-icon {
+  color:
+    var(--color-unknown);
+
+  background:
+    var(--color-unknown-soft);
+}
+
+
+/* ---------------------------------------------------------
+   Distribution
+   --------------------------------------------------------- */
+
+.resource-health__distribution {
+  margin-top:
+    var(--space-5);
+
+  padding-top:
+    var(--space-4);
+
+  border-top:
+    1px solid
+    var(--color-border-subtle);
+}
+
+
+.resource-health__no-data {
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  text-align: center;
+}
+
+
+/* ---------------------------------------------------------
+   Compact
+   --------------------------------------------------------- */
+
+.resource-health--compact
+.resource-health__items {
+  grid-template-columns:
+    repeat(5, minmax(6rem, 1fr));
+}
+
+
+.resource-health--compact
+.resource-health__summary {
+  margin-bottom:
+    var(--space-3);
+}
+
+
+/* ---------------------------------------------------------
+   Loading
+   --------------------------------------------------------- */
+
+.resource-health__summary-skeleton,
+.resource-health__item-skeleton,
+.resource-health__distribution-skeleton {
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.resource-health__summary-skeleton {
+  width: 4rem;
+  height: 1.6rem;
+}
+
+
+.resource-health__item-skeleton {
+  width: 2.25rem;
+  height: 1rem;
+}
+
+
+.resource-health__distribution-skeleton {
+  width: 100%;
+  height: 13.75rem;
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.resource-health__summary-skeleton::after,
+.resource-health__item-skeleton::after,
+.resource-health__distribution-skeleton::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    resource-health-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes resource-health-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .resource-health__items {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 700px) {
+  .resource-health__items,
+  .resource-health--compact
+  .resource-health__items {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 450px) {
+  .resource-health__items,
+  .resource-health--compact
+  .resource-health__items {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .resource-health__summary-value {
+    font-size:
+      var(--font-size-xl);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Reduced Motion
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .resource-health__summary-skeleton::after,
+  .resource-health__item-skeleton::after,
+  .resource-health__distribution-skeleton::after {
+    animation: none;
+  }
+}

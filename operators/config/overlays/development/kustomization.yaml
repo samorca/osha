@@ -8,8 +8,8 @@ resources:
 
 images:
   - name: controller
-    newName: osha-operator
-    newTag: dev
+    newName: docker.io/samorca/osha-operator
+    newTag: latest
 
 patches:
   - path: manager_patch.yaml

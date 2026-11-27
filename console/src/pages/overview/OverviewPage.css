@@ -1,0 +1,43 @@
+/* =========================================================
+   OSHA Console
+   Overview Page
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   Intelligence Grid
+   --------------------------------------------------------- */
+
+.overview-intelligence-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.overview-intelligence-grid
+.dashboard-status-card {
+  min-height: 9rem;
+}
+
+
+.overview-intelligence-grid
+.ui-card__header-icon {
+  display: none;
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 1200px) {
+  .overview-intelligence-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}

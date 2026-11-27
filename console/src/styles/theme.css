@@ -1,0 +1,646 @@
+@import "./variables.css";
+
+/* =========================================================
+   OSHA Console
+   Semantic Theme
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   Application Theme
+   --------------------------------------------------------- */
+
+.osha-theme {
+  color-scheme: dark;
+
+  background: var(--color-background);
+  color: var(--color-text-primary);
+
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-normal);
+
+  min-height: 100vh;
+}
+
+
+/* ---------------------------------------------------------
+   Surfaces
+   --------------------------------------------------------- */
+
+.surface {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.surface-secondary {
+  background: var(--color-surface-secondary);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.surface-elevated {
+  background: var(--color-surface-tertiary);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.surface-interactive {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+
+  transition:
+    background-color var(--duration-normal) var(--ease-standard),
+    border-color var(--duration-normal) var(--ease-standard);
+}
+
+.surface-interactive:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border-strong);
+}
+
+
+/* ---------------------------------------------------------
+   Panels
+   --------------------------------------------------------- */
+
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: var(--panel-header-height);
+  padding: var(--space-3) var(--space-4);
+
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.panel-title {
+  margin: 0;
+
+  color: var(--color-text-primary);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+
+  letter-spacing: 0.02em;
+}
+
+.panel-subtitle {
+  margin: var(--space-1) 0 0;
+
+  color: var(--color-text-tertiary);
+
+  font-size: var(--font-size-xs);
+}
+
+.panel-content {
+  padding: var(--space-4);
+}
+
+
+/* ---------------------------------------------------------
+   Text
+   --------------------------------------------------------- */
+
+.text-primary {
+  color: var(--color-text-primary);
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.text-tertiary {
+  color: var(--color-text-tertiary);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.text-success {
+  color: var(--color-success);
+}
+
+.text-info {
+  color: var(--color-info);
+}
+
+.text-warning {
+  color: var(--color-warning);
+}
+
+.text-critical {
+  color: var(--color-critical);
+}
+
+
+/* ---------------------------------------------------------
+   Operational Status
+   --------------------------------------------------------- */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  width: fit-content;
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.status::before {
+  display: block;
+
+  width: 0.5rem;
+  height: 0.5rem;
+
+  border-radius: var(--radius-full);
+
+  content: "";
+}
+
+.status-healthy {
+  color: var(--color-success);
+}
+
+.status-healthy::before {
+  background: var(--color-success);
+  box-shadow: 0 0 0 3px var(--color-success-soft);
+}
+
+.status-info {
+  color: var(--color-info);
+}
+
+.status-info::before {
+  background: var(--color-info);
+  box-shadow: 0 0 0 3px var(--color-info-soft);
+}
+
+.status-warning {
+  color: var(--color-warning);
+}
+
+.status-warning::before {
+  background: var(--color-warning);
+  box-shadow: 0 0 0 3px var(--color-warning-soft);
+}
+
+.status-critical {
+  color: var(--color-critical);
+}
+
+.status-critical::before {
+  background: var(--color-critical);
+  box-shadow: 0 0 0 3px var(--color-critical-soft);
+}
+
+.status-unknown {
+  color: var(--color-unknown);
+}
+
+.status-unknown::before {
+  background: var(--color-unknown);
+}
+
+.status-offline {
+  color: var(--color-offline);
+}
+
+.status-offline::before {
+  background: var(--color-offline);
+}
+
+
+/* ---------------------------------------------------------
+   Severity
+   --------------------------------------------------------- */
+
+.severity {
+  display: inline-flex;
+  align-items: center;
+
+  padding: var(--space-1) var(--space-2);
+
+  border-radius: var(--radius-sm);
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+
+  line-height: 1;
+}
+
+.severity-critical {
+  color: var(--severity-critical);
+  background: var(--color-critical-soft);
+  border: 1px solid var(--color-critical-border);
+}
+
+.severity-high {
+  color: var(--severity-high);
+  background: rgba(249, 115, 22, 0.12);
+  border: 1px solid rgba(249, 115, 22, 0.28);
+}
+
+.severity-medium {
+  color: var(--severity-medium);
+  background: var(--color-warning-soft);
+  border: 1px solid var(--color-warning-border);
+}
+
+.severity-low {
+  color: var(--severity-low);
+  background: var(--color-info-soft);
+  border: 1px solid var(--color-info-border);
+}
+
+.severity-info {
+  color: var(--severity-info);
+  background: var(--color-unknown-soft);
+  border: 1px solid rgba(100, 116, 139, 0.24);
+}
+
+
+/* ---------------------------------------------------------
+   Health Indicators
+   --------------------------------------------------------- */
+
+.health {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: var(--radius-full);
+
+  font-weight: var(--font-weight-semibold);
+}
+
+.health-good {
+  color: var(--color-success);
+}
+
+.health-degraded {
+  color: var(--color-warning);
+}
+
+.health-critical {
+  color: var(--color-critical);
+}
+
+.health-unknown {
+  color: var(--color-unknown);
+}
+
+
+/* ---------------------------------------------------------
+   Metric Values
+   --------------------------------------------------------- */
+
+.metric-value {
+  color: var(--color-text-primary);
+
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.metric-unit {
+  margin-left: var(--space-1);
+
+  color: var(--color-text-tertiary);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-normal);
+}
+
+.metric-label {
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.metric-normal {
+  color: var(--metric-normal);
+}
+
+.metric-warning {
+  color: var(--metric-warning);
+}
+
+.metric-critical {
+  color: var(--metric-critical);
+}
+
+.metric-unknown {
+  color: var(--metric-unknown);
+}
+
+
+/* ---------------------------------------------------------
+   Operational State Cards
+   --------------------------------------------------------- */
+
+.state-card {
+  padding: var(--space-4);
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.state-card-success {
+  background:
+    linear-gradient(
+      180deg,
+      var(--color-success-soft),
+      transparent 70%
+    ),
+    var(--color-surface);
+
+  border-color: var(--color-success-border);
+}
+
+.state-card-warning {
+  background:
+    linear-gradient(
+      180deg,
+      var(--color-warning-soft),
+      transparent 70%
+    ),
+    var(--color-surface);
+
+  border-color: var(--color-warning-border);
+}
+
+.state-card-critical {
+  background:
+    linear-gradient(
+      180deg,
+      var(--color-critical-soft),
+      transparent 70%
+    ),
+    var(--color-surface);
+
+  border-color: var(--color-critical-border);
+}
+
+
+/* ---------------------------------------------------------
+   Badges
+   --------------------------------------------------------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+
+  padding: var(--space-1) var(--space-2);
+
+  color: var(--color-text-secondary);
+  background: var(--color-surface-secondary);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+
+  line-height: 1.25;
+}
+
+.badge-brand {
+  color: var(--color-brand-300);
+  background: rgba(6, 182, 212, 0.1);
+
+  border-color: rgba(6, 182, 212, 0.24);
+}
+
+.badge-success {
+  color: var(--color-success);
+  background: var(--color-success-soft);
+
+  border-color: var(--color-success-border);
+}
+
+.badge-warning {
+  color: var(--color-warning);
+  background: var(--color-warning-soft);
+
+  border-color: var(--color-warning-border);
+}
+
+.badge-critical {
+  color: var(--color-critical);
+  background: var(--color-critical-soft);
+
+  border-color: var(--color-critical-border);
+}
+
+
+/* ---------------------------------------------------------
+   Infrastructure Resource Indicators
+   --------------------------------------------------------- */
+
+.resource-linux {
+  color: var(--color-resource-linux);
+}
+
+.resource-kubernetes {
+  color: var(--color-resource-kubernetes);
+}
+
+.resource-container {
+  color: var(--color-resource-container);
+}
+
+.resource-storage {
+  color: var(--color-resource-storage);
+}
+
+.resource-network {
+  color: var(--color-resource-network);
+}
+
+.resource-database {
+  color: var(--color-resource-database);
+}
+
+.resource-cloud {
+  color: var(--color-resource-cloud);
+}
+
+.resource-gpu {
+  color: var(--color-resource-gpu);
+}
+
+
+/* ---------------------------------------------------------
+   Links
+   --------------------------------------------------------- */
+
+.link {
+  color: var(--color-link);
+
+  text-decoration: none;
+
+  transition:
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.link:hover {
+  color: var(--color-link-hover);
+}
+
+
+/* ---------------------------------------------------------
+   Focus
+   --------------------------------------------------------- */
+
+.focusable:focus {
+  outline: none;
+}
+
+.focusable:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+
+/* ---------------------------------------------------------
+   Selection
+   --------------------------------------------------------- */
+
+::selection {
+  color: var(--color-text-primary);
+  background: rgba(6, 182, 212, 0.3);
+}
+
+
+/* ---------------------------------------------------------
+   Code / Technical Values
+   --------------------------------------------------------- */
+
+.code,
+.monospace {
+  font-family: var(--font-family-mono);
+
+  font-variant-numeric: tabular-nums;
+}
+
+.code {
+  padding: 0.125rem 0.375rem;
+
+  color: var(--color-brand-300);
+  background: var(--color-background-secondary);
+
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+
+  font-size: 0.9em;
+}
+
+
+/* ---------------------------------------------------------
+   Live Indicator
+   --------------------------------------------------------- */
+
+.live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  color: var(--color-success);
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+
+  letter-spacing: 0.04em;
+}
+
+.live-indicator::before {
+  width: 0.5rem;
+  height: 0.5rem;
+
+  background: var(--color-success);
+  border-radius: var(--radius-full);
+
+  content: "";
+
+  box-shadow:
+    0 0 0 3px var(--color-success-soft);
+}
+
+
+/* ---------------------------------------------------------
+   Empty / Inactive State
+   --------------------------------------------------------- */
+
+.inactive {
+  color: var(--color-text-muted);
+
+  opacity: 0.7;
+}
+
+.disabled {
+  cursor: not-allowed;
+
+  color: var(--color-text-disabled);
+
+  opacity: 0.6;
+}
+
+
+/* ---------------------------------------------------------
+   Dividers
+   --------------------------------------------------------- */
+
+.divider {
+  width: 100%;
+  height: 1px;
+
+  margin: var(--space-4) 0;
+
+  background: var(--color-border-subtle);
+  border: 0;
+}
+
+.divider-vertical {
+  width: 1px;
+  height: 100%;
+
+  margin: 0 var(--space-4);
+
+  background: var(--color-border-subtle);
+}
+
+
+/* ---------------------------------------------------------
+   Reduced Motion
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

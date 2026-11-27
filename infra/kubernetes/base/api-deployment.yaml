@@ -122,6 +122,13 @@ spec:
           # ---------------------------------------------------------
 
           env:
+            - name: OSHA_OTGH_INGEST_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: osha-otgh-credentials
+                  key: OSHA_OTGH_INGEST_TOKEN
+                  optional: true
+
             - name: OSHA_KUBERNETES_NAMESPACE
 
               valueFrom:

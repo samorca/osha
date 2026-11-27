@@ -5,9 +5,9 @@ global:
   dryRun: true
 
   image:
-    repository: osha
-    tag: dev
-    pullPolicy: IfNotPresent
+    repository: docker.io/samorca/osha
+    tag: latest
+    pullPolicy: Never
 
 
 config:

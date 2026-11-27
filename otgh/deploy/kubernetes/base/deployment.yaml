@@ -77,7 +77,7 @@ spec:
               value: ":8082"
 
             - name: OTGH_OSHA_ENDPOINT
-              value: http://osha-api.osha-system.svc.cluster.local:8088/api/v1/otgh/batches
+              value: http://osha-api.osha.svc.cluster.local:8088/api/v1/otgh/batches
 
             - name: OTGH_INGEST_TOKEN
               valueFrom:
@@ -208,13 +208,6 @@ spec:
                 secretKeyRef:
                   name: otgh-secrets
                   key: OTGH_WEBHOOK_SIGNING_KEY_ID
-                  optional: true
-
-            - name: OTGH_OBJECTSTORE_KMS_KEY_ID
-              valueFrom:
-                secretKeyRef:
-                  name: otgh-secrets
-                  key: OTGH_OBJECTSTORE_KMS_KEY_ID
                   optional: true
 
             - name: OTGH_OBJECTSTORE_KMS_KEY_ID

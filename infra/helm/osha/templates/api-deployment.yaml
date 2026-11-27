@@ -200,6 +200,18 @@ spec:
                   name: {{ .Values.database.existingSecret | quote }}
                   key: {{ .Values.database.passwordKey | quote }}
 
+            {{- with .Values.otgh }}
+            {{- with .ingestToken }}
+            - name: OSHA_OTGH_INGEST_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .existingSecret | quote }}
+                  key: {{ .secretKey | quote }}
+                  optional: true
+            {{- end }}
+            {{- end }}
+
+
             - name: OSHA_KUBERNETES_NAMESPACE
 
               valueFrom:

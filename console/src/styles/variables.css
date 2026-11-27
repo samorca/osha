@@ -1,0 +1,340 @@
+:root {
+  /* =========================================================
+     OSHA Console
+     Global Design Tokens
+     ========================================================= */
+
+  /* ---------------------------------------------------------
+     Brand
+     --------------------------------------------------------- */
+
+  --color-brand-50: #ecfeff;
+  --color-brand-100: #cffafe;
+  --color-brand-200: #a5f3fc;
+  --color-brand-300: #67e8f9;
+  --color-brand-400: #22d3ee;
+  --color-brand-500: #06b6d4;
+  --color-brand-600: #0891b2;
+  --color-brand-700: #0e7490;
+  --color-brand-800: #155e75;
+  --color-brand-900: #164e63;
+
+  --color-primary: var(--color-brand-500);
+  --color-primary-hover: var(--color-brand-400);
+  --color-primary-active: var(--color-brand-600);
+
+
+  /* ---------------------------------------------------------
+     Backgrounds
+     --------------------------------------------------------- */
+
+  --color-background: #080c12;
+  --color-background-secondary: #0b1118;
+
+  --color-surface: #0f1720;
+  --color-surface-secondary: #131d27;
+  --color-surface-tertiary: #18232f;
+
+  --color-surface-hover: #1b2835;
+  --color-surface-active: #223140;
+  --color-surface-selected: #102d38;
+
+  --color-overlay: rgba(0, 0, 0, 0.68);
+
+
+  /* ---------------------------------------------------------
+     Text
+     --------------------------------------------------------- */
+
+  --color-text-primary: #f3f6f9;
+  --color-text-secondary: #aeb9c5;
+  --color-text-tertiary: #778493;
+  --color-text-muted: #5d6976;
+  --color-text-disabled: #46515d;
+  --color-text-inverse: #081018;
+
+  --color-link: #22d3ee;
+  --color-link-hover: #67e8f9;
+
+
+  /* ---------------------------------------------------------
+     Borders
+     --------------------------------------------------------- */
+
+  --color-border: #22303d;
+  --color-border-subtle: #192530;
+  --color-border-strong: #344453;
+  --color-border-focus: var(--color-brand-500);
+
+
+  /* ---------------------------------------------------------
+     Operational Status
+     --------------------------------------------------------- */
+
+  --color-success: #22c55e;
+  --color-success-soft: rgba(34, 197, 94, 0.12);
+  --color-success-border: rgba(34, 197, 94, 0.28);
+
+  --color-info: #3b82f6;
+  --color-info-soft: rgba(59, 130, 246, 0.12);
+  --color-info-border: rgba(59, 130, 246, 0.28);
+
+  --color-warning: #f59e0b;
+  --color-warning-soft: rgba(245, 158, 11, 0.12);
+  --color-warning-border: rgba(245, 158, 11, 0.28);
+
+  --color-critical: #ef4444;
+  --color-critical-soft: rgba(239, 68, 68, 0.12);
+  --color-critical-border: rgba(239, 68, 68, 0.28);
+
+  --color-unknown: #64748b;
+  --color-unknown-soft: rgba(100, 116, 139, 0.12);
+
+  --color-offline: #475569;
+
+
+  /* ---------------------------------------------------------
+     Severity
+     --------------------------------------------------------- */
+
+  --severity-critical: #ef4444;
+  --severity-high: #f97316;
+  --severity-medium: #f59e0b;
+  --severity-low: #3b82f6;
+  --severity-info: #64748b;
+
+
+  /* ---------------------------------------------------------
+     Infrastructure Resource Colors
+     --------------------------------------------------------- */
+
+  --color-resource-linux: #f59e0b;
+  --color-resource-kubernetes: #326ce5;
+  --color-resource-container: #2496ed;
+  --color-resource-storage: #8b5cf6;
+  --color-resource-network: #06b6d4;
+  --color-resource-database: #6366f1;
+  --color-resource-cloud: #38bdf8;
+  --color-resource-gpu: #76b900;
+
+
+  /* ---------------------------------------------------------
+     Charts
+     --------------------------------------------------------- */
+
+  --chart-primary: #22d3ee;
+  --chart-secondary: #3b82f6;
+  --chart-tertiary: #8b5cf6;
+
+  --chart-cpu: #22d3ee;
+  --chart-memory: #8b5cf6;
+  --chart-network: #3b82f6;
+  --chart-storage: #f59e0b;
+  --chart-gpu: #76b900;
+
+  --chart-grid: #1f2c38;
+  --chart-axis: #657380;
+  --chart-tooltip-bg: #111b25;
+  --chart-tooltip-border: #2c3b49;
+
+
+  /* ---------------------------------------------------------
+     Typography
+     --------------------------------------------------------- */
+
+  --font-family-sans:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  --font-family-mono:
+    "JetBrains Mono",
+    "Cascadia Code",
+    "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    monospace;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-md: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.7;
+
+
+  /* ---------------------------------------------------------
+     Spacing
+     --------------------------------------------------------- */
+
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+
+  /* ---------------------------------------------------------
+     Border Radius
+     --------------------------------------------------------- */
+
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+
+  /* ---------------------------------------------------------
+     Shadows
+     --------------------------------------------------------- */
+
+  --shadow-xs:
+    0 1px 2px rgba(0, 0, 0, 0.18);
+
+  --shadow-sm:
+    0 2px 6px rgba(0, 0, 0, 0.22);
+
+  --shadow-md:
+    0 8px 20px rgba(0, 0, 0, 0.24);
+
+  --shadow-lg:
+    0 16px 40px rgba(0, 0, 0, 0.30);
+
+  --shadow-focus:
+    0 0 0 3px rgba(6, 182, 212, 0.22);
+
+
+  /* ---------------------------------------------------------
+     Application Layout
+     --------------------------------------------------------- */
+
+  --sidebar-width: 16rem;
+  --sidebar-collapsed-width: 4.5rem;
+
+  --topbar-height: 4rem;
+
+  --content-max-width: 120rem;
+  --content-padding-x: 1.5rem;
+  --content-padding-y: 1.5rem;
+
+  --panel-header-height: 3rem;
+
+
+  /* ---------------------------------------------------------
+     Tables
+     --------------------------------------------------------- */
+
+  --table-header-bg: #101923;
+  --table-row-bg: transparent;
+  --table-row-hover: #15212c;
+  --table-row-selected: #102d38;
+  --table-border: var(--color-border-subtle);
+
+
+  /* ---------------------------------------------------------
+     Inputs
+     --------------------------------------------------------- */
+
+  --input-height-sm: 2rem;
+  --input-height-md: 2.5rem;
+  --input-height-lg: 3rem;
+
+  --input-background: #0c141d;
+  --input-border: var(--color-border);
+  --input-border-hover: var(--color-border-strong);
+  --input-border-focus: var(--color-brand-500);
+  --input-placeholder: var(--color-text-muted);
+
+
+  /* ---------------------------------------------------------
+     Z-index Layers
+     --------------------------------------------------------- */
+
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sidebar: 300;
+  --z-topbar: 400;
+  --z-overlay: 500;
+  --z-modal: 600;
+  --z-toast: 700;
+  --z-tooltip: 800;
+
+
+  /* ---------------------------------------------------------
+     Motion
+     --------------------------------------------------------- */
+
+  --duration-fast: 120ms;
+  --duration-normal: 180ms;
+  --duration-slow: 280ms;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+
+
+  /* ---------------------------------------------------------
+     Focus
+     --------------------------------------------------------- */
+
+  --focus-ring-color: rgba(34, 211, 238, 0.45);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+
+  /* ---------------------------------------------------------
+     Metric State
+     --------------------------------------------------------- */
+
+  --metric-normal: var(--color-success);
+  --metric-warning: var(--color-warning);
+  --metric-critical: var(--color-critical);
+  --metric-unknown: var(--color-unknown);
+
+
+  /* ---------------------------------------------------------
+     Topology
+     --------------------------------------------------------- */
+
+  --topology-node-bg: #111c26;
+  --topology-node-border: #2c3c4a;
+  --topology-node-selected: var(--color-brand-500);
+
+  --topology-edge: #526170;
+  --topology-edge-active: var(--color-brand-400);
+  --topology-edge-critical: var(--color-critical);
+
+
+  /* ---------------------------------------------------------
+     Scrollbars
+     --------------------------------------------------------- */
+
+  --scrollbar-track: #0b1118;
+  --scrollbar-thumb: #2b3946;
+  --scrollbar-thumb-hover: #3b4b59;
+}

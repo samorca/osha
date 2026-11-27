@@ -798,6 +798,8 @@ OTGH_CONFIG
 OTGH_NODE_ID
 OTGH_SPOOL_DIR
 OTGH_WORKERS
+OTGH_OSHA_ENDPOINT
+OTGH_OSHA_TOKEN
 ```
 
 Example:
@@ -1692,6 +1694,63 @@ Deleting the spool can therefore mean deleting recoverable pending delivery stat
 
 ---
 
+# Kubernetes and Helm Integration
+
+OTGH is deployed as a separate workload from OSHA. Its default destination
+targets the OSHA API Service in the `osha` namespace:
+
+```text
+http://osha-api.osha.svc.cluster.local:8088/api/v1/otgh/batches
+```
+
+For Helm, install the OSHA release as `osha` in namespace `osha`, then install
+the OTGH chart. Override `osha.endpoint` if the OSHA release or namespace is
+different:
+
+```bash
+helm upgrade --install osha infra/helm/osha \
+  --namespace osha --create-namespace
+
+helm upgrade --install otgh otgh/deploy/helm/otgh \
+  --namespace otgh --create-namespace \
+  --set namespace.create=false
+```
+
+For Kustomize, apply the OSHA and OTGH overlays separately:
+
+```bash
+kubectl apply -k infra/kubernetes/overlays/development
+kubectl apply -k otgh/deploy/kubernetes/overlays/development
+```
+
+From the repository root, build and load/publish the `otgh:dev` image before
+applying the development overlay:
+
+```bash
+docker build -t otgh:dev ./otgh
+```
+
+Production deployments should use the pinned image and environment overlays
+documented in the deployment configuration.
+
+The OTGH endpoint automatically configures its HTTP exporter and OSHA delivery
+route. The OSHA API accepts the batches at `/api/v1/otgh/batches`. To enable
+Bearer-token authentication, provision the same token into both namespaces:
+
+- OSHA namespace: Secret `osha-otgh-credentials`, key
+  `OSHA_OTGH_INGEST_TOKEN`.
+- OTGH namespace: Secret `otgh-secrets`, key `OTGH_OSHA_TOKEN`.
+
+The Kubernetes manifests and charts reference these secrets optionally, so
+they can also run without authentication. Production deployments should
+provision secrets through an external secret manager and enable matching
+tokens on both sides.
+
+OTGH exposes `/health/live` and `/health/ready` on its ingestion port; the
+provided Kubernetes probes use these endpoints.
+
+---
+
 # Docker Security
 
 The intended container posture includes:
@@ -1711,25 +1770,18 @@ Operational security should be reviewed against the real deployment environment 
 
 # Health and Readiness
 
-OTGH currently has exporter-level health capabilities for some transports, but the command application does not yet expose a dedicated operational HTTP server such as:
+The command application exposes an operational HTTP server on
+`OTGH_LISTEN_ADDR` (default `:8082`) with:
 
 ```text
-/healthz
-/readyz
-/metrics
+/health/live
+/health/ready
 ```
 
-Therefore a Docker/Kubernetes HTTP health check should not be configured against a nonexistent endpoint.
-
-A future operational server should expose separate:
-
-```text
-liveness
-readiness
-metrics
-```
-
-semantics.
+Liveness reports whether the HTTP server is running. Readiness reports
+`503 Service Unavailable` until the OTGH runtime has started. Metrics remain
+available through the runtime snapshot APIs; `/metrics` is not currently
+exposed by this server.
 
 ---
 

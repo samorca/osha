@@ -12,8 +12,8 @@ labels:
 
 images:
   - name: otgh
-    newName: otgh
-    newTag: dev
+    newName: docker.io/samorca/osha-otgh
+    newTag: latest
 
 patches:
   - path: deployment-patch.yaml
