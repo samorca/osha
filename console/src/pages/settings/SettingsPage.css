@@ -1,0 +1,705 @@
+/* =========================================================
+   OSHA Console
+   General Settings Page
+   ========================================================= */
+
+.settings-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.settings-page__header-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2);
+}
+
+
+.settings-page__header-status > span {
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* =========================================================
+   Native Form Controls
+   ========================================================= */
+
+/*
+ * SettingsField owns field structure while these page-level
+ * rules establish a consistent visual contract for native
+ * controls used by General Settings.
+ */
+
+.settings-page
+.settings-field__control
+> input:not([type="checkbox"]):not([type="radio"]),
+.settings-page
+.settings-field__control
+> select,
+.settings-page
+.settings-field__control
+> textarea {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  min-height:
+    var(--input-height-sm);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-primary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-md);
+
+  font-family:
+    inherit;
+
+  font-size:
+    var(--font-size-xs);
+
+  outline:
+    none;
+
+  transition:
+    color
+      var(--duration-fast)
+      var(--ease-standard),
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard),
+    box-shadow
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.settings-page
+.settings-field__control
+> textarea {
+  min-height:
+    6rem;
+
+  padding-top:
+    var(--space-2);
+
+  padding-bottom:
+    var(--space-2);
+
+  resize:
+    vertical;
+}
+
+
+.settings-page
+.settings-field__control
+> input::placeholder,
+.settings-page
+.settings-field__control
+> textarea::placeholder {
+  color:
+    var(--color-text-muted);
+}
+
+
+.settings-page
+.settings-field__control
+> input:not([type="checkbox"]):not([type="radio"]):focus,
+.settings-page
+.settings-field__control
+> select:focus,
+.settings-page
+.settings-field__control
+> textarea:focus {
+  border-color:
+    var(--color-brand-400);
+
+  box-shadow:
+    0
+    0
+    0
+    var(--focus-ring-width)
+    var(--focus-ring-color);
+}
+
+
+.settings-page
+.settings-field--error
+.settings-field__control
+> input:not([type="checkbox"]):not([type="radio"]),
+.settings-page
+.settings-field--error
+.settings-field__control
+> select,
+.settings-page
+.settings-field--error
+.settings-field__control
+> textarea {
+  border-color:
+    var(--color-critical-border);
+}
+
+
+.settings-page
+.settings-field--error
+.settings-field__control
+> input:not([type="checkbox"]):not([type="radio"]):focus,
+.settings-page
+.settings-field--error
+.settings-field__control
+> select:focus,
+.settings-page
+.settings-field--error
+.settings-field__control
+> textarea:focus {
+  border-color:
+    var(--color-critical);
+}
+
+
+/* =========================================================
+   Select
+   ========================================================= */
+
+.settings-page
+.settings-field__control
+> select {
+  cursor:
+    pointer;
+}
+
+
+.settings-page
+.settings-field__control
+> select:disabled,
+.settings-page
+.settings-field__control
+> input:disabled,
+.settings-page
+.settings-field__control
+> textarea:disabled {
+  opacity:
+    0.6;
+
+  cursor:
+    not-allowed;
+}
+
+
+/* =========================================================
+   Section Field Spacing
+   ========================================================= */
+
+.settings-page__section-fields {
+  margin-top:
+    var(--space-4);
+}
+
+
+/* =========================================================
+   Toggle
+   ========================================================= */
+
+.settings-page__toggle {
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  width:
+    fit-content;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  color:
+    var(--color-text-secondary);
+
+  cursor:
+    pointer;
+
+  user-select:
+    none;
+}
+
+
+.settings-page__toggle
+> input {
+  position:
+    absolute;
+
+  width:
+    1px;
+
+  height:
+    1px;
+
+  margin:
+    -1px;
+
+  padding:
+    0;
+
+  overflow:
+    hidden;
+
+  clip:
+    rect(0, 0, 0, 0);
+
+  white-space:
+    nowrap;
+
+  border:
+    0;
+}
+
+
+.settings-page__toggle
+> span {
+  position:
+    relative;
+
+  display:
+    inline-flex;
+
+  width:
+    2.25rem;
+
+  height:
+    1.25rem;
+
+  flex:
+    0 0 auto;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-full);
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.settings-page__toggle
+> span::after {
+  position:
+    absolute;
+
+  top:
+    50%;
+
+  left:
+    0.15rem;
+
+  width:
+    0.85rem;
+
+  height:
+    0.85rem;
+
+  content:
+    "";
+
+  background:
+    var(--color-text-muted);
+
+  border-radius:
+    var(--radius-full);
+
+  transform:
+    translateY(-50%);
+
+  transition:
+    left
+      var(--duration-fast)
+      var(--ease-standard),
+    background-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.settings-page__toggle
+> input:checked
++ span {
+  background:
+    rgba(6, 182, 212, 0.18);
+
+  border-color:
+    var(--color-brand-400);
+}
+
+
+.settings-page__toggle
+> input:checked
++ span::after {
+  left:
+    1.1rem;
+
+  background:
+    var(--color-brand-300);
+}
+
+
+.settings-page__toggle
+> input:focus-visible
++ span {
+  outline:
+    var(--focus-ring-width)
+    solid
+    var(--focus-ring-color);
+
+  outline-offset:
+    var(--focus-ring-offset);
+}
+
+
+.settings-page__toggle
+> input:disabled
++ span {
+  opacity:
+    0.55;
+}
+
+
+.settings-page__toggle
+> strong {
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+/* =========================================================
+   Current Draft Preview
+   ========================================================= */
+
+.settings-page__preview {
+  display:
+    grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.settings-page__preview
+> div {
+  display:
+    grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items:
+    center;
+
+  min-width:
+    0;
+
+  gap:
+    var(--space-1)
+    var(--space-2);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.settings-page__preview svg {
+  grid-row:
+    1 / 3;
+
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+.settings-page__preview
+> div:nth-child(2)
+svg,
+.settings-page__preview
+> div:nth-child(3)
+svg {
+  color:
+    var(--color-info);
+}
+
+
+.settings-page__preview
+> div:nth-child(4)
+svg,
+.settings-page__preview
+> div:nth-child(5)
+svg {
+  color:
+    var(--color-warning);
+}
+
+
+.settings-page__preview
+> div:nth-child(6)
+svg {
+  color:
+    var(--color-success);
+}
+
+
+.settings-page__preview span {
+  overflow:
+    hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.settings-page__preview strong {
+  overflow:
+    hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  text-transform:
+    capitalize;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Content Section Rhythm
+   ========================================================= */
+
+.settings-page
+.content-section
++ .content-section {
+  margin-top:
+    var(--space-5);
+}
+
+
+/* =========================================================
+   Sticky Save Bar
+   ========================================================= */
+
+.settings-page
+.settings-save-bar {
+  margin-top:
+    var(--space-5);
+}
+
+
+/* =========================================================
+   Hover
+   ========================================================= */
+
+@media (hover: hover) {
+  .settings-page__preview
+  > div:hover {
+    background:
+      var(--color-surface-hover);
+
+    border-color:
+      var(--color-border);
+  }
+
+
+  .settings-page__toggle:hover
+  > span {
+    border-color:
+      var(--color-brand-400);
+  }
+
+
+  .settings-page
+  .settings-field__control
+  > input:not([type="checkbox"]):not([type="radio"]):not(:disabled):hover,
+  .settings-page
+  .settings-field__control
+  > select:not(:disabled):hover,
+  .settings-page
+  .settings-field__control
+  > textarea:not(:disabled):hover {
+    border-color:
+      var(--color-text-muted);
+  }
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .settings-page__preview {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 700px) {
+  .settings-page__preview {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+
+  .settings-page__toggle {
+    min-height:
+      2rem;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .settings-page__header-status {
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+
+    gap:
+      var(--space-1);
+  }
+
+
+  .settings-page
+  .settings-field__control
+  > input:not([type="checkbox"]):not([type="radio"]),
+  .settings-page
+  .settings-field__control
+  > select,
+  .settings-page
+  .settings-field__control
+  > textarea {
+    font-size:
+      1rem;
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-page
+  .settings-field__control
+  > input,
+  .settings-page
+  .settings-field__control
+  > select,
+  .settings-page
+  .settings-field__control
+  > textarea,
+  .settings-page__toggle
+  > span,
+  .settings-page__toggle
+  > span::after,
+  .settings-page__preview
+  > div {
+    transition:
+      none;
+  }
+}

@@ -1,0 +1,868 @@
+/* =========================================================
+   OSHA Console
+   Organization Settings Page
+   ========================================================= */
+
+.settings-organization-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.settings-organization-page__header-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: var(--space-2);
+}
+
+.settings-organization-page__header-status > span {
+  color: var(--color-text-muted);
+
+  font-family: var(--font-family-mono);
+
+  font-size: 0.6875rem;
+}
+
+
+/* =========================================================
+   Native Controls
+   ========================================================= */
+
+.settings-organization-page
+.settings-field__control
+> input:not([type="checkbox"]):not([type="radio"]),
+.settings-organization-page
+.settings-field__control
+> select,
+.settings-organization-page
+.settings-field__control
+> textarea {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  min-height: var(--input-height-sm);
+
+  padding:
+    0
+    var(--space-3);
+
+  color: var(--color-text-primary);
+
+  background: var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius: var(--radius-md);
+
+  font-family: inherit;
+
+  font-size: var(--font-size-xs);
+
+  outline: none;
+
+  transition:
+    color
+      var(--duration-fast)
+      var(--ease-standard),
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard),
+    box-shadow
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+.settings-organization-page
+.settings-field__control
+> textarea {
+  min-height: 6rem;
+
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+
+  resize: vertical;
+}
+
+.settings-organization-page
+.settings-field__control
+> input::placeholder,
+.settings-organization-page
+.settings-field__control
+> textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+.settings-organization-page
+.settings-field__control
+> input:not([type="checkbox"]):not([type="radio"]):focus,
+.settings-organization-page
+.settings-field__control
+> select:focus,
+.settings-organization-page
+.settings-field__control
+> textarea:focus {
+  border-color: var(--color-brand-400);
+
+  box-shadow:
+    0
+    0
+    0
+    var(--focus-ring-width)
+    var(--focus-ring-color);
+}
+
+.settings-organization-page
+.settings-field--error
+.settings-field__control
+> input:not([type="checkbox"]):not([type="radio"]),
+.settings-organization-page
+.settings-field--error
+.settings-field__control
+> select,
+.settings-organization-page
+.settings-field--error
+.settings-field__control
+> textarea {
+  border-color: var(--color-critical-border);
+}
+
+.settings-organization-page
+.settings-field__control
+> input[readonly] {
+  color: var(--color-text-tertiary);
+
+  background: var(--color-surface);
+
+  cursor: default;
+}
+
+.settings-organization-page
+.settings-field__control
+> select {
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   Summary Metric
+   ========================================================= */
+
+.settings-organization-page__metric {
+  min-width: 0;
+}
+
+.settings-organization-page__metric strong,
+.settings-organization-page__metric span {
+  display: block;
+}
+
+.settings-organization-page__metric strong {
+  color: var(--color-text-primary);
+
+  font-family: var(--font-family-mono);
+
+  font-size: 1.25rem;
+
+  font-weight: var(--font-weight-semibold);
+
+  line-height: var(--line-height-tight);
+}
+
+.settings-organization-page__metric span {
+  margin-top: var(--space-2);
+
+  color: var(--color-text-tertiary);
+
+  font-size: 0.6875rem;
+
+  line-height: var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Record Collections
+   ========================================================= */
+
+.settings-organization-page__environments,
+.settings-organization-page__regions,
+.settings-organization-page__teams {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-3);
+}
+
+
+/* =========================================================
+   Editable Organization Record
+   ========================================================= */
+
+.settings-organization-page__environment,
+.settings-organization-page__region,
+.settings-organization-page__team {
+  min-width: 0;
+
+  padding: var(--space-4);
+
+  background: var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius: var(--radius-lg);
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard),
+    opacity
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+.settings-organization-page__environment {
+  box-shadow:
+    inset
+    0.2rem
+    0
+    0
+    var(--color-brand-400);
+}
+
+.settings-organization-page__region {
+  box-shadow:
+    inset
+    0.2rem
+    0
+    0
+    var(--color-info);
+}
+
+.settings-organization-page__team {
+  box-shadow:
+    inset
+    0.2rem
+    0
+    0
+    var(--color-success);
+}
+
+.settings-organization-page__environment--disabled,
+.settings-organization-page__region--disabled,
+.settings-organization-page__team--disabled {
+  opacity: 0.62;
+
+  box-shadow:
+    inset
+    0.2rem
+    0
+    0
+    var(--color-text-muted);
+}
+
+
+/* =========================================================
+   Record Heading
+   ========================================================= */
+
+.settings-organization-page__record-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  min-width: 0;
+
+  gap: var(--space-3);
+
+  margin-bottom: var(--space-4);
+
+  padding-bottom: var(--space-3);
+
+  border-bottom:
+    1px solid
+    var(--color-border-subtle);
+}
+
+.settings-organization-page__record-heading
+> div {
+  min-width: 0;
+}
+
+.settings-organization-page__record-heading span,
+.settings-organization-page__record-heading strong {
+  display: block;
+}
+
+.settings-organization-page__record-heading
+> div
+> span {
+  overflow: hidden;
+
+  color: var(--color-text-muted);
+
+  font-family: var(--font-family-mono);
+
+  font-size: 0.625rem;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+.settings-organization-page__record-heading
+> div
+> strong {
+  margin-top: var(--space-1);
+
+  overflow: hidden;
+
+  color: var(--color-text-primary);
+
+  font-size: var(--font-size-sm);
+
+  font-weight: var(--font-weight-semibold);
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   Record Metadata
+   ========================================================= */
+
+.settings-organization-page__record-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2)
+    var(--space-4);
+
+  margin-top: var(--space-4);
+
+  padding-top: var(--space-3);
+
+  border-top:
+    1px solid
+    var(--color-border-subtle);
+
+  color: var(--color-text-muted);
+
+  font-size: 0.625rem;
+}
+
+.settings-organization-page__record-meta
+> span {
+  min-width: 0;
+}
+
+.settings-organization-page__record-meta strong {
+  color: var(--color-text-secondary);
+
+  font-weight: var(--font-weight-medium);
+}
+
+
+/* =========================================================
+   Toggle
+   ========================================================= */
+
+.settings-organization-page__toggle {
+  display: inline-flex;
+  align-items: center;
+
+  width: fit-content;
+
+  min-height: var(--input-height-sm);
+
+  gap: var(--space-2);
+
+  color: var(--color-text-secondary);
+
+  cursor: pointer;
+
+  user-select: none;
+}
+
+.settings-organization-page__toggle
+> input {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+
+  white-space: nowrap;
+
+  border: 0;
+}
+
+.settings-organization-page__toggle
+> span {
+  position: relative;
+
+  display: inline-flex;
+
+  width: 2.25rem;
+  height: 1.25rem;
+
+  flex: 0 0 auto;
+
+  background: var(--color-surface-tertiary);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius: var(--radius-full);
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+.settings-organization-page__toggle
+> span::after {
+  position: absolute;
+
+  top: 50%;
+  left: 0.15rem;
+
+  width: 0.85rem;
+  height: 0.85rem;
+
+  content: "";
+
+  background: var(--color-text-muted);
+
+  border-radius: var(--radius-full);
+
+  transform: translateY(-50%);
+
+  transition:
+    left
+      var(--duration-fast)
+      var(--ease-standard),
+    background-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+.settings-organization-page__toggle
+> input:checked
++ span {
+  background:
+    rgba(6, 182, 212, 0.18);
+
+  border-color: var(--color-brand-400);
+}
+
+.settings-organization-page__toggle
+> input:checked
++ span::after {
+  left: 1.1rem;
+
+  background: var(--color-brand-300);
+}
+
+.settings-organization-page__toggle
+> input:focus-visible
++ span {
+  outline:
+    var(--focus-ring-width)
+    solid
+    var(--focus-ring-color);
+
+  outline-offset: var(--focus-ring-offset);
+}
+
+.settings-organization-page__toggle
+> strong {
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-xs);
+
+  font-weight: var(--font-weight-medium);
+}
+
+
+/* =========================================================
+   Ownership Mappings
+   ========================================================= */
+
+.settings-organization-page__mappings {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-2);
+}
+
+.settings-organization-page__mapping {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1)
+    var(--space-3);
+
+  padding: var(--space-3);
+
+  background: var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius: var(--radius-md);
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+.settings-organization-page__mapping
+> span,
+.settings-organization-page__mapping
+> strong,
+.settings-organization-page__mapping
+> small {
+  grid-column: 1;
+
+  display: block;
+
+  min-width: 0;
+}
+
+.settings-organization-page__mapping
+> span {
+  color: var(--color-text-muted);
+
+  font-family: var(--font-family-mono);
+
+  font-size: 0.625rem;
+}
+
+.settings-organization-page__mapping
+> strong {
+  overflow: hidden;
+
+  color: var(--color-text-primary);
+
+  font-family: var(--font-family-mono);
+
+  font-size: var(--font-size-xs);
+
+  font-weight: var(--font-weight-semibold);
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+.settings-organization-page__mapping
+> small {
+  color: var(--color-text-tertiary);
+
+  font-size: 0.625rem;
+}
+
+.settings-organization-page__mapping
+> .ui-status-badge {
+  grid-column: 2;
+
+  grid-row: 1 / 4;
+}
+
+
+/* =========================================================
+   Escalation Contacts
+   ========================================================= */
+
+.settings-organization-page__contacts {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: var(--space-3);
+}
+
+.settings-organization-page__contact {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap: var(--space-3);
+
+  padding: var(--space-3);
+
+  background: var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius: var(--radius-md);
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+.settings-organization-page__contact
+> div {
+  min-width: 0;
+}
+
+.settings-organization-page__contact span,
+.settings-organization-page__contact strong,
+.settings-organization-page__contact small {
+  display: block;
+}
+
+.settings-organization-page__contact span {
+  color: var(--color-text-muted);
+
+  font-size: 0.625rem;
+
+  text-transform: uppercase;
+}
+
+.settings-organization-page__contact strong {
+  margin-top: var(--space-1);
+
+  overflow: hidden;
+
+  color: var(--color-text-primary);
+
+  font-size: var(--font-size-xs);
+
+  font-weight: var(--font-weight-semibold);
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+.settings-organization-page__contact small {
+  margin-top: var(--space-1);
+
+  overflow: hidden;
+
+  color: var(--color-text-tertiary);
+
+  font-family: var(--font-family-mono);
+
+  font-size: 0.625rem;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   Save Bar
+   ========================================================= */
+
+.settings-organization-page
+.settings-save-bar {
+  margin-top: var(--space-5);
+}
+
+
+/* =========================================================
+   Hover
+   ========================================================= */
+
+@media (hover: hover) {
+  .settings-organization-page
+  .settings-field__control
+  > input:not([type="checkbox"]):not([type="radio"]):not(:disabled):not([readonly]):hover,
+  .settings-organization-page
+  .settings-field__control
+  > select:not(:disabled):hover,
+  .settings-organization-page
+  .settings-field__control
+  > textarea:not(:disabled):hover {
+    border-color: var(--color-text-muted);
+  }
+
+
+  .settings-organization-page__environment:hover,
+  .settings-organization-page__region:hover,
+  .settings-organization-page__team:hover,
+  .settings-organization-page__mapping:hover,
+  .settings-organization-page__contact:hover {
+    background: var(--color-surface-hover);
+
+    border-color: var(--color-border);
+  }
+
+
+  .settings-organization-page__toggle:hover
+  > span {
+    border-color: var(--color-brand-400);
+  }
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .settings-organization-page__contacts {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+
+@media (max-width: 650px) {
+  .settings-organization-page__environment,
+  .settings-organization-page__region,
+  .settings-organization-page__team {
+    padding: var(--space-3);
+  }
+
+
+  .settings-organization-page__record-heading {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+
+  .settings-organization-page__mapping {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+
+  .settings-organization-page__mapping
+  > .ui-status-badge {
+    grid-column: 1;
+
+    grid-row: auto;
+
+    justify-self: flex-start;
+
+    margin-top: var(--space-1);
+  }
+}
+
+
+@media (max-width: 480px) {
+  .settings-organization-page__header-status {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: var(--space-1);
+  }
+
+
+  .settings-organization-page
+  .settings-field__control
+  > input:not([type="checkbox"]):not([type="radio"]),
+  .settings-organization-page
+  .settings-field__control
+  > select,
+  .settings-organization-page
+  .settings-field__control
+  > textarea {
+    font-size: 1rem;
+  }
+
+
+  .settings-organization-page__contact {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+
+  .settings-organization-page__contact
+  > .ui-status-badge {
+    justify-self: flex-start;
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-organization-page
+  .settings-field__control
+  > input,
+  .settings-organization-page
+  .settings-field__control
+  > select,
+  .settings-organization-page
+  .settings-field__control
+  > textarea,
+  .settings-organization-page__environment,
+  .settings-organization-page__region,
+  .settings-organization-page__team,
+  .settings-organization-page__mapping,
+  .settings-organization-page__contact,
+  .settings-organization-page__toggle
+  > span,
+  .settings-organization-page__toggle
+  > span::after {
+    transition: none;
+  }
+}

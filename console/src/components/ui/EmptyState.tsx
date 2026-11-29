@@ -19,7 +19,7 @@ export type EmptyStateSize =
   | "lg";
 
 export interface EmptyStateProps
-  extends HTMLAttributes<HTMLDivElement> {
+  extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   title: ReactNode;
 
   description?: ReactNode;

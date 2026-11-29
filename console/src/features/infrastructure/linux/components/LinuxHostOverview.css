@@ -1,0 +1,543 @@
+/* =========================================================
+   OSHA Console
+   Linux Host Overview
+   ========================================================= */
+
+.linux-host-overview {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Identity
+   --------------------------------------------------------- */
+
+.linux-host-overview__identity {
+  display: flex;
+  align-items: center;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-4);
+
+  margin-bottom:
+    var(--space-4);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.linux-host-overview__identity-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 3rem;
+  height: 3rem;
+
+  color:
+    var(--color-resource-linux);
+
+  background:
+    rgba(245, 158, 11, 0.08);
+
+  border:
+    1px solid
+    rgba(245, 158, 11, 0.15);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.linux-host-overview__identity-content {
+  flex: 1;
+
+  min-width: 0;
+}
+
+
+.linux-host-overview__identity-name {
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-base);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.linux-host-overview__identity-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2)
+    var(--space-4);
+
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.linux-host-overview__identity-meta strong {
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+/* ---------------------------------------------------------
+   Gauges
+   --------------------------------------------------------- */
+
+.linux-host-overview__gauges {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.linux-host-overview__gauge {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 9rem;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.linux-host-overview__gauge-label {
+  position: absolute;
+
+  top:
+    var(--space-3);
+
+  left:
+    var(--space-3);
+
+  display: inline-flex;
+  align-items: center;
+
+  gap:
+    var(--space-2);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+.linux-host-overview__gauge-label svg {
+  color:
+    var(--color-resource-linux);
+}
+
+
+/* ---------------------------------------------------------
+   Load Average
+   --------------------------------------------------------- */
+
+.linux-host-overview__load {
+  margin-top:
+    var(--space-4);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.linux-host-overview__section-heading {
+  display: flex;
+  align-items: center;
+
+  gap:
+    var(--space-2);
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    0.055em;
+}
+
+
+.linux-host-overview__section-heading svg {
+  color:
+    var(--color-resource-linux);
+}
+
+
+.linux-host-overview__load-values {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-3);
+}
+
+
+.linux-host-overview__load-values > div {
+  display: flex;
+  align-items: baseline;
+
+  gap:
+    var(--space-2);
+}
+
+
+.linux-host-overview__load-value {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-lg);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+.linux-host-overview__load-label {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* ---------------------------------------------------------
+   Details
+   --------------------------------------------------------- */
+
+.linux-host-overview__details {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-4);
+}
+
+
+.linux-host-overview__detail {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.linux-host-overview__detail-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 2rem;
+  height: 2rem;
+
+  color:
+    var(--color-resource-linux);
+
+  background:
+    rgba(245, 158, 11, 0.06);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.linux-host-overview__detail-content {
+  min-width: 0;
+}
+
+
+.linux-host-overview__detail-value {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+.linux-host-overview__detail-label {
+  margin-top:
+    0.15rem;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* ---------------------------------------------------------
+   Loading
+   --------------------------------------------------------- */
+
+.linux-host-overview__gauge-skeleton,
+.linux-host-overview__detail-skeleton {
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.linux-host-overview__gauge-skeleton {
+  width: 7.5rem;
+  height: 4rem;
+
+  border-radius:
+    5rem 5rem
+    var(--radius-md)
+    var(--radius-md);
+}
+
+
+.linux-host-overview__detail-skeleton {
+  width: 3rem;
+  height: 0.9rem;
+}
+
+
+.linux-host-overview__gauge-skeleton::after,
+.linux-host-overview__detail-skeleton::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    linux-host-overview-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes linux-host-overview-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Compact
+   --------------------------------------------------------- */
+
+.linux-host-overview--compact
+.linux-host-overview__gauges {
+  gap:
+    var(--space-2);
+}
+
+
+.linux-host-overview--compact
+.linux-host-overview__identity {
+  padding:
+    var(--space-3);
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .linux-host-overview__details {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 700px) {
+  .linux-host-overview__gauges {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .linux-host-overview__load-values {
+    grid-template-columns:
+      repeat(3, minmax(5rem, 1fr));
+  }
+}
+
+
+@media (max-width: 500px) {
+  .linux-host-overview__identity {
+    align-items: flex-start;
+  }
+
+  .linux-host-overview__identity-meta {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap:
+      var(--space-1);
+  }
+
+  .linux-host-overview__details {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .linux-host-overview__load-values {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Reduced Motion
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .linux-host-overview__gauge-skeleton::after,
+  .linux-host-overview__detail-skeleton::after {
+    animation: none;
+  }
+}

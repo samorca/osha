@@ -1,3 +1,14 @@
+FROM node:22-alpine AS console-build
+
+WORKDIR /build/console
+
+COPY console/package.json console/package-lock.json ./
+RUN npm ci
+
+COPY console/ ./
+RUN npm run build
+
+
 FROM python:3.13-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -25,6 +36,7 @@ COPY scripts/ /app/scripts/
 COPY config/ /app/config/
 COPY artifacts/ /app/artifacts/
 COPY models/ /opt/osha/model-seed/
+COPY --from=console-build /build/console/dist/ /app/console/
 
 RUN mkdir -p \
         /app/artifacts \
@@ -39,6 +51,6 @@ RUN mkdir -p \
 
 USER osha
 
-EXPOSE 8088
+EXPOSE 8088 5723
 
 CMD ["/bin/bash", "/app/scripts/runtime/run.sh"]

@@ -1723,6 +1723,14 @@ kubectl apply -k infra/kubernetes/overlays/development
 kubectl apply -k otgh/deploy/kubernetes/overlays/development
 ```
 
+The development overlay provisions a static 20Gi local PV at
+`/var/lib/osha/otgh-spool` on the `atonixcorp` node. The directory must exist
+and be writable by OTGH's non-root group (65532); the PV is retained when its
+claim is released. Local PV capacity is declarative and does not enforce a
+filesystem quota, so monitor node disk usage and back up spool data separately.
+For another cluster, change the path and node affinity or use its storage
+provisioner instead.
+
 From the repository root, build and load/publish the `otgh:dev` image before
 applying the development overlay:
 

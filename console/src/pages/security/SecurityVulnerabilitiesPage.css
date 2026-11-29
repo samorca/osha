@@ -1,0 +1,1296 @@
+/* =========================================================
+   OSHA Console
+   Security Vulnerabilities Page
+   ========================================================= */
+
+.security-vulnerabilities-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.security-vulnerabilities-page__header-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2);
+}
+
+.security-vulnerabilities-page__header-status > span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* =========================================================
+   Severity
+   ========================================================= */
+
+.security-vulnerabilities-page__severity {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+.security-vulnerabilities-page__severity > div {
+  position: relative;
+
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  overflow: hidden;
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.security-vulnerabilities-page__severity > div::before {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  width: 0.2rem;
+
+  content: "";
+}
+
+.security-vulnerabilities-page__severity
+> div:nth-child(1)::before {
+  background:
+    var(--color-critical);
+}
+
+.security-vulnerabilities-page__severity
+> div:nth-child(2)::before {
+  background:
+    var(--color-warning);
+}
+
+.security-vulnerabilities-page__severity
+> div:nth-child(3)::before {
+  background:
+    rgba(234, 179, 8, 0.7);
+}
+
+.security-vulnerabilities-page__severity
+> div:nth-child(4)::before {
+  background:
+    var(--color-info);
+}
+
+.security-vulnerabilities-page__severity span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.security-vulnerabilities-page__severity strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Risk Scoring
+   ========================================================= */
+
+.security-vulnerabilities-page__scoring {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+.security-vulnerabilities-page__scoring > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.security-vulnerabilities-page__scoring span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.security-vulnerabilities-page__scoring strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Attack Surface
+   ========================================================= */
+
+.security-vulnerabilities-page__attack-surface,
+.security-vulnerabilities-page__remediation {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+.security-vulnerabilities-page__attack-surface > div,
+.security-vulnerabilities-page__remediation > div {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1)
+    var(--space-2);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.security-vulnerabilities-page__attack-surface svg,
+.security-vulnerabilities-page__remediation svg {
+  grid-row:
+    1 / 3;
+
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-brand-400);
+}
+
+.security-vulnerabilities-page__attack-surface
+> div:nth-child(1) {
+  border-color:
+    var(--color-critical-border);
+}
+
+.security-vulnerabilities-page__attack-surface
+> div:nth-child(1)
+svg {
+  color:
+    var(--color-critical);
+}
+
+.security-vulnerabilities-page__attack-surface
+> div:nth-child(2)
+svg,
+.security-vulnerabilities-page__attack-surface
+> div:nth-child(3)
+svg,
+.security-vulnerabilities-page__attack-surface
+> div:nth-child(4)
+svg,
+.security-vulnerabilities-page__attack-surface
+> div:nth-child(6)
+svg {
+  color:
+    var(--color-warning);
+}
+
+.security-vulnerabilities-page__attack-surface span,
+.security-vulnerabilities-page__remediation span {
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+.security-vulnerabilities-page__attack-surface strong,
+.security-vulnerabilities-page__remediation strong {
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Remediation Treatments
+   ========================================================= */
+
+.security-vulnerabilities-page__remediation
+> div:nth-child(1)
+svg,
+.security-vulnerabilities-page__remediation
+> div:nth-child(3)
+svg {
+  color:
+    var(--color-success);
+}
+
+.security-vulnerabilities-page__remediation
+> div:nth-child(2)
+svg,
+.security-vulnerabilities-page__remediation
+> div:nth-child(5)
+svg {
+  color:
+    var(--color-critical);
+}
+
+.security-vulnerabilities-page__remediation
+> div:nth-child(4)
+svg {
+  color:
+    var(--color-warning);
+}
+
+
+/* =========================================================
+   Exceptions Summary
+   ========================================================= */
+
+.security-vulnerabilities-page__exceptions {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+.security-vulnerabilities-page__exceptions > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.security-vulnerabilities-page__exceptions span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.security-vulnerabilities-page__exceptions strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Detail
+   ========================================================= */
+
+.security-vulnerabilities-page__detail {
+  width: 100%;
+  min-width: 0;
+}
+
+.security-vulnerabilities-page__detail-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-5);
+}
+
+.security-vulnerabilities-page__detail-summary > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.security-vulnerabilities-page__detail-summary span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.security-vulnerabilities-page__detail-summary strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Vulnerability Identity
+   ========================================================= */
+
+.security-vulnerabilities-page__identity {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+.security-vulnerabilities-page__identity-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width:
+    2.75rem;
+
+  height:
+    2.75rem;
+
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+
+  border:
+    1px solid
+    var(--color-critical-border);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.security-vulnerabilities-page__identity > div:nth-child(2) {
+  min-width: 0;
+}
+
+.security-vulnerabilities-page__identity span,
+.security-vulnerabilities-page__identity strong,
+.security-vulnerabilities-page__identity small {
+  display: block;
+}
+
+.security-vulnerabilities-page__identity span {
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.security-vulnerabilities-page__identity strong {
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+.security-vulnerabilities-page__identity small {
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Detail Posture
+   ========================================================= */
+
+.security-vulnerabilities-page__detail-posture {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+.security-vulnerabilities-page__detail-posture > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.security-vulnerabilities-page__detail-posture span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.security-vulnerabilities-page__detail-posture strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+.security-vulnerabilities-page__detail-posture
+.ui-status-badge {
+  width:
+    fit-content;
+
+  margin-top:
+    var(--space-2);
+}
+
+
+/* =========================================================
+   Identifiers
+   ========================================================= */
+
+.security-vulnerabilities-page__identifiers {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-3);
+}
+
+.security-vulnerabilities-page__identifiers > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.security-vulnerabilities-page__identifiers span {
+  display: block;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  letter-spacing:
+    0.04em;
+}
+
+.security-vulnerabilities-page__identifiers strong {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  overflow-wrap:
+    anywhere;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Patch State
+   ========================================================= */
+
+.security-vulnerabilities-page__patch,
+.security-vulnerabilities-page__exception-state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.security-vulnerabilities-page__patch > span,
+.security-vulnerabilities-page__exception-state > span {
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* =========================================================
+   Affected Assets
+   ========================================================= */
+
+.security-vulnerabilities-page__assets {
+  display: flex;
+  flex-direction: column;
+
+  gap:
+    var(--space-2);
+}
+
+.security-vulnerabilities-page__asset {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.security-vulnerabilities-page__asset > svg {
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-brand-400);
+}
+
+.security-vulnerabilities-page__asset > div {
+  min-width: 0;
+}
+
+.security-vulnerabilities-page__asset strong,
+.security-vulnerabilities-page__asset span {
+  display: block;
+}
+
+.security-vulnerabilities-page__asset strong {
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+.security-vulnerabilities-page__asset span {
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Exception Reason
+   ========================================================= */
+
+.security-vulnerabilities-page__exception-reason {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-warning-soft);
+
+  border:
+    1px solid
+    var(--color-warning-border);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.security-vulnerabilities-page__exception-reason > svg {
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-warning);
+}
+
+.security-vulnerabilities-page__exception-reason > div {
+  min-width: 0;
+}
+
+.security-vulnerabilities-page__exception-reason strong,
+.security-vulnerabilities-page__exception-reason span,
+.security-vulnerabilities-page__exception-reason small {
+  display: block;
+}
+
+.security-vulnerabilities-page__exception-reason strong {
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+.security-vulnerabilities-page__exception-reason span {
+  margin-top:
+    var(--space-1);
+
+  overflow-wrap:
+    anywhere;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+.security-vulnerabilities-page__exception-reason small {
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+}
+
+
+/* =========================================================
+   Remediation Callout
+   ========================================================= */
+
+.security-vulnerabilities-page__remediation-callout {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-info-soft);
+
+  border:
+    1px solid
+    var(--color-info-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+.security-vulnerabilities-page__remediation-callout > svg {
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-info);
+}
+
+.security-vulnerabilities-page__remediation-callout > div {
+  min-width: 0;
+}
+
+.security-vulnerabilities-page__remediation-callout strong {
+  display: block;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+.security-vulnerabilities-page__remediation-callout span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  overflow-wrap:
+    anywhere;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Unknown State
+   ========================================================= */
+
+.security-vulnerabilities-page__unknown {
+  display: block;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Security Boundary Notice
+   ========================================================= */
+
+.security-vulnerabilities-page__notice {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-warning-soft);
+
+  border:
+    1px solid
+    var(--color-warning-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+.security-vulnerabilities-page__notice > svg {
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-warning);
+}
+
+.security-vulnerabilities-page__notice > div {
+  min-width: 0;
+}
+
+.security-vulnerabilities-page__notice strong {
+  display: block;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+.security-vulnerabilities-page__notice span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Hover
+   ========================================================= */
+
+@media (hover: hover) {
+  .security-vulnerabilities-page__severity > div,
+  .security-vulnerabilities-page__scoring > div,
+  .security-vulnerabilities-page__attack-surface > div,
+  .security-vulnerabilities-page__remediation > div,
+  .security-vulnerabilities-page__exceptions > div,
+  .security-vulnerabilities-page__detail-summary > div,
+  .security-vulnerabilities-page__detail-posture > div,
+  .security-vulnerabilities-page__identifiers > div,
+  .security-vulnerabilities-page__asset {
+    transition:
+      background-color
+        var(--duration-fast)
+        var(--ease-standard),
+      border-color
+        var(--duration-fast)
+        var(--ease-standard);
+  }
+
+  .security-vulnerabilities-page__severity > div:hover,
+  .security-vulnerabilities-page__scoring > div:hover,
+  .security-vulnerabilities-page__attack-surface > div:hover,
+  .security-vulnerabilities-page__remediation > div:hover,
+  .security-vulnerabilities-page__exceptions > div:hover,
+  .security-vulnerabilities-page__detail-summary > div:hover,
+  .security-vulnerabilities-page__detail-posture > div:hover,
+  .security-vulnerabilities-page__identifiers > div:hover,
+  .security-vulnerabilities-page__asset:hover {
+    background:
+      var(--color-surface-hover);
+
+    border-color:
+      var(--color-border);
+  }
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .security-vulnerabilities-page__attack-surface,
+  .security-vulnerabilities-page__remediation {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 850px) {
+  .security-vulnerabilities-page__detail-summary {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .security-vulnerabilities-page__asset {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr);
+  }
+
+  .security-vulnerabilities-page__asset
+  .ui-status-badge {
+    grid-column:
+      2;
+  }
+}
+
+
+@media (max-width: 550px) {
+  .security-vulnerabilities-page__severity,
+  .security-vulnerabilities-page__scoring,
+  .security-vulnerabilities-page__attack-surface,
+  .security-vulnerabilities-page__remediation,
+  .security-vulnerabilities-page__exceptions,
+  .security-vulnerabilities-page__detail-summary,
+  .security-vulnerabilities-page__detail-posture,
+  .security-vulnerabilities-page__identifiers {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .security-vulnerabilities-page__identity {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr);
+  }
+
+  .security-vulnerabilities-page__identity
+  .ui-status-badge {
+    grid-column:
+      2;
+  }
+
+  .security-vulnerabilities-page__patch,
+  .security-vulnerabilities-page__exception-state {
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .security-vulnerabilities-page__severity > div,
+  .security-vulnerabilities-page__scoring > div,
+  .security-vulnerabilities-page__attack-surface > div,
+  .security-vulnerabilities-page__remediation > div,
+  .security-vulnerabilities-page__exceptions > div,
+  .security-vulnerabilities-page__detail-summary > div,
+  .security-vulnerabilities-page__detail-posture > div,
+  .security-vulnerabilities-page__identifiers > div,
+  .security-vulnerabilities-page__asset {
+    transition:
+      none;
+  }
+}

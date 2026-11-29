@@ -1,0 +1,627 @@
+/* =========================================================
+   OSHA Console
+   Cloud Infrastructure Overview
+   ========================================================= */
+
+.cloud-overview {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Summary
+   --------------------------------------------------------- */
+
+.cloud-overview__summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+/* ---------------------------------------------------------
+   Metric
+   --------------------------------------------------------- */
+
+.cloud-overview__metric {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.cloud-overview__metric-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 2.25rem;
+  height: 2.25rem;
+
+  color:
+    var(--color-info);
+
+  background:
+    var(--color-info-soft);
+
+  border:
+    1px solid
+    var(--color-info-border);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.cloud-overview__metric-content {
+  min-width: 0;
+}
+
+
+.cloud-overview__metric-value {
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xl);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+
+  line-height: 1;
+}
+
+
+.cloud-overview__metric-label {
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* ---------------------------------------------------------
+   Resource Classes
+   --------------------------------------------------------- */
+
+.cloud-overview__resources {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-4);
+}
+
+
+.cloud-overview__resource {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.cloud-overview__resource > svg {
+  color:
+    var(--color-info);
+}
+
+
+.cloud-overview__resource-label {
+  overflow: hidden;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.cloud-overview__resource strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+/* ---------------------------------------------------------
+   Provider Section
+   --------------------------------------------------------- */
+
+.cloud-overview__providers {
+  margin-top:
+    var(--space-5);
+
+  padding-top:
+    var(--space-4);
+
+  border-top:
+    1px solid
+    var(--color-border-subtle);
+}
+
+
+.cloud-overview__section-header {
+  margin-bottom:
+    var(--space-3);
+}
+
+
+.cloud-overview__section-header h4 {
+  margin: 0;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    0.055em;
+}
+
+
+.cloud-overview__section-header span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* ---------------------------------------------------------
+   Provider Grid
+   --------------------------------------------------------- */
+
+.cloud-overview__provider-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+/* ---------------------------------------------------------
+   Provider
+   --------------------------------------------------------- */
+
+.cloud-overview__provider {
+  min-width: 0;
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.cloud-overview__provider-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+}
+
+
+.cloud-overview__provider-identity {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+}
+
+
+.cloud-overview__provider-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 2.25rem;
+  height: 2.25rem;
+
+  color:
+    var(--color-info);
+
+  background:
+    var(--color-info-soft);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.cloud-overview__provider-copy {
+  min-width: 0;
+}
+
+
+.cloud-overview__provider-name {
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.cloud-overview__provider-type {
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.65rem;
+}
+
+
+/* ---------------------------------------------------------
+   Provider Stats
+   --------------------------------------------------------- */
+
+.cloud-overview__provider-stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-4);
+}
+
+
+.cloud-overview__provider-stats > div {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+
+.cloud-overview__provider-stats span {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+.cloud-overview__provider-stats small {
+  margin-top:
+    0.15rem;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* ---------------------------------------------------------
+   Empty Providers
+   --------------------------------------------------------- */
+
+.cloud-overview__providers-empty {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-4);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px dashed
+    var(--color-border);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.cloud-overview__providers-empty > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-info);
+}
+
+
+.cloud-overview__providers-empty strong {
+  display: block;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.cloud-overview__providers-empty span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* ---------------------------------------------------------
+   Loading
+   --------------------------------------------------------- */
+
+.cloud-overview__metric-skeleton {
+  position: relative;
+
+  width: 2.75rem;
+  height: 1.2rem;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.cloud-overview__metric-skeleton::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    cloud-overview-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes cloud-overview-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Compact
+   --------------------------------------------------------- */
+
+.cloud-overview--compact
+.cloud-overview__summary {
+  gap:
+    var(--space-2);
+}
+
+
+.cloud-overview--compact
+.cloud-overview__metric {
+  padding:
+    var(--space-2);
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .cloud-overview__summary,
+  .cloud-overview__resources {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 750px) {
+  .cloud-overview__provider-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+
+@media (max-width: 520px) {
+  .cloud-overview__summary,
+  .cloud-overview__resources {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .cloud-overview__provider-stats {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Reduced Motion
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-overview__metric-skeleton::after {
+    animation: none;
+  }
+}

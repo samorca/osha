@@ -31,7 +31,7 @@ type Compressor interface {
 // CompressionConfig controls OTGH compression behaviour.
 type CompressionConfig struct {
 	// GZIPLevel is the compression level passed to Go's gzip writer.
-	GZIPLevel int
+	GZIPLevel int `json:"gzip_level"`
 }
 
 // DefaultCompressionConfig returns the default protocol compression

@@ -1,0 +1,32 @@
+export {
+  default as DataHandlingPanel,
+  dataClassificationLabel,
+  dataClassificationStatus,
+  dataEffectLabel,
+  dataLocationStateLabel,
+  dataLocationStateStatus,
+  dataLocationTypeLabel,
+  dataRuleStateLabel,
+  dataRuleStateStatus,
+  dataScopeLabel,
+  dataTreatmentLabel,
+  dataTreatmentStatus,
+} from "./DataHandlingPanel";
+
+export type {
+  DataClassification,
+  DataDetectorType,
+  DataExportControl,
+  DataExportFormat,
+  DataHandlingPanelProps,
+  DataHandlingRule,
+  DataHandlingSummary,
+  DataLocationState,
+  DataLocationType,
+  DataPolicyEffect,
+  DataRuleScope,
+  DataRuleState,
+  DataStorageLocation,
+  DataTreatment,
+  ProhibitedDataType,
+} from "./DataHandlingPanel";

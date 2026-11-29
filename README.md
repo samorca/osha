@@ -67,6 +67,27 @@ and events and read pod logs in the selected namespace. Collected pod and
 journal logs may contain sensitive text; do not treat the JSONL output as
 sanitized training data.
 
+The Console topology is collected by a dedicated in-cluster
+`osha-kubernetes-collector` Deployment. It connects through the Kubernetes
+ServiceAccount token to the Kubernetes API server (not by SSHing to a control
+plane node), refreshes namespaces, nodes, pods, deployments, services, and
+ingresses every 30 seconds, and exposes only the projected topology snapshot to
+the OSHA API over an internal ClusterIP Service. The collector's ClusterRole
+grants only `get` and `list` on those resource types; it cannot read Secrets or
+use write, watch, exec, or pod-log operations. Pod labels and selected
+relationship fields are used internally, but raw labels, annotations, resource
+specifications, and Secret data are not returned. The API ServiceAccount does
+not receive a Kubernetes token. Helm enables discovery by default; set
+`api.kubernetesDiscovery.enabled=false` to disable the collector, endpoint, and
+RBAC. Keep the API behind the trusted authentication gateway because cluster
+inventory is operationally sensitive.
+
+When running the Console/API through Docker Compose outside Kubernetes, set
+`OSHA_KUBERNETES_COLLECTOR_URL` to the collector's ClusterIP Service URL that
+the Docker host can reach before restarting the API container. Do not mount an
+administrator kubeconfig into the API container or expose the collector as a
+public NodePort.
+
 ## PostgreSQL telemetry persistence
 
 The API and runtime initialize the configured database during startup; the
@@ -133,6 +154,56 @@ Example request:
   "step_minutes": 60
 }
 ```
+
+## Console intelligence and operations
+
+The Console connects anomaly submissions to `POST /api/v1/inference/anomalies`,
+capacity forecasting to live CPU or memory samples, and model operations to the
+serving-model API. Forecast samples are collected in the open browser session;
+the Console does not present them as backend history. The anomaly endpoint
+accepts an operator-supplied numeric feature vector and does not expose a
+persisted anomaly feed.
+
+Remediation plans are created from existing incidents and evaluated decisions.
+The Console can approve or reject plans and request dry-run execution. Automation
+rules are persisted as append-only audit events, evaluated on demand against
+live accelerator telemetry, and can create high-risk dry-run plans that require
+human approval. There is no background rule scheduler, and automation never
+executes infrastructure actions.
+
+Decision evaluation, plan creation, approval, and dry-run execution are enabled
+by default for this guarded workflow. Live remediation remains disabled; keep
+`OSHA_API_ENABLE_LIVE_REMEDIATION=false` unless a separately reviewed deployment
+policy explicitly enables it. The API feature switches are listed in
+[.env.example](./.env.example).
+
+The Console is built into the shared `osha:latest` image and served on port
+5723. For Docker Compose, build and start it with the API:
+
+```bash
+docker compose up --build -d api console
+```
+
+Open `http://localhost:5723`; the Console forwards its `/api` requests to the
+internal API service. For Kubernetes, build the image into the cluster's image
+store, deploy the Kustomize base or Helm chart, and forward the Console service:
+
+```bash
+docker build -t osha:latest .
+kubectl apply -k infra/kubernetes/base
+kubectl -n osha port-forward service/osha-console 5723:5723
+```
+
+With Helm, the Console is enabled by default:
+
+```bash
+helm upgrade --install osha infra/helm/osha \
+  --namespace osha --create-namespace
+kubectl -n osha port-forward service/osha-console 5723:5723
+```
+
+It can be disabled with `--set console.enabled=false`; the service and
+deployment both use port 5723.
 
 Train, evaluate, and promote all six model families through one entry point.
 It runs the task-specific event, anomaly, and operational trainers, evaluates
@@ -249,3 +320,7 @@ The current `IntegrityChain` is process-local and intended for development and
 testing. Multi-process or multi-replica deployments need a durable backend
 with atomic append semantics and external chain-head anchoring before signed
 audit can be treated as durable production evidence.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE).

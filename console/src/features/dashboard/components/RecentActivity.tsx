@@ -82,6 +82,8 @@ export interface DashboardActivity {
 export interface RecentActivityProps {
   activities?: DashboardActivity[];
 
+  error?: string;
+
   loading?: boolean;
 
   maxItems?: number;
@@ -346,6 +348,7 @@ function ActivitySkeleton() {
 
 export function RecentActivity({
   activities = [],
+  error,
   loading = false,
   maxItems = 8,
   className,
@@ -373,7 +376,7 @@ export function RecentActivity({
     <Card className={classes.join(" ")}>
       <CardHeader
         title="Recent Activity"
-        description="Latest infrastructure, intelligence, incident, remediation, and platform events."
+        description="Most recently updated incidents reported by the API."
         icon={
           <Activity
             size={16}
@@ -382,10 +385,10 @@ export function RecentActivity({
         }
         action={
           <Link
-            to={ROUTES.audit.root}
+            to={ROUTES.incidents.root}
             className="recent-activity__view-all"
           >
-            Audit
+            Incidents
 
             <ChevronRight
               size={13}
@@ -413,6 +416,13 @@ export function RecentActivity({
               />
             ))}
           </div>
+        ) : error ? (
+          <EmptyState
+            title="Incident activity unavailable"
+            description={error}
+            icon={<Activity size={24} />}
+            compact
+          />
         ) : visibleActivities.length > 0 ? (
           <div className="recent-activity__list">
             {visibleActivities.map(
@@ -426,8 +436,8 @@ export function RecentActivity({
           </div>
         ) : (
           <EmptyState
-            title="No activity data"
-            description="Operational activity will appear here when the console is connected to OSHA."
+            title="No incident activity"
+            description="The incidents API returned no recent incidents."
             icon={
               <Activity
                 size={24}

@@ -1,0 +1,679 @@
+/* =========================================================
+   OSHA Console
+   Forecast Explorer
+   ========================================================= */
+
+.forecast-explorer {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.forecast-explorer__header-actions {
+  display: flex;
+  align-items: center;
+
+  gap:
+    var(--space-2);
+}
+
+
+/* =========================================================
+   Controls
+   ========================================================= */
+
+.forecast-explorer__controls {
+  display: grid;
+
+  grid-template-columns:
+    minmax(14rem, 1fr)
+    minmax(10rem, auto)
+    minmax(10rem, auto)
+    minmax(14rem, auto);
+
+  align-items: flex-end;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.forecast-explorer__controls
+.ui-select {
+  width: 100%;
+}
+
+.forecast-explorer--without-aggregation
+.forecast-explorer__controls {
+  grid-template-columns:
+    minmax(14rem, 1fr)
+    minmax(10rem, auto)
+    minmax(14rem, auto);
+}
+
+
+/* ---------------------------------------------------------
+   Context
+   --------------------------------------------------------- */
+
+.forecast-explorer__context {
+  display: inline-flex;
+  align-items: center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.6875rem;
+
+  white-space:
+    nowrap;
+}
+
+
+.forecast-explorer__context svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+.forecast-explorer__context span {
+  overflow: hidden;
+
+  text-overflow:
+    ellipsis;
+}
+
+
+.forecast-explorer__context-divider {
+  flex: 0 0 auto;
+
+  width: 1px;
+  height: 1rem;
+
+  background:
+    var(--color-border);
+}
+
+
+/* =========================================================
+   Summary
+   ========================================================= */
+
+.forecast-explorer__summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-4);
+}
+
+
+.forecast-explorer__summary-item {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.forecast-explorer__summary-item--projected {
+  background:
+    rgba(6, 182, 212, 0.04);
+
+  border-color:
+    rgba(6, 182, 212, 0.18);
+}
+
+
+.forecast-explorer__summary-item > span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.forecast-explorer__summary-item strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-lg);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Metric Description
+   ========================================================= */
+
+.forecast-explorer__description {
+  margin-top:
+    var(--space-4);
+
+  padding:
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border-left:
+    2px solid
+    var(--color-brand-500);
+
+  border-radius:
+    0
+    var(--radius-md)
+    var(--radius-md)
+    0;
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Threshold Alert
+   ========================================================= */
+
+.forecast-explorer__threshold-alert {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-4);
+
+  padding:
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-warning-soft);
+
+  border:
+    1px solid
+    var(--color-warning-border);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.forecast-explorer__threshold-alert > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-warning);
+}
+
+
+.forecast-explorer__threshold-alert strong {
+  display: block;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.forecast-explorer__threshold-alert span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Chart
+   ========================================================= */
+
+.forecast-explorer__chart {
+  width: 100%;
+  min-width: 0;
+
+  margin-top:
+    var(--space-4);
+}
+
+
+/* ---------------------------------------------------------
+   Loading Chart
+   --------------------------------------------------------- */
+
+.forecast-explorer__chart-skeleton {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.forecast-explorer__chart-skeleton::before {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 54px,
+      var(--chart-grid) 55px
+    );
+
+  opacity: 0.65;
+}
+
+
+.forecast-explorer__chart-skeleton-line {
+  position: relative;
+
+  width: calc(
+    100% -
+    var(--space-8)
+  );
+
+  height: 2px;
+
+  margin:
+    0
+    var(--space-4);
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-full);
+}
+
+
+.forecast-explorer__chart-skeleton-line::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--color-brand-700),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    forecast-explorer-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+/* =========================================================
+   Summary Skeleton
+   ========================================================= */
+
+.forecast-explorer__summary-skeleton {
+  position: relative;
+
+  width: 5rem;
+  height: 1.25rem;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.forecast-explorer__summary-skeleton::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    forecast-explorer-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes forecast-explorer-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* =========================================================
+   Footer
+   ========================================================= */
+
+.forecast-explorer__footer {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-4);
+
+  padding-top:
+    var(--space-4);
+
+  border-top:
+    1px solid
+    var(--color-border-subtle);
+}
+
+
+.forecast-explorer__footer > div {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap:
+    var(--space-1)
+    var(--space-2);
+
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.forecast-explorer__footer svg {
+  grid-row:
+    1 / 3;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+.forecast-explorer__footer span {
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.forecast-explorer__footer strong {
+  overflow: hidden;
+
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.6875rem;
+
+  font-weight:
+    var(--font-weight-medium);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .forecast-explorer__controls {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .forecast-explorer__context {
+    grid-column:
+      1 / -1;
+
+    width: fit-content;
+  }
+}
+
+
+@media (max-width: 750px) {
+  .forecast-explorer__controls {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .forecast-explorer__controls
+  > :first-child {
+    grid-column:
+      1 / -1;
+  }
+
+  .forecast-explorer__summary {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .forecast-explorer__footer {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+
+@media (max-width: 500px) {
+  .forecast-explorer__controls,
+  .forecast-explorer__summary {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .forecast-explorer__controls
+  > :first-child,
+  .forecast-explorer__context {
+    grid-column:
+      auto;
+  }
+
+  .forecast-explorer__context {
+    width: 100%;
+  }
+
+  .forecast-explorer__header-actions {
+    align-items: flex-end;
+    flex-direction: column;
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .forecast-explorer__chart-skeleton-line::after,
+  .forecast-explorer__summary-skeleton::after {
+    animation: none;
+  }
+}

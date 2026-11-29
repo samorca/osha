@@ -1,0 +1,590 @@
+/* =========================================================
+   OSHA Console
+   Log Explorer
+   ========================================================= */
+
+.log-explorer {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Controls
+   --------------------------------------------------------- */
+
+.log-explorer__controls {
+  display: grid;
+
+  grid-template-columns:
+    minmax(18rem, 1fr)
+    minmax(9rem, auto)
+    minmax(10rem, auto)
+    auto;
+
+  align-items: center;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.log-explorer__search {
+  min-width: 0;
+}
+
+
+.log-explorer__controls
+.ui-select {
+  width: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   Context
+   --------------------------------------------------------- */
+
+.log-explorer__context {
+  display: inline-flex;
+  align-items: center;
+
+  gap:
+    var(--space-2);
+
+  min-height:
+    var(--input-height-sm);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.6875rem;
+
+  white-space: nowrap;
+}
+
+
+.log-explorer__context svg {
+  color:
+    var(--color-brand-400);
+}
+
+
+.log-explorer__context
+span + span {
+  padding-left:
+    var(--space-2);
+
+  border-left:
+    1px solid
+    var(--color-border);
+}
+
+
+/* ---------------------------------------------------------
+   Header / Row Grid
+   --------------------------------------------------------- */
+
+.log-explorer__header,
+.log-explorer__row {
+  display: grid;
+
+  grid-template-columns:
+    10rem
+    5.5rem
+    10rem
+    minmax(20rem, 1fr)
+    2rem;
+
+  align-items: center;
+
+  width: 100%;
+
+  gap:
+    var(--space-3);
+}
+
+
+/* ---------------------------------------------------------
+   Header
+   --------------------------------------------------------- */
+
+.log-explorer__header {
+  min-width: 52rem;
+
+  padding:
+    var(--space-2)
+    var(--space-3);
+
+  color:
+    var(--color-text-muted);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md)
+    var(--radius-md)
+    0
+    0;
+
+  font-size:
+    0.65rem;
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    0.045em;
+}
+
+
+/* ---------------------------------------------------------
+   Stream
+   --------------------------------------------------------- */
+
+.log-explorer__stream {
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+
+  background:
+    var(--color-surface);
+
+  border-right:
+    1px solid
+    var(--color-border);
+
+  border-bottom:
+    1px solid
+    var(--color-border);
+
+  border-left:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    0
+    0
+    var(--radius-lg)
+    var(--radius-lg);
+}
+
+
+/* ---------------------------------------------------------
+   Row
+   --------------------------------------------------------- */
+
+.log-explorer__row {
+  min-width: 52rem;
+
+  min-height: 2.8rem;
+
+  padding:
+    var(--space-2)
+    var(--space-3);
+
+  color:
+    inherit;
+
+  text-align: left;
+
+  background:
+    transparent;
+
+  border: 0;
+
+  border-bottom:
+    1px solid
+    var(--color-border-subtle);
+
+  cursor: pointer;
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.log-explorer__row:last-child {
+  border-bottom: 0;
+}
+
+
+.log-explorer__row:hover {
+  background:
+    var(--color-surface-hover);
+}
+
+
+/* ---------------------------------------------------------
+   Timestamp
+   --------------------------------------------------------- */
+
+.log-explorer__timestamp {
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.65rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* ---------------------------------------------------------
+   Level
+   --------------------------------------------------------- */
+
+.log-explorer__level {
+  display: inline-flex;
+  align-items: center;
+
+  width: fit-content;
+
+  padding:
+    0.13rem
+    0.4rem;
+
+  color:
+    var(--color-text-secondary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-sm);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-transform:
+    uppercase;
+}
+
+
+.log-explorer__level--info {
+  color:
+    var(--color-info);
+
+  border-color:
+    var(--color-info-border);
+}
+
+
+.log-explorer__level--warning {
+  color:
+    var(--color-warning);
+
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.log-explorer__level--error,
+.log-explorer__level--critical {
+  color:
+    var(--color-critical);
+
+  border-color:
+    var(--color-critical-border);
+}
+
+
+.log-explorer__level--debug,
+.log-explorer__level--trace {
+  color:
+    var(--color-text-tertiary);
+}
+
+
+/* ---------------------------------------------------------
+   Source
+   --------------------------------------------------------- */
+
+.log-explorer__source {
+  display: inline-flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.65rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.log-explorer__source svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-text-muted);
+}
+
+
+/* ---------------------------------------------------------
+   Message
+   --------------------------------------------------------- */
+
+.log-explorer__message {
+  overflow: hidden;
+
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.7rem;
+
+  line-height:
+    var(--line-height-normal);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* ---------------------------------------------------------
+   Chevron
+   --------------------------------------------------------- */
+
+.log-explorer__chevron {
+  color:
+    var(--color-text-muted);
+
+  transition:
+    color
+      var(--duration-fast)
+      var(--ease-standard),
+    transform
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.log-explorer__row:hover
+.log-explorer__chevron {
+  color:
+    var(--color-brand-400);
+
+  transform:
+    translateX(2px);
+}
+
+
+/* ---------------------------------------------------------
+   Loading
+   --------------------------------------------------------- */
+
+.log-explorer__row--loading {
+  cursor: default;
+}
+
+
+.log-explorer__skeleton {
+  position: relative;
+
+  overflow: hidden;
+
+  height: 0.65rem;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.log-explorer__skeleton--time {
+  width: 7rem;
+}
+
+
+.log-explorer__skeleton--level {
+  width: 3.5rem;
+}
+
+
+.log-explorer__skeleton--source {
+  width: 7rem;
+}
+
+
+.log-explorer__skeleton--message {
+  width: 75%;
+}
+
+
+.log-explorer__skeleton::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    log-explorer-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes log-explorer-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .log-explorer__controls {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .log-explorer__search {
+    grid-column:
+      1 / -1;
+  }
+
+  .log-explorer__context {
+    width: fit-content;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .log-explorer__controls {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .log-explorer__search {
+    grid-column:
+      auto;
+  }
+
+  .log-explorer__context {
+    width: 100%;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Reduced Motion
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .log-explorer__row,
+  .log-explorer__chevron {
+    transition: none;
+  }
+
+  .log-explorer__row:hover
+  .log-explorer__chevron {
+    transform: none;
+  }
+
+  .log-explorer__skeleton::after {
+    animation: none;
+  }
+}

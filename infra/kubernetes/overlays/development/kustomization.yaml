@@ -64,6 +64,10 @@ patches:
         value: development
 
       - op: replace
+        path: /data/OSHA_KUBERNETES_TARGET_ID
+        value: atonixcorp
+
+      - op: replace
         path: /data/OSHA_DRY_RUN
         value: "true"
 
@@ -115,6 +119,38 @@ patches:
         path: /spec/replicas
         value: 1
 
+      - op: replace
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: Never
+
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/cpu
+        value: "100m"
+
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/memory
+        value: "128Mi"
+
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/cpu
+        value: "1"
+
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/memory
+        value: "1Gi"
+
+
+  # -----------------------------------------------------------------
+  # Console
+  # -----------------------------------------------------------------
+
+  - target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: osha-console
+
+    patch: |-
       - op: replace
         path: /spec/template/spec/containers/0/imagePullPolicy
         value: Never
@@ -206,3 +242,23 @@ patches:
       - op: replace
         path: /spec/template/spec/containers/0/resources/limits/memory
         value: "1Gi"
+
+
+  # -----------------------------------------------------------------
+  # Kubernetes inventory collector
+  # -----------------------------------------------------------------
+
+  - target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: osha-kubernetes-collector
+
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+
+      - op: replace
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: Never

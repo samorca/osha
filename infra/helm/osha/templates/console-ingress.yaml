@@ -1,0 +1,35 @@
+{{- if and .Values.console.enabled .Values.console.ingress.enabled }}
+{{- if not .Values.console.ingress.host }}
+{{- fail "console.ingress.enabled requires console.ingress.host to be set." }}
+{{- end }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+
+metadata:
+  name: {{ printf "%s-console" (include "osha.fullname" .) | trunc 63 | trimSuffix "-" }}
+  namespace: {{ include "osha.namespace" . }}
+  labels:
+    {{- include "osha.labels" . | nindent 4 }}
+    app.kubernetes.io/component: console
+  {{- with .Values.console.ingress.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+
+spec:
+  {{- with .Values.console.ingress.className }}
+  ingressClassName: {{ . | quote }}
+  {{- end }}
+  rules:
+    - host: {{ .Values.console.ingress.host | quote }}
+      http:
+        paths:
+          - path: {{ .Values.console.ingress.path | quote }}
+            pathType: {{ .Values.console.ingress.pathType }}
+            backend:
+              service:
+                name: {{ printf "%s-console" (include "osha.fullname" .) | trunc 63 | trimSuffix "-" }}
+                port:
+                  number: {{ .Values.console.service.port }}
+{{- end }}

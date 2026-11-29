@@ -1,0 +1,575 @@
+/* =========================================================
+   OSHA Console
+   Settings Section
+   ========================================================= */
+
+.settings-section {
+  width: 100%;
+  min-width: 0;
+
+  padding:
+    var(--space-5);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.settings-section__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  min-width: 0;
+
+  gap:
+    var(--space-4);
+}
+
+
+.settings-section__heading {
+  display: flex;
+  align-items: flex-start;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+}
+
+
+.settings-section__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width:
+    2.25rem;
+
+  height:
+    2.25rem;
+
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.08);
+
+  border:
+    1px solid
+    rgba(6, 182, 212, 0.14);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.settings-section__heading-copy {
+  min-width: 0;
+}
+
+
+.settings-section__title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+
+.settings-section__title-row h2 {
+  margin:
+    0;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  line-height:
+    var(--line-height-tight);
+}
+
+
+.settings-section__description {
+  max-width:
+    58rem;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+.settings-section__action {
+  display: inline-flex;
+  align-items: center;
+
+  flex:
+    0 0 auto;
+
+  gap:
+    var(--space-2);
+}
+
+
+/* =========================================================
+   Read Only
+   ========================================================= */
+
+.settings-section__read-only {
+  display: inline-flex;
+  align-items: center;
+
+  gap:
+    var(--space-1);
+
+  padding:
+    0.15rem
+    0.4rem;
+
+  color:
+    var(--color-text-muted);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-sm);
+
+  font-size:
+    0.625rem;
+
+  font-weight:
+    var(--font-weight-medium);
+
+  white-space:
+    nowrap;
+}
+
+
+.settings-section__read-only svg {
+  flex:
+    0 0 auto;
+}
+
+
+/* =========================================================
+   Warning
+   ========================================================= */
+
+.settings-section__warning {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-4);
+
+  padding:
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-warning-soft);
+
+  border:
+    1px solid
+    var(--color-warning-border);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+.settings-section__warning > svg {
+  flex:
+    0 0 auto;
+
+  margin-top:
+    0.1rem;
+
+  color:
+    var(--color-warning);
+}
+
+
+.settings-section__warning > div {
+  min-width:
+    0;
+
+  overflow-wrap:
+    anywhere;
+}
+
+
+/* =========================================================
+   Body
+   ========================================================= */
+
+.settings-section__body {
+  width: 100%;
+  min-width: 0;
+
+  margin-top:
+    var(--space-5);
+}
+
+
+/* =========================================================
+   Footer
+   ========================================================= */
+
+.settings-section__footer {
+  width: 100%;
+  min-width: 0;
+
+  margin-top:
+    var(--space-5);
+
+  padding-top:
+    var(--space-4);
+
+  border-top:
+    1px solid
+    var(--color-border-subtle);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Tone: Info
+   ========================================================= */
+
+.settings-section--info {
+  border-color:
+    var(--color-info-border);
+}
+
+
+.settings-section--info
+.settings-section__icon {
+  color:
+    var(--color-info);
+
+  background:
+    var(--color-info-soft);
+
+  border-color:
+    var(--color-info-border);
+}
+
+
+/* =========================================================
+   Tone: Warning
+   ========================================================= */
+
+.settings-section--warning {
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.settings-section--warning
+.settings-section__icon {
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-warning-soft);
+
+  border-color:
+    var(--color-warning-border);
+}
+
+
+/* =========================================================
+   Tone: Critical
+   ========================================================= */
+
+.settings-section--critical {
+  border-color:
+    var(--color-critical-border);
+}
+
+
+.settings-section--critical
+.settings-section__icon {
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+
+  border-color:
+    var(--color-critical-border);
+}
+
+
+/* =========================================================
+   Read-Only Section
+   ========================================================= */
+
+.settings-section--read-only {
+  background:
+    var(--color-background-secondary);
+}
+
+
+.settings-section--read-only
+.settings-section__icon {
+  color:
+    var(--color-text-muted);
+
+  background:
+    var(--color-surface);
+
+  border-color:
+    var(--color-border-subtle);
+}
+
+
+/* =========================================================
+   Disabled
+   ========================================================= */
+
+.settings-section--disabled {
+  position: relative;
+
+  opacity:
+    0.6;
+}
+
+
+.settings-section--disabled
+.settings-section__body,
+.settings-section--disabled
+.settings-section__footer {
+  pointer-events:
+    none;
+
+  user-select:
+    none;
+}
+
+
+/*
+ * aria-disabled is presentation and accessibility metadata.
+ * Backend authorization remains authoritative.
+ */
+.settings-section--disabled
+.settings-section__action {
+  pointer-events:
+    none;
+}
+
+
+/* =========================================================
+   Compact
+   ========================================================= */
+
+.settings-section--compact {
+  padding:
+    var(--space-4);
+}
+
+
+.settings-section--compact
+.settings-section__body {
+  margin-top:
+    var(--space-4);
+}
+
+
+.settings-section--compact
+.settings-section__footer {
+  margin-top:
+    var(--space-4);
+
+  padding-top:
+    var(--space-3);
+}
+
+
+.settings-section--compact
+.settings-section__icon {
+  width:
+    2rem;
+
+  height:
+    2rem;
+}
+
+
+/* =========================================================
+   Focus Within
+   ========================================================= */
+
+.settings-section:focus-within {
+  border-color:
+    var(--color-border);
+}
+
+
+/* =========================================================
+   Hover
+   ========================================================= */
+
+@media (hover: hover) {
+  .settings-section:not(
+    .settings-section--disabled
+  ) {
+    transition:
+      border-color
+        var(--duration-fast)
+        var(--ease-standard);
+  }
+
+
+  .settings-section:not(
+    .settings-section--disabled
+  ):hover {
+    border-color:
+      var(--color-border);
+  }
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 700px) {
+  .settings-section {
+    padding:
+      var(--space-4);
+  }
+
+
+  .settings-section__header {
+    flex-direction:
+      column;
+
+    gap:
+      var(--space-3);
+  }
+
+
+  .settings-section__action {
+    width:
+      100%;
+
+    justify-content:
+      flex-start;
+  }
+
+
+  .settings-section__description {
+    max-width:
+      none;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .settings-section {
+    padding:
+      var(--space-3);
+
+    border-radius:
+      var(--radius-md);
+  }
+
+
+  .settings-section__heading {
+    gap:
+      var(--space-2);
+  }
+
+
+  .settings-section__icon {
+    width:
+      2rem;
+
+    height:
+      2rem;
+  }
+
+
+  .settings-section__body {
+    margin-top:
+      var(--space-4);
+  }
+
+
+  .settings-section__warning {
+    margin-top:
+      var(--space-3);
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-section:not(
+    .settings-section--disabled
+  ) {
+    transition:
+      none;
+  }
+}

@@ -1,15 +1,37 @@
 import {
-  Boxes,
+  Activity,
   BrainCircuit,
+  Boxes,
   ChevronRight,
+  RefreshCw,
   Siren,
   Sparkles,
   Waypoints,
+  Wrench,
 } from "lucide-react";
 
 import {
   Link,
 } from "react-router-dom";
+
+import {
+  useQueries,
+  useQuery,
+} from "@tanstack/react-query";
+
+import {
+  getAcceleratorMetrics,
+  getAccelerators,
+  getHealth,
+  getIncidents,
+  getKubernetesTopology,
+  getModels,
+  getRemediationPlans,
+} from "@/services/api/endpoints";
+
+import type {
+  AcceleratorMetricsResponse,
+} from "@/types/api";
 
 import {
   ROUTES,
@@ -33,88 +55,410 @@ import Card, {
 } from "@/components/ui/Card";
 
 import EmptyState from "@/components/ui/EmptyState";
-
 import StatusBadge from "@/components/ui/StatusBadge";
+import type {
+  OperationalStatus,
+} from "@/components/ui/StatusBadge";
 
 import ActiveIncidents from "@/features/dashboard/components/ActiveIncidents";
-
-import HealthScore from "@/features/dashboard/components/HealthScore";
-
+import type {
+  DashboardIncident,
+} from "@/features/dashboard/components/ActiveIncidents";
 import RecentActivity from "@/features/dashboard/components/RecentActivity";
-
+import type {
+  DashboardActivity,
+} from "@/features/dashboard/components/RecentActivity";
 import ResourceSummary from "@/features/dashboard/components/ResourceSummary";
-
 import StatusCard from "@/features/dashboard/components/StatusCard";
+
+import "./OverviewPage.css";
 
 
 /* =========================================================
    OSHA Console
-   Overview Page
+   Operations Overview
    ========================================================= */
 
 
-/*
- * The Overview page is intentionally composed without fake
- * operational telemetry.
- *
- * Until the OSHA API is connected:
- *
- * - health score is unavailable
- * - resource counts are unavailable
- * - incidents are empty
- * - anomaly counts are unavailable
- * - forecasts are unavailable
- * - topology is unavailable
- * - activity is unavailable
- *
- * The page structure is production-oriented and ready for
- * real data to be supplied later.
- */
+/* =========================================================
+   OverviewPage
+   ========================================================= */
+
+const REFRESH_INTERVAL = 30_000;
+
+const ACTIVE_INCIDENT_STATUSES = new Set([
+  "open",
+  "investigating",
+  "mitigated",
+]);
+
+function mapHealthStatus(status?: string): OperationalStatus {
+  switch (status?.toLowerCase()) {
+    case "healthy":
+    case "ready":
+    case "ok":
+      return "healthy";
+    case "degraded":
+    case "warning":
+      return "warning";
+    case "critical":
+    case "failed":
+    case "unhealthy":
+      return "critical";
+    case "offline":
+      return "offline";
+    default:
+      return "unknown";
+  }
+}
+
+function numericValue(value: unknown): number | null {
+  return typeof value === "number" && Number.isFinite(value)
+    ? value
+    : null;
+}
+
+function getMemoryUtilization(
+  metrics?: AcceleratorMetricsResponse["metrics"],
+): number | null {
+  const memory = metrics?.memory;
+  const utilization = numericValue(memory?.utilization_percent);
+  if (utilization !== null) {
+    return utilization;
+  }
+
+  const used = numericValue(memory?.used_bytes);
+  const total = numericValue(memory?.total_bytes);
+  return used !== null && total !== null && total > 0
+    ? (used / total) * 100
+    : null;
+}
+
+function mean(values: Array<number | null>): number | null {
+  const reported = values.filter(
+    (value): value is number => value !== null,
+  );
+  return reported.length > 0
+    ? reported.reduce((sum, value) => sum + value, 0) / reported.length
+    : null;
+}
+
+function incidentSeverity(severity: string): DashboardIncident["severity"] {
+  switch (severity.toLowerCase()) {
+    case "critical":
+      return "critical";
+    case "high":
+      return "high";
+    case "medium":
+      return "medium";
+    case "low":
+      return "low";
+    default:
+      return "info";
+  }
+}
+
+function formatTimestamp(timestamp?: string | null): string | undefined {
+  if (!timestamp) {
+    return undefined;
+  }
+
+  const date = new Date(timestamp);
+  return Number.isNaN(date.getTime())
+    ? undefined
+    : date.toLocaleString();
+}
 
 export function OverviewPage() {
+  const healthQuery = useQuery({
+    queryKey: ["dashboard", "health"],
+    queryFn: getHealth,
+    refetchInterval: REFRESH_INTERVAL,
+    retry: 1,
+  });
+  const topologyQuery = useQuery({
+    queryKey: ["kubernetes", "topology", "all"],
+    queryFn: () => getKubernetesTopology(),
+    refetchInterval: REFRESH_INTERVAL,
+    retry: 1,
+  });
+  const acceleratorQuery = useQuery({
+    queryKey: ["dashboard", "accelerators"],
+    queryFn: getAccelerators,
+    refetchInterval: REFRESH_INTERVAL,
+    retry: 1,
+  });
+  const incidentsQuery = useQuery({
+    queryKey: ["dashboard", "incidents"],
+    queryFn: () => getIncidents({ limit: 1000 }),
+    refetchInterval: REFRESH_INTERVAL,
+    retry: 1,
+  });
+  const remediationQuery = useQuery({
+    queryKey: ["remediation", "plans"],
+    queryFn: () => getRemediationPlans({ limit: 1000 }),
+    refetchInterval: REFRESH_INTERVAL,
+    retry: 1,
+  });
+  const modelsQuery = useQuery({
+    queryKey: ["models", "inventory"],
+    queryFn: () => getModels({ limit: 1000 }),
+    refetchInterval: REFRESH_INTERVAL,
+    retry: 1,
+  });
+
+  const metricDevices = (acceleratorQuery.data?.devices ?? []).filter(
+    (device) =>
+      device.available &&
+      ["cpu", "cuda", "rocm"].includes(device.kind.toLowerCase()),
+  );
+  const metricQueries = useQueries({
+    queries: metricDevices.map((device) => ({
+      queryKey: ["infrastructure", "accelerator-metrics", device.device_id],
+      queryFn: () => getAcceleratorMetrics(device.device_id),
+      refetchInterval: REFRESH_INTERVAL,
+      retry: 1,
+    })),
+  });
+
+  const queries = [
+    healthQuery,
+    topologyQuery,
+    acceleratorQuery,
+    incidentsQuery,
+    remediationQuery,
+    modelsQuery,
+  ];
+  const hasData = queries.some((query) => query.data !== undefined);
+  const hasError =
+    queries.some((query) => query.isError) ||
+    metricQueries.some((query) => query.isError);
+  const isRefreshing =
+    queries.some((query) => query.isFetching) ||
+    metricQueries.some((query) => query.isFetching);
+  const lastUpdated = Math.max(
+    0,
+    ...queries.map((query) => query.dataUpdatedAt),
+    ...metricQueries.map((query) => query.dataUpdatedAt),
+  );
+  const headerStatus: OperationalStatus = hasError
+    ? hasData
+      ? "warning"
+      : "critical"
+    : mapHealthStatus(healthQuery.data?.status);
+  const headerStatusLabel = hasError
+    ? hasData
+      ? "Partial data"
+      : "Unavailable"
+    : hasData
+      ? "Live data"
+      : "Connecting";
+
+  const topologyNodes = topologyQuery.data?.nodes ?? [];
+  const statusCounts = {
+    healthy: topologyNodes.filter((node) => node.status === "healthy").length,
+    warning: topologyNodes.filter((node) => node.status === "warning").length,
+    critical: topologyNodes.filter((node) => node.status === "critical").length,
+    offline: topologyNodes.filter((node) => node.status === "offline").length,
+    unknown: topologyNodes.filter((node) => node.status === "unknown").length,
+  };
+  const statusData = topologyQuery.data
+    ? [
+        { label: "Healthy", value: statusCounts.healthy, color: "var(--color-success)" },
+        { label: "Warning", value: statusCounts.warning, color: "var(--color-warning)" },
+        { label: "Critical", value: statusCounts.critical, color: "var(--color-critical)" },
+        { label: "Offline", value: statusCounts.offline, color: "var(--color-offline)" },
+        { label: "Unknown", value: statusCounts.unknown, color: "var(--color-unknown)" },
+      ]
+    : [];
+
+  const cpuUtilization = mean(
+    metricQueries.map((query) =>
+      numericValue(query.data?.metrics.cpu_percent),
+    ),
+  );
+  const memoryUtilizationPercent = mean(
+    metricQueries.map((query) =>
+      getMemoryUtilization(query.data?.metrics),
+    ),
+  );
+
+  const incidents = incidentsQuery.data?.incidents ?? [];
+  const activeIncidents = incidents
+    .filter((incident) =>
+      ACTIVE_INCIDENT_STATUSES.has(incident.status.toLowerCase()),
+    )
+    .map<DashboardIncident>((incident) => ({
+      id: incident.incident_id,
+      title: incident.title,
+      severity: incidentSeverity(incident.severity),
+      status: incident.status,
+      resource: incident.service ?? undefined,
+      environment: incident.environment ?? undefined,
+      startedAt: formatTimestamp(incident.created_at),
+    }));
+  const recentActivities = [...incidents]
+    .sort(
+      (left, right) =>
+        new Date(right.updated_at).getTime() -
+        new Date(left.updated_at).getTime(),
+    )
+    .map<DashboardActivity>((incident) => ({
+      id: incident.incident_id,
+      type: "incident",
+      title: incident.title,
+      description: incident.summary ?? undefined,
+      resource: incident.service ?? undefined,
+      timestamp: formatTimestamp(incident.updated_at),
+      href: ROUTES.incidents.root,
+    }));
+
+  const plans = remediationQuery.data?.plans ?? [];
+  const pendingApprovals = plans.filter(
+    (plan) => plan.status === "pending_approval",
+  ).length;
+  const executingPlans = plans.filter(
+    (plan) => plan.status === "executing",
+  ).length;
+  const failedPlans = plans.filter(
+    (plan) => plan.status === "failed",
+  ).length;
+  const models = modelsQuery.data?.models ?? [];
+  const anomalyModels = models.filter(
+    (model) => model.family === "anomaly",
+  );
+  const rootCauseModels = models.filter(
+    (model) => model.family === "incident_root_cause",
+  );
+  const capacityModels = models.filter(
+    (model) => model.family === "capacity_forecasting",
+  );
+  const registeredModels =
+    modelsQuery.data
+      ? modelsQuery.data.pagination.total ?? models.length
+      : undefined;
+  const loadedModels =
+    modelsQuery.data
+      ? models.filter((model) => model.loaded).length
+      : undefined;
+  const telemetryUnavailable =
+    acceleratorQuery.isError ||
+    metricQueries.some((query) => query.isError);
+  const modelStatus: OperationalStatus = modelsQuery.data
+    ? modelsQuery.isError
+      ? "warning"
+      : "healthy"
+    : modelsQuery.isError
+      ? "critical"
+      : "unknown";
+  const modelStatusLabel = modelsQuery.data
+    ? modelsQuery.isError
+      ? "Stale"
+      : "Live"
+    : modelsQuery.isError
+      ? "Unavailable"
+      : "Loading";
+
+  const resourceMetrics = [
+    {
+      id: "cpu",
+      type: "cpu" as const,
+      label: "CPU",
+      value: cpuUtilization,
+      unit: "%",
+      status: cpuUtilization === null ? "unknown" as const : "info" as const,
+      description: cpuUtilization === null
+        ? telemetryUnavailable
+          ? "CPU telemetry unavailable"
+          : "No CPU telemetry reported"
+        : "Mean utilization across reporting devices",
+    },
+    {
+      id: "memory",
+      type: "memory" as const,
+      label: "Memory",
+      value: memoryUtilizationPercent,
+      unit: "%",
+      status: memoryUtilizationPercent === null ? "unknown" as const : "info" as const,
+      description: memoryUtilizationPercent === null
+        ? telemetryUnavailable
+          ? "Memory telemetry unavailable"
+          : "No memory telemetry reported"
+        : "Mean utilization across reporting devices",
+    },
+    {
+      id: "storage",
+      type: "storage" as const,
+      label: "Storage",
+      value: null,
+      status: "unknown" as const,
+      description: "Not reported by available APIs",
+    },
+    {
+      id: "network",
+      type: "network" as const,
+      label: "Network",
+      value: null,
+      status: "unknown" as const,
+      description: "Not reported by available APIs",
+    },
+  ];
+
+  async function refreshDashboard() {
+    await Promise.all(queries.map((query) => query.refetch()));
+    await Promise.all(metricQueries.map((query) => query.refetch()));
+  }
+
   return (
-    <ContentArea size="wide">
+    <ContentArea
+      size="wide"
+      className="overview-page"
+    >
 
       {/* ===================================================
-          Page Header
+          Header
           =================================================== */}
 
       <PageHeader
+        eyebrow="Operations"
         title="Overview"
-        description="Infrastructure health, operational intelligence, incidents, forecasts, and recent system activity."
         showBreadcrumbs={false}
         status={
-          <StatusBadge
-            status="unknown"
-            label="Awaiting data"
-            size="sm"
-          />
+          <div className="overview-page__header-status">
+            <StatusBadge
+              status={headerStatus}
+              label={headerStatusLabel}
+              size="sm"
+            />
+
+            <span>
+              {lastUpdated > 0
+                ? `Last updated ${new Date(lastUpdated).toLocaleTimeString()}`
+                : "Waiting for live data"}
+            </span>
+          </div>
         }
         actions={
           <>
-            <Link
-              to={
-                ROUTES.infrastructure.topology
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={isRefreshing}
+              onClick={() => {
+                void refreshDashboard();
+              }}
+              leftIcon={
+                <RefreshCw
+                  size={15}
+                  strokeWidth={1.8}
+                />
               }
             >
-              <Button
-                variant="secondary"
-                size="sm"
-                leftIcon={
-                  <Waypoints
-                    size={15}
-                    strokeWidth={1.8}
-                  />
-                }
-              >
-                View Topology
-              </Button>
-            </Link>
+              Refresh
+            </Button>
 
             <Link
-              to={
-                ROUTES.incidents.root
-              }
+              to={ROUTES.incidents.root}
             >
               <Button
                 variant="primary"
@@ -135,131 +479,57 @@ export function OverviewPage() {
 
 
       {/* ===================================================
-          Operational Summary
+          Core Infrastructure Utilization
           =================================================== */}
 
       <ContentSection
-        title="Operational Summary"
-        description="Current infrastructure health and operational workload."
-      >
-        <ContentGrid columns={12}>
+        title="Infrastructure Utilization"
+        actions={
+          <Link
+            to={
+              ROUTES.infrastructure.root
+            }
+            className="overview-page__header-link"
+          >
+            Infrastructure
 
-          <div className="content-span-6">
-            <HealthScore
-              score={null}
-              status="unknown"
-              compact
+            <ChevronRight
+              size={13}
+              strokeWidth={1.8}
+              aria-hidden="true"
             />
-          </div>
-
-          <div className="content-span-6">
-            <ContentGrid columns={2}>
-
-              <StatusCard
-                title="Resources"
-                value="--"
-                label="Discovered resources"
-                icon={
-                  <Boxes
-                    size={16}
-                    strokeWidth={1.8}
-                  />
-                }
-                status="unknown"
-                statusLabel="No data"
-                href={
-                  ROUTES.infrastructure.resources
-                }
-                linkLabel="View resources"
-              />
-
-              <StatusCard
-                title="Incidents"
-                value="--"
-                label="Active incidents"
-                icon={
-                  <Siren
-                    size={16}
-                    strokeWidth={1.8}
-                  />
-                }
-                status="unknown"
-                statusLabel="No data"
-                href={
-                  ROUTES.incidents.root
-                }
-                linkLabel="Open incidents"
-              />
-
-              <StatusCard
-                title="Anomalies"
-                value="--"
-                label="Active detections"
-                icon={
-                  <BrainCircuit
-                    size={16}
-                    strokeWidth={1.8}
-                  />
-                }
-                status="unknown"
-                statusLabel="No data"
-                href={
-                  ROUTES.intelligence.anomalies
-                }
-                linkLabel="View anomalies"
-              />
-
-              <StatusCard
-                title="Forecasts"
-                value="--"
-                label="Active forecasts"
-                icon={
-                  <Sparkles
-                    size={16}
-                    strokeWidth={1.8}
-                  />
-                }
-                status="unknown"
-                statusLabel="No data"
-                href={
-                  ROUTES.intelligence.forecasting
-                }
-                linkLabel="View forecasts"
-              />
-
-            </ContentGrid>
-          </div>
-
-        </ContentGrid>
+          </Link>
+        }
+      >
+        <ResourceSummary
+          metrics={resourceMetrics}
+          title=""
+          description=""
+          loading={
+            !acceleratorQuery.data ||
+            metricQueries.some((query) => query.isPending)
+          }
+        />
       </ContentSection>
 
 
       {/* ===================================================
-          Resource Health
-          =================================================== */}
-
-      <ContentSection>
-        <ResourceSummary />
-      </ContentSection>
-
-
-      {/* ===================================================
-          Infrastructure + Active Incidents
+          Resource Status + Operational Summary
           =================================================== */}
 
       <ContentSection>
         <ContentGrid columns={12}>
 
           {/* ------------------------------------------------
-              Infrastructure Status
+              Resource Status
               ------------------------------------------------ */}
 
-          <Card className="content-span-7">
+          <Card className="content-span-7 overview-page__resource-status">
             <CardHeader
-              title="Infrastructure Status"
-              description="Resource state distribution across the selected environment."
+              title="Resource Status"
+              description="Kubernetes resources grouped by reported state."
               icon={
-                <Boxes
+                <Activity
                   size={16}
                   strokeWidth={1.8}
                 />
@@ -267,28 +537,42 @@ export function OverviewPage() {
               action={
                 <Link
                   to={
-                    ROUTES.infrastructure.root
+                    ROUTES.infrastructure.resources
                   }
+                  className="overview-page__header-link"
                 >
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                  >
-                    Infrastructure
-                  </Button>
+                  Resources
+
+                  <ChevronRight
+                    size={13}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
                 </Link>
               }
             />
 
             <CardContent>
               <DistributionChart
-                data={[]}
+                data={statusData}
                 height={280}
                 valueLabel="Resources"
                 emptyState={
                   <EmptyState
-                    title="No infrastructure data"
-                    description="Resource health distribution will appear here after OSHA data is connected."
+                    title={
+                      topologyQuery.isError
+                        ? "Resource status unavailable"
+                        : topologyQuery.isPending
+                          ? "Loading resource status"
+                          : "No resource status reported"
+                    }
+                    description={
+                      topologyQuery.isError
+                        ? "Kubernetes resource status could not be loaded."
+                        : topologyQuery.isPending
+                          ? "Loading the latest Kubernetes topology."
+                          : "The Kubernetes topology API returned no resources."
+                    }
                     compact
                   />
                 }
@@ -298,14 +582,149 @@ export function OverviewPage() {
 
 
           {/* ------------------------------------------------
-              Incidents
+              Operational Summary
               ------------------------------------------------ */}
 
-          <div className="content-span-5">
-            <ActiveIncidents
-              incidents={[]}
-              maxItems={5}
+          <div className="content-span-5 overview-page__operational-summary">
+
+            <StatusCard
+              title="Resources"
+              value={
+                topologyQuery.data
+                  ? topologyNodes.length
+                  : "Unavailable"
+              }
+              label="Kubernetes resources"
+              icon={
+                <Boxes
+                  size={16}
+                  strokeWidth={1.8}
+                />
+              }
+              status={
+                topologyQuery.data
+                  ? topologyQuery.isError
+                    ? "warning"
+                    : "healthy"
+                  : topologyQuery.isError
+                    ? "critical"
+                    : "unknown"
+              }
+              statusLabel={
+                topologyQuery.data
+                  ? topologyQuery.isError
+                    ? "Stale"
+                    : "Live"
+                  : topologyQuery.isError
+                    ? "Unavailable"
+                    : "Loading"
+              }
+              loading={topologyQuery.isPending}
+              href={
+                ROUTES.infrastructure.resources
+              }
+              linkLabel="Inventory"
             />
+
+            <StatusCard
+              title="Incidents"
+              value={
+                incidentsQuery.data
+                  ? activeIncidents.length
+                  : "Unavailable"
+              }
+              label="Active incidents"
+              icon={
+                <Siren
+                  size={16}
+                  strokeWidth={1.8}
+                />
+              }
+              status={
+                incidentsQuery.data
+                  ? incidentsQuery.isError
+                    ? "warning"
+                    : activeIncidents.length > 0
+                      ? "warning"
+                      : "healthy"
+                  : incidentsQuery.isError
+                    ? "critical"
+                    : "unknown"
+              }
+              statusLabel={
+                incidentsQuery.data
+                  ? incidentsQuery.isError
+                    ? "Stale"
+                    : "Live"
+                  : incidentsQuery.isError
+                    ? "Unavailable"
+                    : "Loading"
+              }
+              loading={incidentsQuery.isPending}
+              href={
+                ROUTES.incidents.root
+              }
+              linkLabel="Investigate"
+            />
+
+            <StatusCard
+              title="Anomaly Models"
+              value={modelsQuery.data ? anomalyModels.length : "Unavailable"}
+              label="Registered models"
+              icon={
+                <BrainCircuit
+                  size={16}
+                  strokeWidth={1.8}
+                />
+              }
+              status={modelStatus}
+              statusLabel={modelStatusLabel}
+              loading={modelsQuery.isPending}
+              href={
+                ROUTES.models.root
+              }
+              linkLabel="Inventory"
+            />
+
+            <StatusCard
+              title="Approvals"
+              value={
+                remediationQuery.data
+                  ? pendingApprovals
+                  : "Unavailable"
+              }
+              label="Pending remediation"
+              icon={
+                <Wrench
+                  size={16}
+                  strokeWidth={1.8}
+                />
+              }
+              status={
+                remediationQuery.data
+                  ? remediationQuery.isError
+                    ? "warning"
+                    : "healthy"
+                  : remediationQuery.isError
+                    ? "critical"
+                    : "unknown"
+              }
+              statusLabel={
+                remediationQuery.data
+                  ? remediationQuery.isError
+                    ? "Stale"
+                    : "Live"
+                  : remediationQuery.isError
+                    ? "Unavailable"
+                    : "Loading"
+              }
+              loading={remediationQuery.isPending}
+              href={
+                ROUTES.remediation.approvals
+              }
+              linkLabel="Review"
+            />
+
           </div>
 
         </ContentGrid>
@@ -313,20 +732,34 @@ export function OverviewPage() {
 
 
       {/* ===================================================
-          Intelligence + Forecasting
+          Active Operational Conditions
           =================================================== */}
 
-      <ContentSection>
+      <ContentSection
+        title="Needs Attention"
+        description="Incidents and operational findings requiring investigation."
+      >
         <ContentGrid columns={12}>
 
-          {/* ------------------------------------------------
-              Intelligence
-              ------------------------------------------------ */}
+          <div className="content-span-7">
+            <ActiveIncidents
+              incidents={activeIncidents}
+              totalCount={activeIncidents.length}
+              error={
+                incidentsQuery.isError && !incidentsQuery.data
+                  ? "Unable to load current incident data."
+                  : undefined
+              }
+              loading={incidentsQuery.isPending}
+              maxItems={5}
+            />
+          </div>
 
-          <Card className="content-span-6">
+
+          <Card className="content-span-5">
             <CardHeader
-              title="Intelligence"
-              description="Anomalies, correlations, predictions, and root-cause evidence."
+              title="Operational Findings"
+              description="Anomalies, correlations, predictions, and root-cause findings."
               icon={
                 <BrainCircuit
                   size={16}
@@ -338,104 +771,25 @@ export function OverviewPage() {
                   to={
                     ROUTES.intelligence.anomalies
                   }
+                  className="overview-page__header-link"
                 >
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    rightIcon={
-                      <ChevronRight
-                        size={13}
-                      />
-                    }
-                  >
-                    Intelligence
-                  </Button>
-                </Link>
-              }
-            />
+                  Intelligence
 
-            <CardContent>
-              <div className="overview-intelligence-grid">
-
-                <StatusCard
-                  title="Anomalies"
-                  value="--"
-                  label="Active"
-                  status="unknown"
-                  statusLabel="No data"
-                  href={
-                    ROUTES.intelligence.anomalies
-                  }
-                />
-
-                <StatusCard
-                  title="Correlations"
-                  value="--"
-                  label="Current findings"
-                  status="unknown"
-                  statusLabel="No data"
-                  href={
-                    ROUTES.intelligence.correlations
-                  }
-                />
-
-                <StatusCard
-                  title="Predictions"
-                  value="--"
-                  label="Active"
-                  status="unknown"
-                  statusLabel="No data"
-                  href={
-                    ROUTES.intelligence.predictions
-                  }
-                />
-
-              </div>
-            </CardContent>
-          </Card>
-
-
-          {/* ------------------------------------------------
-              Forecasts
-              ------------------------------------------------ */}
-
-          <Card className="content-span-6">
-            <CardHeader
-              title="Forecasting"
-              description="Capacity and infrastructure trends requiring future attention."
-              icon={
-                <Sparkles
-                  size={16}
-                  strokeWidth={1.8}
-                />
-              }
-              action={
-                <Link
-                  to={
-                    ROUTES.intelligence.forecasting
-                  }
-                >
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    rightIcon={
-                      <ChevronRight
-                        size={13}
-                      />
-                    }
-                  >
-                    Forecasting
-                  </Button>
+                  <ChevronRight
+                    size={13}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
                 </Link>
               }
             />
 
             <CardContent>
               <EmptyState
-                title="No forecast data"
-                description="Capacity and resource forecasts will appear here when forecasting data is connected."
+                title="No live findings feed"
+                description="The current API does not expose a live anomaly or root-cause findings list."
                 icon={
-                  <Sparkles
+                  <BrainCircuit
                     size={24}
                     strokeWidth={1.8}
                   />
@@ -450,48 +804,437 @@ export function OverviewPage() {
 
 
       {/* ===================================================
-          Infrastructure Topology
+          Operational Intelligence
           =================================================== */}
 
       <ContentSection
-        title="Infrastructure Topology"
-        description="Relationships between infrastructure resources and services."
-        actions={
-          <Link
-            to={
-              ROUTES.infrastructure.topology
-            }
-          >
-            <Button
-              variant="secondary"
-              size="sm"
-              rightIcon={
-                <ChevronRight
-                  size={14}
+        title="Operational Intelligence"
+        description="Live registered model inventory and the availability of operational feeds."
+      >
+        <ContentGrid columns={12}>
+
+          <Card className="content-span-4 overview-page__signal-card">
+            <CardHeader
+              title="Anomaly Models"
+              description="Registered anomaly detection models."
+              icon={
+                <BrainCircuit
+                  size={16}
                   strokeWidth={1.8}
                 />
               }
-            >
-              Open Topology
-            </Button>
-          </Link>
-        }
-      >
-        <Card>
-          <CardContent>
-            <EmptyState
-              title="Topology data not connected"
-              description="OSHA resource relationships will appear here after topology data is connected."
+            />
+
+            <CardContent>
+              <div className="overview-page__signal-value">
+                {modelsQuery.data
+                  ? anomalyModels.length
+                  : modelsQuery.isPending
+                    ? "Loading"
+                    : "Unavailable"}
+              </div>
+
+              <div className="overview-page__signal-label">
+                {modelsQuery.data
+                  ? `${anomalyModels.filter((model) => model.loaded).length} loaded`
+                  : modelsQuery.isPending
+                    ? "Loading model inventory"
+                    : "Model inventory unavailable"}
+              </div>
+
+              <Link
+                to={
+                  ROUTES.models.root
+                }
+                className="overview-page__signal-link"
+              >
+                Model inventory
+
+                <ChevronRight
+                  size={13}
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+              </Link>
+            </CardContent>
+          </Card>
+
+
+          <Card className="content-span-4 overview-page__signal-card">
+            <CardHeader
+              title="Root-cause Models"
+              description="Registered incident analysis models."
+              icon={
+                <Sparkles
+                  size={16}
+                  strokeWidth={1.8}
+                />
+              }
+            />
+
+            <CardContent>
+              <div className="overview-page__signal-value">
+                {modelsQuery.data
+                  ? rootCauseModels.length
+                  : modelsQuery.isPending
+                    ? "Loading"
+                    : "Unavailable"}
+              </div>
+
+              <div className="overview-page__signal-label">
+                {modelsQuery.data
+                  ? `${rootCauseModels.filter((model) => model.loaded).length} loaded`
+                  : modelsQuery.isPending
+                    ? "Loading model inventory"
+                    : "Model inventory unavailable"}
+              </div>
+
+              <Link
+                to={
+                  ROUTES.models.root
+                }
+                className="overview-page__signal-link"
+              >
+                Model inventory
+
+                <ChevronRight
+                  size={13}
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+              </Link>
+            </CardContent>
+          </Card>
+
+
+          <Card className="content-span-4 overview-page__signal-card">
+            <CardHeader
+              title="Capacity Models"
+              description="Registered capacity forecasting models."
+              icon={
+                <Sparkles
+                  size={16}
+                  strokeWidth={1.8}
+                />
+              }
+            />
+
+            <CardContent>
+              <div className="overview-page__signal-value">
+                {modelsQuery.data
+                  ? capacityModels.length
+                  : modelsQuery.isPending
+                    ? "Loading"
+                    : "Unavailable"}
+              </div>
+
+              <div className="overview-page__signal-label">
+                {modelsQuery.data
+                  ? `${capacityModels.filter((model) => model.loaded).length} loaded`
+                  : modelsQuery.isPending
+                    ? "Loading model inventory"
+                    : "Model inventory unavailable"}
+              </div>
+
+              <Link
+                to={
+                  ROUTES.models.root
+                }
+                className="overview-page__signal-link"
+              >
+                Model inventory
+
+                <ChevronRight
+                  size={13}
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+              </Link>
+            </CardContent>
+          </Card>
+
+        </ContentGrid>
+      </ContentSection>
+
+
+      {/* ===================================================
+          Topology + Remediation
+          =================================================== */}
+
+      <ContentSection>
+        <ContentGrid columns={12}>
+
+          {/* ------------------------------------------------
+              Topology
+              ------------------------------------------------ */}
+
+          <Card className="content-span-7">
+            <CardHeader
+              title="Infrastructure Topology"
+              description="Infrastructure relationships and resource dependencies."
               icon={
                 <Waypoints
-                  size={26}
+                  size={16}
                   strokeWidth={1.8}
                 />
               }
-              size="lg"
+              action={
+                <Link
+                  to={
+                    ROUTES.infrastructure.topology
+                  }
+                  className="overview-page__header-link"
+                >
+                  Explore
+
+                  <ChevronRight
+                    size={13}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                </Link>
+              }
             />
-          </CardContent>
-        </Card>
+
+            <CardContent>
+              {topologyQuery.data ? (
+                <div className="overview-page__remediation">
+                  <div className="overview-page__remediation-item">
+                    <span>Cluster</span>
+                    <strong>{topologyQuery.data.cluster_name}</strong>
+                  </div>
+                  <div className="overview-page__remediation-item">
+                    <span>Resources</span>
+                    <strong>{topologyNodes.length}</strong>
+                  </div>
+                  <div className="overview-page__remediation-item">
+                    <span>Relationships</span>
+                    <strong>{topologyQuery.data.edges.length}</strong>
+                  </div>
+                  <div className="overview-page__remediation-item">
+                    <span>Namespaces / nodes</span>
+                    <strong>
+                      {topologyQuery.data.summary.namespaces}
+                      {" / "}
+                      {topologyQuery.data.summary.nodes}
+                    </strong>
+                  </div>
+                  {topologyQuery.data.truncated && (
+                    <div className="overview-page__remediation-item">
+                      <span>Data note</span>
+                      <strong>Topology response truncated</strong>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <EmptyState
+                  title={
+                    topologyQuery.isError
+                      ? "Topology unavailable"
+                      : "Loading topology"
+                  }
+                  description={
+                    topologyQuery.isError
+                      ? "The Kubernetes topology API could not be loaded."
+                      : "Loading the latest Kubernetes topology."
+                  }
+                  icon={
+                    <Waypoints
+                      size={25}
+                      strokeWidth={1.8}
+                    />
+                  }
+                  compact
+                />
+              )}
+            </CardContent>
+          </Card>
+
+
+          {/* ------------------------------------------------
+              Remediation
+              ------------------------------------------------ */}
+
+          <Card className="content-span-5">
+            <CardHeader
+              title="Remediation"
+              description="Recommendations, approvals, and execution state."
+              icon={
+                <Wrench
+                  size={16}
+                  strokeWidth={1.8}
+                />
+              }
+              action={
+                <Link
+                  to={
+                    ROUTES.remediation.recommendations
+                  }
+                  className="overview-page__header-link"
+                >
+                  Review
+
+                  <ChevronRight
+                    size={13}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                </Link>
+              }
+            />
+
+            <CardContent>
+              <div className="overview-page__remediation">
+                <div className="overview-page__remediation-item">
+                  <span>
+                    Plans
+                  </span>
+
+                  <strong>
+                    {remediationQuery.data
+                      ? remediationQuery.data.pagination.total ??
+                        plans.length
+                      : "Unavailable"}
+                  </strong>
+                </div>
+
+                <div className="overview-page__remediation-item">
+                  <span>
+                    Awaiting approval
+                  </span>
+
+                  <strong>
+                    {remediationQuery.data
+                      ? pendingApprovals
+                      : "Unavailable"}
+                  </strong>
+                </div>
+
+                <div className="overview-page__remediation-item">
+                  <span>
+                    Executing
+                  </span>
+
+                  <strong>
+                    {remediationQuery.data
+                      ? executingPlans
+                      : "Unavailable"}
+                  </strong>
+                </div>
+
+                <div className="overview-page__remediation-item">
+                  <span>
+                    Failed
+                  </span>
+
+                  <strong>
+                    {remediationQuery.data
+                      ? failedPlans
+                      : "Unavailable"}
+                  </strong>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+        </ContentGrid>
+      </ContentSection>
+
+
+      {/* ===================================================
+          Platform State
+          =================================================== */}
+
+      <ContentSection
+        title="Platform State"
+        description="Live health components and model and accelerator inventory."
+      >
+        <div className="overview-page__platform-grid">
+
+          <div className="overview-page__platform-item">
+            <span>
+              API Components
+            </span>
+
+            <strong>
+              {healthQuery.data
+                ? healthQuery.data.components.length
+                : healthQuery.isPending
+                  ? "Loading"
+                  : "Unavailable"}
+            </strong>
+          </div>
+
+          <div className="overview-page__platform-item">
+            <span>
+              Registered Models
+            </span>
+
+            <strong>
+              {registeredModels ??
+                (modelsQuery.isPending ? "Loading" : "Unavailable")}
+            </strong>
+          </div>
+
+          <div className="overview-page__platform-item">
+            <span>
+              Loaded Models
+            </span>
+
+            <strong>
+              {loadedModels ??
+                (modelsQuery.isPending ? "Loading" : "Unavailable")}
+            </strong>
+          </div>
+
+          <div className="overview-page__platform-item">
+            <span>
+              Accelerator Devices
+            </span>
+
+            <strong>
+              {acceleratorQuery.data?.device_count ??
+                (acceleratorQuery.isPending ? "Loading" : "Unavailable")}
+            </strong>
+          </div>
+
+          <div className="overview-page__platform-item">
+            <span>
+              API
+            </span>
+
+            <StatusBadge
+              status={
+                healthQuery.data
+                  ? healthQuery.isError
+                    ? "warning"
+                    : mapHealthStatus(healthQuery.data.status)
+                  : healthQuery.isError
+                    ? "critical"
+                    : "unknown"
+              }
+              label={
+                healthQuery.data
+                  ? healthQuery.isError
+                    ? "Stale"
+                    : healthQuery.data.status
+                  : healthQuery.isError
+                    ? "Unavailable"
+                    : "Loading"
+              }
+              size="sm"
+            />
+          </div>
+
+          <div className="overview-page__platform-item">
+            <span>
+              Security
+            </span>
+
+            <strong>Not reported</strong>
+          </div>
+
+        </div>
       </ContentSection>
 
 
@@ -501,7 +1244,13 @@ export function OverviewPage() {
 
       <ContentSection>
         <RecentActivity
-          activities={[]}
+          activities={recentActivities}
+          error={
+            incidentsQuery.isError && !incidentsQuery.data
+              ? "Unable to load recent incident activity."
+              : undefined
+          }
+          loading={incidentsQuery.isPending}
           maxItems={8}
         />
       </ContentSection>

@@ -1,0 +1,250 @@
+/* =========================================================
+   OSHA Console
+   Kubernetes Page
+   ========================================================= */
+
+.kubernetes-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Filters
+   --------------------------------------------------------- */
+
+.kubernetes-page__filters {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+
+  width: 100%;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.kubernetes-page__filters
+.ui-select {
+  min-width: 11rem;
+}
+
+
+.kubernetes-page__filter-summary {
+  display: flex;
+  align-items: center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  margin-left: auto;
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.kubernetes-page__filter-summary strong {
+  color:
+    var(--color-resource-kubernetes);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+/* ---------------------------------------------------------
+   Section Counts
+   --------------------------------------------------------- */
+
+.kubernetes-page__section-count {
+  display: inline-flex;
+  align-items: center;
+
+  gap:
+    var(--space-2);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+.kubernetes-page__section-count svg {
+  color:
+    var(--color-resource-kubernetes);
+}
+
+
+/* ---------------------------------------------------------
+   Drawer
+   --------------------------------------------------------- */
+
+.kubernetes-page__drawer {
+  width: 100%;
+}
+
+
+.kubernetes-page__drawer-hero {
+  display: flex;
+  align-items: center;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.kubernetes-page__drawer-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 3rem;
+  height: 3rem;
+
+  color:
+    var(--color-resource-kubernetes);
+
+  background:
+    rgba(50, 108, 229, 0.08);
+
+  border:
+    1px solid
+    rgba(50, 108, 229, 0.16);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.kubernetes-page__drawer-name {
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-base);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.kubernetes-page__drawer-kind {
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-resource-kubernetes);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .kubernetes-page__filters {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .kubernetes-page__filters
+  .ui-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .kubernetes-page__filter-summary {
+    margin-left: 0;
+  }
+}
+
+
+@media (max-width: 550px) {
+  .kubernetes-page__filters {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    padding:
+      var(--space-3);
+  }
+}

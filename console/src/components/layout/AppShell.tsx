@@ -1,6 +1,14 @@
 import {
   Outlet,
 } from "react-router-dom";
+import {
+  useState,
+} from "react";
+
+import Sidebar from "@/components/layout/Sidebar";
+import TopBar from "@/components/layout/TopBar";
+
+import "./AppShell.css";
 
 
 /* =========================================================
@@ -22,47 +30,43 @@ import {
  * │              │                                     │
  * └──────────────┴─────────────────────────────────────┘
  *
- * Sidebar and TopBar will be mounted here once their
- * components are implemented.
  */
-
 export function AppShell() {
+  const [
+    sidebarCollapsed,
+    setSidebarCollapsed,
+  ] = useState(false);
+
   return (
-    <div className="osha-theme app-shell">
+    <div
+      className={[
+        "osha-theme",
+        "app-shell",
+        sidebarCollapsed
+          ? "app-shell--sidebar-collapsed"
+          : "",
+      ].filter(Boolean).join(" ")}
+    >
+      <a className="app-shell__skip-link" href="#main-content">
+        Skip to content
+      </a>
+
       <aside
         className="app-shell__sidebar"
         aria-label="Primary navigation"
       >
-        <div className="app-shell__brand">
-          <div className="app-shell__brand-mark">
-            O
-          </div>
-
-          <div className="app-shell__brand-text">
-            <strong>OSHA</strong>
-            <span>Operations Console</span>
-          </div>
-        </div>
-
-        <div className="app-shell__sidebar-placeholder">
-          Navigation
-        </div>
+        <Sidebar
+          collapsed={sidebarCollapsed}
+          onToggle={() =>
+            setSidebarCollapsed(
+              (collapsed) => !collapsed,
+            )
+          }
+        />
       </aside>
 
       <div className="app-shell__workspace">
-        <header className="app-shell__topbar">
-          <div className="app-shell__topbar-context">
-            <span className="text-secondary">
-              Infrastructure Operations
-            </span>
-          </div>
-
-          <div className="app-shell__topbar-status">
-            <span className="live-indicator">
-              Live
-            </span>
-          </div>
-        </header>
+        <TopBar />
 
         <main
           className="app-shell__content"

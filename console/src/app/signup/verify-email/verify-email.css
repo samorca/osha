@@ -1,0 +1,253 @@
+
+:root {
+  --verify-bg: #070b14;
+  --verify-panel: #090e19;
+
+  --verify-text: #f7f9fc;
+  --verify-muted: #96a4b9;
+  --verify-faint: #66758b;
+
+  --verify-primary: #5575ed;
+  --verify-primary-hover: #4966dc;
+  --verify-primary-light: #8da3ff;
+
+  --verify-green: #31c98a;
+
+  --verify-dark-border:
+    rgba(255, 255, 255, 0.09);
+
+  --verify-light-bg: #f5f7fb;
+  --verify-white: #ffffff;
+
+  --verify-border: #dfe4ec;
+
+  --verify-ink: #182134;
+  --verify-ink-muted: #717d91;
+}
+
+
+/* ==========================================================
+   Page
+   ========================================================== */
+
+.verify-page {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(430px, 0.9fr)
+    minmax(520px, 1.1fr);
+
+  color: var(--verify-text);
+  background: var(--verify-bg);
+}
+
+
+/* ==========================================================
+   Brand panel
+   ========================================================== */
+
+.verify-brand-panel {
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  padding:
+    40px
+    clamp(38px, 5vw, 82px)
+    32px;
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      circle at 18% 24%,
+      rgba(79, 103, 232, 0.22),
+      transparent 31%
+    ),
+    radial-gradient(
+      circle at 92% 78%,
+      rgba(41, 145, 183, 0.13),
+      transparent 29%
+    ),
+    var(--verify-panel);
+}
+
+.verify-brand-panel::before {
+  content: "";
+
+  width: 560px;
+  height: 560px;
+
+  position: absolute;
+  z-index: -1;
+
+  top: 18%;
+  right: -390px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.055);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 76px
+      rgba(255, 255, 255, 0.012),
+    0 0 0 152px
+      rgba(255, 255, 255, 0.009),
+    0 0 0 228px
+      rgba(255, 255, 255, 0.006);
+}
+
+.verify-brand-panel::after {
+  content: "";
+
+  width: 430px;
+  height: 430px;
+
+  position: absolute;
+  z-index: -1;
+
+  left: -260px;
+  bottom: -230px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(64, 83, 200, 0.12);
+
+  filter: blur(85px);
+}
+
+
+/* ==========================================================
+   Brand
+   ========================================================== */
+
+.verify-brand {
+  width: fit-content;
+
+  position: relative;
+  z-index: 2;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.verify-brand-mark,
+.verify-mobile-brand > span {
+  width: 38px;
+  height: 38px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.16);
+
+  border-radius: 10px;
+
+  display: grid;
+  place-items: center;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      145deg,
+      #6481ff,
+      #344bbd
+    );
+
+  box-shadow:
+    0 10px 27px
+    rgba(48, 69, 173, 0.3);
+
+  font-size: 17px;
+  font-weight: 850;
+}
+
+.verify-brand-copy {
+  display: flex;
+  flex-direction: column;
+
+  line-height: 1;
+}
+
+.verify-brand-copy strong {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+.verify-brand-copy small {
+  margin-top: 6px;
+
+  color: #78869c;
+
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+}
+
+
+/* ==========================================================
+   Left content
+   ========================================================== */
+
+.verify-brand-content {
+  width: 100%;
+  max-width: 600px;
+
+  margin: auto 0;
+
+  position: relative;
+  z-index: 2;
+}
+
+.verify-eyebrow {
+  width: fit-content;
+
+  padding: 8px 11px;
+
+  border:
+    1px solid
+    rgba(106, 132, 248, 0.2);
+
+  border-radius: 999px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--verify-primary-light);
+
+  background:
+    rgba(79, 102, 218, 0.07);
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+
+  text-transform: uppercase;
+}
+
+.verify-eyebrow > span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--verify-green);
+
+  box-shadow:
+    0 0 12px

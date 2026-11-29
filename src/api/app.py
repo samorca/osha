@@ -89,11 +89,23 @@ from src.api.errors import (
     APIException,
     BadRequestError,
     InternalServerAPIError,
+    PermissionDeniedError,
     ResourceNotFoundError,
+    ResourceConflictError,
     RequestValidationAPIError,
     error_response,
     log_api_exception,
     validation_error_fields,
+)
+from src.settings.exceptions import (
+    SettingsCredentialError,
+    SettingsCredentialNotFoundError,
+    SettingsError,
+    SettingsNotFoundError,
+    SettingsOperationNotAllowedError,
+    SettingsPermissionError,
+    SettingsValidationError,
+    SettingsVersionConflictError,
 )
 
 from src.api.middleware import (
@@ -106,6 +118,7 @@ from src.api.schema import (
     APIResponseMetadata,
     APIStatus,
 )
+from src.database.dependencies import dispose_async_database
 
 
 # ------------------------------------------------------------------
@@ -141,6 +154,7 @@ ROUTER_MODULES: Tuple[
     ...,
 ] = (
     "src.api.routes.health",
+    "src.api.routes.kubernetes",
     "src.api.routes.accelerators",
     "src.api.routes.inference",
     "src.api.routes.forecasting",
@@ -148,8 +162,10 @@ ROUTER_MODULES: Tuple[
     "src.api.routes.incidents",
     "src.api.routes.decisions",
     "src.api.routes.remediation",
+    "src.api.routes.automation",
     "src.api.routes.frameworks",
     "src.api.routes.otgh",
+    "src.settings.router",
 )
 
 
@@ -422,6 +438,63 @@ async def unhandled_exception_handler(
     )
 
 
+async def settings_exception_handler(
+    request: Request,
+    error: SettingsError,
+) -> JSONResponse:
+    if isinstance(error, SettingsPermissionError):
+        translated: APIException = PermissionDeniedError(
+            str(error),
+            details={"permission": error.permission},
+        )
+    elif isinstance(error, SettingsCredentialNotFoundError):
+        translated = ResourceNotFoundError(
+            "The requested credential was not found.",
+        )
+    elif isinstance(error, SettingsNotFoundError):
+        translated = ResourceNotFoundError(
+            str(error),
+            details={"namespace": error.namespace},
+        )
+    elif isinstance(error, SettingsVersionConflictError):
+        translated = ResourceConflictError(
+            str(error),
+            code="settings_version_conflict",
+            details={
+                "namespace": error.namespace,
+                "expected_version": error.expected_version,
+                "current_version": error.current_version,
+            },
+        )
+    elif isinstance(error, SettingsValidationError):
+        translated = RequestValidationAPIError(
+            error.message,
+            code=error.code,
+            details={"field": error.field},
+        )
+    elif isinstance(error, SettingsOperationNotAllowedError):
+        translated = ResourceConflictError(
+            str(error),
+            code="settings_operation_not_allowed",
+            details={"operation": error.operation},
+        )
+    elif isinstance(error, SettingsCredentialError):
+        translated = BadRequestError(
+            str(error),
+            code=error.code.lower(),
+        )
+    else:
+        translated = BadRequestError(
+            "The Settings operation could not be completed.",
+            code="settings_error",
+        )
+
+    return await api_exception_handler(
+        request,
+        translated,
+    )
+
+
 def install_exception_handlers(
     app: FastAPI,
 ) -> None:
@@ -443,6 +516,11 @@ def install_exception_handlers(
     app.add_exception_handler(
         StarletteHTTPException,
         cast(Any, http_exception_handler),
+    )
+
+    app.add_exception_handler(
+        SettingsError,
+        cast(Any, settings_exception_handler),
     )
 
     app.add_exception_handler(
@@ -470,6 +548,9 @@ def router_enabled(
 
     if module_name.endswith(".health"):
         return bool(config.features.health_enabled)
+
+    if module_name.endswith(".kubernetes"):
+        return True
 
     if module_name.endswith(".accelerators"):
         return bool(
@@ -509,11 +590,22 @@ def router_enabled(
             or config.features.remediation_execution_enabled
         )
 
+    if module_name.endswith(".automation"):
+        return bool(
+            config.features.remediation_read_enabled
+            or config.features.remediation_plan_creation_enabled
+            or config.features.remediation_approval_enabled
+            or config.features.remediation_execution_enabled
+        )
+
     if module_name.endswith(".frameworks"):
         return bool(config.features.inference_enabled)
 
     if module_name.endswith(".otgh"):
         return bool(config.features.inference_enabled)
+
+    if module_name == "src.settings.router":
+        return True
 
     return False
 
@@ -585,10 +677,14 @@ def install_routers(
 
             continue
 
-        app.include_router(
-            router,
-            prefix=("" if module_name.endswith(".health") else config.versioned_prefix),
-        )
+        if module_name.endswith(".health"):
+            prefix = ""
+        elif module_name == "src.settings.router":
+            prefix = f"{config.versioned_prefix}/settings"
+        else:
+            prefix = config.versioned_prefix
+
+        app.include_router(router, prefix=prefix)
 
         installed.append(module_name)
 
@@ -665,7 +761,10 @@ def create_lifespan(
             yield
 
         finally:
-            await close_api_dependencies(app)
+            try:
+                await close_api_dependencies(app)
+            finally:
+                await dispose_async_database()
 
             logger.info(
                 "OSHA API stopped",

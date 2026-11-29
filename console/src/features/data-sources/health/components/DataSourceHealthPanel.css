@@ -1,0 +1,1017 @@
+/* =========================================================
+   OSHA Console
+   Data Source Health Panel
+   ========================================================= */
+
+.data-source-health-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+
+.data-source-health-panel__content {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Screen Reader
+   ========================================================= */
+
+.data-source-health-panel__sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+
+  white-space: nowrap;
+
+  border: 0;
+}
+
+
+/* =========================================================
+   Metrics
+   ========================================================= */
+
+.data-source-health-panel__metrics {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.data-source-health-panel__metrics > div {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1)
+    var(--space-2);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.data-source-health-panel__metrics svg {
+  grid-row:
+    1 / 3;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+.data-source-health-panel__metrics span {
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.data-source-health-panel__metrics strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-lg);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+.data-source-health-panel__metric--healthy svg {
+  color:
+    var(--color-success);
+}
+
+
+.data-source-health-panel__metric--warning svg {
+  color:
+    var(--color-warning);
+}
+
+
+.data-source-health-panel__metric--critical svg {
+  color:
+    var(--color-critical);
+}
+
+
+/* =========================================================
+   Collection Status
+   ========================================================= */
+
+.data-source-health-panel__collection-status {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-3);
+}
+
+
+.data-source-health-panel__collection-status > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.data-source-health-panel__collection-status span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.data-source-health-panel__collection-status strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Sections
+   ========================================================= */
+
+.data-source-health-panel__section {
+  margin-top:
+    var(--space-5);
+
+  padding-top:
+    var(--space-4);
+
+  border-top:
+    1px solid
+    var(--color-border-subtle);
+}
+
+
+.data-source-health-panel__section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-3);
+}
+
+
+.data-source-health-panel__section-heading h4 {
+  margin: 0;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    0.055em;
+}
+
+
+.data-source-health-panel__section-heading span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.data-source-health-panel__section-heading > strong {
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Ingestion
+   ========================================================= */
+
+.data-source-health-panel__ingestion {
+  display: grid;
+
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.data-source-health-panel__ingestion > div {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1)
+    var(--space-2);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.data-source-health-panel__ingestion svg {
+  grid-row:
+    1 / 3;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+.data-source-health-panel__ingestion span {
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.data-source-health-panel__ingestion strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+/* =========================================================
+   Performance
+   ========================================================= */
+
+.data-source-health-panel__performance {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-4);
+}
+
+
+.data-source-health-panel__performance > div {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.data-source-health-panel__performance > div > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+.data-source-health-panel__performance > div > div {
+  min-width: 0;
+}
+
+
+.data-source-health-panel__performance span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.data-source-health-panel__performance strong {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Issues
+   ========================================================= */
+
+.data-source-health-panel__issues {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.data-source-health-panel__issue {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: flex-start;
+
+  width: 100%;
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  color:
+    inherit;
+
+  text-align: left;
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  cursor: pointer;
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard),
+    transform
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.data-source-health-panel__issue:hover {
+  background:
+    var(--color-surface-hover);
+
+  border-color:
+    var(--color-border-strong);
+
+  transform:
+    translateY(-1px);
+}
+
+
+.data-source-health-panel__issue:focus {
+  outline: none;
+}
+
+
+.data-source-health-panel__issue:focus-visible {
+  outline:
+    var(--focus-ring-width)
+    solid
+    var(--focus-ring-color);
+
+  outline-offset:
+    var(--focus-ring-offset);
+}
+
+
+.data-source-health-panel__issue--warning {
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.data-source-health-panel__issue--critical {
+  border-color:
+    var(--color-critical-border);
+}
+
+
+/* ---------------------------------------------------------
+   Issue Icon
+   --------------------------------------------------------- */
+
+.data-source-health-panel__issue-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.25rem;
+  height: 2.25rem;
+
+  flex: 0 0 auto;
+
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.07);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.data-source-health-panel__issue--warning
+.data-source-health-panel__issue-icon {
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-warning-soft);
+}
+
+
+.data-source-health-panel__issue--critical
+.data-source-health-panel__issue-icon {
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+}
+
+
+/* ---------------------------------------------------------
+   Issue Copy
+   --------------------------------------------------------- */
+
+.data-source-health-panel__issue-copy {
+  min-width: 0;
+}
+
+
+.data-source-health-panel__issue-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+
+.data-source-health-panel__issue-heading > strong {
+  min-width: 0;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.data-source-health-panel__issue-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+
+  gap:
+    var(--space-1);
+}
+
+
+.data-source-health-panel__issue-copy p {
+  display: -webkit-box;
+
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  line-height:
+    var(--line-height-normal);
+
+  -webkit-box-orient:
+    vertical;
+
+  -webkit-line-clamp:
+    2;
+}
+
+
+.data-source-health-panel__issue-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2)
+    var(--space-3);
+
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+.data-source-health-panel__issue-meta strong {
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+/* =========================================================
+   Healthy State
+   ========================================================= */
+
+.data-source-health-panel__healthy {
+  display: flex;
+  align-items: center;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-4);
+
+  color:
+    var(--color-success);
+
+  background:
+    var(--color-success-soft);
+
+  border:
+    1px solid
+    var(--color-success-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.data-source-health-panel__healthy > svg {
+  flex: 0 0 auto;
+}
+
+
+.data-source-health-panel__healthy strong {
+  display: block;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.data-source-health-panel__healthy span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* =========================================================
+   Notice
+   ========================================================= */
+
+.data-source-health-panel__notice {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-4);
+
+  padding:
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    0.6875rem;
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+.data-source-health-panel__notice svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+/* =========================================================
+   Loading
+   ========================================================= */
+
+.data-source-health-panel__issue--loading {
+  min-height: 6rem;
+
+  cursor: default;
+}
+
+
+.data-source-health-panel__skeleton-icon,
+.data-source-health-panel__skeleton {
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+}
+
+
+.data-source-health-panel__skeleton-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.data-source-health-panel__skeleton-copy {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+
+.data-source-health-panel__skeleton {
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.data-source-health-panel__skeleton--title {
+  width: 42%;
+  height: 0.7rem;
+}
+
+
+.data-source-health-panel__skeleton--description {
+  width: 80%;
+  height: 0.6rem;
+}
+
+
+.data-source-health-panel__skeleton--metadata {
+  width: 65%;
+  height: 0.5rem;
+}
+
+
+.data-source-health-panel__skeleton-icon::after,
+.data-source-health-panel__skeleton::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    data-source-health-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes data-source-health-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .data-source-health-panel__metrics,
+  .data-source-health-panel__collection-status,
+  .data-source-health-panel__performance {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .data-source-health-panel__ingestion {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 750px) {
+  .data-source-health-panel__issues {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .data-source-health-panel__ingestion {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 520px) {
+  .data-source-health-panel__metrics,
+  .data-source-health-panel__collection-status,
+  .data-source-health-panel__ingestion,
+  .data-source-health-panel__performance {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .data-source-health-panel__issue-heading {
+    flex-direction:
+      column;
+  }
+
+  .data-source-health-panel__issue-status {
+    justify-content:
+      flex-start;
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .data-source-health-panel__issue {
+    transition:
+      none;
+  }
+
+  .data-source-health-panel__issue:hover {
+    transform:
+      none;
+  }
+
+  .data-source-health-panel__skeleton-icon::after,
+  .data-source-health-panel__skeleton::after {
+    animation:
+      none;
+  }
+}

@@ -9,6 +9,7 @@ and ServiceAccount helpers for the OSHA chart.
 Workloads:
 
     API
+    Kubernetes collector
     Runtime
     Worker
 
@@ -164,6 +165,35 @@ API ServiceAccount
 {{- default "default" .Values.serviceAccount.api.name | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
 {{- end }}
+
+
+{{/*
+---------------------------------------------------------------------
+Kubernetes collector
+---------------------------------------------------------------------
+*/}}
+
+{{- define "osha.kubernetesCollector.fullname" -}}
+{{- printf "%s-kubernetes-collector" (include "osha.fullname" .) | trunc 63 | trimSuffix "-" -}}
+{{- end -}}
+
+{{- define "osha.kubernetesCollector.selectorLabels" -}}
+{{ include "osha.selectorLabels" . }}
+app.kubernetes.io/component: kubernetes-collector
+{{- end -}}
+
+{{- define "osha.kubernetesCollector.labels" -}}
+{{ include "osha.labels" . }}
+app.kubernetes.io/component: kubernetes-collector
+{{- end -}}
+
+{{- define "osha.kubernetesCollector.serviceAccountName" -}}
+{{- if .Values.serviceAccount.kubernetesCollector.create -}}
+{{- default (include "osha.kubernetesCollector.fullname" .) .Values.serviceAccount.kubernetesCollector.name | trunc 63 | trimSuffix "-" -}}
+{{- else -}}
+{{- default "default" .Values.serviceAccount.kubernetesCollector.name | trunc 63 | trimSuffix "-" -}}
+{{- end -}}
+{{- end -}}
 
 
 {{/*

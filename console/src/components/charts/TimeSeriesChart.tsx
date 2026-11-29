@@ -156,7 +156,7 @@ interface ChartTooltipProps {
 
   label?: string | number;
 
-  payload?: TooltipPayloadEntry[];
+  payload?: readonly TooltipPayloadEntry[];
 
   series: TimeSeriesSeries[];
 
@@ -388,7 +388,7 @@ export function TimeSeriesChart({
                   }
                   payload={
                     tooltipProps.payload as
-                      | TooltipPayloadEntry[]
+                      | readonly TooltipPayloadEntry[]
                       | undefined
                   }
                   series={series}

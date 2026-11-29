@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => {
 
   const apiTarget =
     env.OSHA_API_PROXY_TARGET ||
-    "http://127.0.0.1:8000";
+    "http://127.0.0.1:8088";
 
   const config: UserConfig = {
     plugins: [
@@ -78,10 +78,15 @@ export default defineConfig(({ mode }) => {
 
     server: {
       host: "0.0.0.0",
-      port: 3000,
+      port: 5723,
       strictPort: true,
 
       proxy: {
+        "/health": {
+          target: apiTarget,
+          changeOrigin: true,
+        },
+
         "/api": {
           target: apiTarget,
           changeOrigin: true,
@@ -97,12 +102,13 @@ export default defineConfig(({ mode }) => {
 
     preview: {
       host: "0.0.0.0",
-      port: 3000,
+      port: 5723,
       strictPort: true,
     },
 
     build: {
       target: "ES2022",
+      cssTarget: "chrome95",
       outDir: "dist",
       assetsDir: "assets",
       sourcemap: false,

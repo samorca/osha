@@ -1,0 +1,161 @@
+/* =========================================================
+   OSHA Console
+   Cloud Page
+   ========================================================= */
+
+.cloud-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Filters
+   --------------------------------------------------------- */
+
+.cloud-page__filters {
+  display: grid;
+
+  grid-template-columns:
+    minmax(16rem, 1fr)
+    repeat(
+      4,
+      minmax(9rem, auto)
+    );
+
+  align-items: flex-end;
+
+  width: 100%;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+/* ---------------------------------------------------------
+   Search
+   --------------------------------------------------------- */
+
+.cloud-page__search {
+  min-width: 0;
+}
+
+
+.cloud-page__search
+.ui-search {
+  width: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   Selects
+   --------------------------------------------------------- */
+
+.cloud-page__filters
+.ui-select {
+  width: 100%;
+
+  min-width: 9rem;
+}
+
+
+/* ---------------------------------------------------------
+   Cloud Tabs
+   --------------------------------------------------------- */
+
+.cloud-page
+.ui-tabs__list {
+  margin-bottom:
+    var(--space-1);
+}
+
+
+.cloud-page
+.ui-tabs__trigger--active
+.ui-tabs__icon {
+  color:
+    var(--color-info);
+}
+
+
+/* ---------------------------------------------------------
+   Empty Workspace
+   --------------------------------------------------------- */
+
+.cloud-page
+.ui-empty-state--bordered {
+  min-height: 18rem;
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 1300px) {
+  .cloud-page__filters {
+    grid-template-columns:
+      repeat(
+        4,
+        minmax(0, 1fr)
+      );
+  }
+
+  .cloud-page__search {
+    grid-column:
+      1 / -1;
+  }
+}
+
+
+@media (max-width: 850px) {
+  .cloud-page__filters {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+  .cloud-page__search {
+    grid-column:
+      1 / -1;
+  }
+
+  .cloud-page__filters
+  .ui-select {
+    min-width: 0;
+  }
+}
+
+
+@media (max-width: 520px) {
+  .cloud-page__filters {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    padding:
+      var(--space-3);
+  }
+
+  .cloud-page__search {
+    grid-column:
+      auto;
+  }
+}

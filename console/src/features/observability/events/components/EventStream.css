@@ -1,0 +1,564 @@
+/* =========================================================
+   OSHA Console
+   Event Stream
+   ========================================================= */
+
+.event-stream {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Controls
+   --------------------------------------------------------- */
+
+.event-stream__controls {
+  display: grid;
+
+  grid-template-columns:
+    minmax(18rem, 1fr)
+    repeat(
+      3,
+      minmax(9rem, auto)
+    )
+    auto;
+
+  align-items: flex-end;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.event-stream__search {
+  min-width: 0;
+}
+
+
+.event-stream__controls
+.ui-select {
+  width: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   Context
+   --------------------------------------------------------- */
+
+.event-stream__context {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+/* ---------------------------------------------------------
+   List
+   --------------------------------------------------------- */
+
+.event-stream__list {
+  width: 100%;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+/* ---------------------------------------------------------
+   Item
+   --------------------------------------------------------- */
+
+.event-stream__item {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: flex-start;
+
+  width: 100%;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-3)
+    var(--space-4);
+
+  color:
+    inherit;
+
+  text-align: left;
+
+  background:
+    transparent;
+
+  border: 0;
+
+  border-bottom:
+    1px solid
+    var(--color-border-subtle);
+
+  cursor: pointer;
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.event-stream__item:last-child {
+  border-bottom: 0;
+}
+
+
+.event-stream__item:hover {
+  background:
+    var(--color-surface-hover);
+}
+
+
+/* ---------------------------------------------------------
+   Icon
+   --------------------------------------------------------- */
+
+.event-stream__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2rem;
+  height: 2rem;
+
+  flex: 0 0 auto;
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.event-stream__icon--info {
+  color:
+    var(--color-info);
+
+  background:
+    var(--color-info-soft);
+
+  border-color:
+    var(--color-info-border);
+}
+
+
+.event-stream__icon--warning {
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-warning-soft);
+
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.event-stream__icon--critical {
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+
+  border-color:
+    var(--color-critical-border);
+}
+
+
+/* ---------------------------------------------------------
+   Content
+   --------------------------------------------------------- */
+
+.event-stream__content {
+  min-width: 0;
+}
+
+
+.event-stream__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+}
+
+
+.event-stream__title {
+  min-width: 0;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.event-stream__description {
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-normal);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* ---------------------------------------------------------
+   Metadata
+   --------------------------------------------------------- */
+
+.event-stream__metadata {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2)
+    var(--space-3);
+
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.65rem;
+}
+
+
+.event-stream__metadata span {
+  display: inline-flex;
+  align-items: center;
+
+  gap:
+    var(--space-1);
+}
+
+
+.event-stream__timestamp {
+  font-family:
+    var(--font-family-mono);
+}
+
+
+.event-stream__count {
+  color:
+    var(--color-warning);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* ---------------------------------------------------------
+   Chevron
+   --------------------------------------------------------- */
+
+.event-stream__chevron {
+  align-self: center;
+
+  color:
+    var(--color-text-muted);
+
+  transition:
+    color
+      var(--duration-fast)
+      var(--ease-standard),
+    transform
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.event-stream__item:hover
+.event-stream__chevron {
+  color:
+    var(--color-brand-400);
+
+  transform:
+    translateX(2px);
+}
+
+
+/* ---------------------------------------------------------
+   Loading
+   --------------------------------------------------------- */
+
+.event-stream__item--loading {
+  cursor: default;
+}
+
+
+.event-stream__skeleton-icon {
+  position: relative;
+
+  width: 2rem;
+  height: 2rem;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.event-stream__skeleton-content {
+  display: flex;
+  flex-direction: column;
+
+  gap:
+    var(--space-2);
+}
+
+
+.event-stream__skeleton {
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.event-stream__skeleton--title {
+  width: 50%;
+  height: 0.7rem;
+}
+
+
+.event-stream__skeleton--description {
+  width: 75%;
+  height: 0.6rem;
+}
+
+
+.event-stream__skeleton--metadata {
+  width: 35%;
+  height: 0.5rem;
+}
+
+
+.event-stream__skeleton::after,
+.event-stream__skeleton-icon::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    event-stream-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes event-stream-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 1150px) {
+  .event-stream__controls {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .event-stream__search {
+    grid-column:
+      1 / -1;
+  }
+}
+
+
+@media (max-width: 700px) {
+  .event-stream__controls {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .event-stream__heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .event-stream__description {
+    white-space: normal;
+  }
+}
+
+
+@media (max-width: 500px) {
+  .event-stream__controls {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .event-stream__search {
+    grid-column:
+      auto;
+  }
+
+  .event-stream__item {
+    padding:
+      var(--space-3);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Reduced Motion
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .event-stream__item,
+  .event-stream__chevron {
+    transition: none;
+  }
+
+  .event-stream__item:hover
+  .event-stream__chevron {
+    transform: none;
+  }
+
+  .event-stream__skeleton::after,
+  .event-stream__skeleton-icon::after {
+    animation: none;
+  }
+}

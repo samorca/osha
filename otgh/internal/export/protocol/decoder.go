@@ -12,14 +12,14 @@ import (
 // DecoderConfig controls OTGH protocol decoding and resource limits.
 type DecoderConfig struct {
 	// MaxFrameSize is the maximum encoded frame body accepted from a peer.
-	MaxFrameSize uint64
+	MaxFrameSize uint64 `json:"max_frame_size"`
 
 	// MaxPayloadSize is the maximum logical payload size after
 	// decompression.
 	//
 	// This is important because a small compressed payload can expand into
 	// significantly more data.
-	MaxPayloadSize uint64
+	MaxPayloadSize uint64 `json:"max_payload_size"`
 }
 
 // DefaultDecoderConfig returns conservative decoder defaults.

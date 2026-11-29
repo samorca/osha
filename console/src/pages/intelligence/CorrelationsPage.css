@@ -1,0 +1,514 @@
+/* =========================================================
+   OSHA Console
+   Correlations Page
+   ========================================================= */
+
+.correlations-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Header Status
+   ========================================================= */
+
+.correlations-page__header-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2);
+}
+
+
+.correlations-page__header-status > span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* =========================================================
+   Scope
+   ========================================================= */
+
+.correlations-page__scope {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(10rem, 0.5fr)
+    )
+    minmax(10rem, auto);
+
+  align-items: flex-end;
+
+  gap:
+    var(--space-3);
+
+  width: 100%;
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.correlations-page__scope
+.ui-select {
+  width: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   Scope Count
+   --------------------------------------------------------- */
+
+.correlations-page__scope-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.correlations-page__scope-count svg {
+  color:
+    var(--color-brand-400);
+}
+
+
+.correlations-page__scope-count strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+/* =========================================================
+   Coverage
+   ========================================================= */
+
+.correlations-page__coverage {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.correlations-page__coverage > div,
+.correlations-page__engine-state > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.correlations-page__coverage span,
+.correlations-page__engine-state span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.correlations-page__coverage strong,
+.correlations-page__engine-state strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Engine State
+   ========================================================= */
+
+.correlations-page__engine-state {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.correlations-page__engine-state
+.ui-status-badge {
+  width: fit-content;
+
+  margin-top:
+    var(--space-2);
+}
+
+
+/* =========================================================
+   Detail
+   ========================================================= */
+
+.correlations-page__detail {
+  width: 100%;
+}
+
+
+.correlations-page__detail-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-5);
+}
+
+
+.correlations-page__detail-summary > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.correlations-page__detail-summary span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.correlations-page__detail-summary strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  text-transform:
+    capitalize;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Evidence Grid
+   ========================================================= */
+
+.correlations-page__evidence-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.correlations-page__evidence-grid > div {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.correlations-page__evidence-grid svg {
+  grid-row:
+    1 / 3;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+.correlations-page__evidence-grid span {
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.correlations-page__evidence-grid strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+/* =========================================================
+   Interpretation
+   ========================================================= */
+
+.correlations-page__interpretation {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-info-soft);
+
+  border:
+    1px solid
+    var(--color-info-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.correlations-page__interpretation > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-info);
+}
+
+
+.correlations-page__interpretation strong {
+  display: block;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.correlations-page__interpretation span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .correlations-page__scope {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .correlations-page__coverage,
+  .correlations-page__evidence-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 550px) {
+  .correlations-page__scope,
+  .correlations-page__coverage,
+  .correlations-page__engine-state,
+  .correlations-page__detail-summary,
+  .correlations-page__evidence-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .correlations-page__scope {
+    padding:
+      var(--space-3);
+  }
+}

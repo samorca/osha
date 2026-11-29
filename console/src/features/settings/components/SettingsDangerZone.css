@@ -1,0 +1,772 @@
+/* =========================================================
+   OSHA Console
+   Settings Danger Zone
+   ========================================================= */
+
+.settings-danger-zone {
+  width: 100%;
+  min-width: 0;
+
+  padding:
+    var(--space-5);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-critical-border);
+
+  border-radius:
+    var(--radius-lg);
+
+  box-shadow:
+    inset
+    0.2rem
+    0
+    0
+    var(--color-critical);
+}
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.settings-danger-zone__header {
+  display:
+    flex;
+
+  align-items:
+    flex-start;
+
+  justify-content:
+    space-between;
+
+  min-width:
+    0;
+
+  gap:
+    var(--space-4);
+}
+
+
+.settings-danger-zone__heading {
+  display:
+    flex;
+
+  align-items:
+    flex-start;
+
+  min-width:
+    0;
+
+  gap:
+    var(--space-3);
+}
+
+
+.settings-danger-zone__icon {
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  width:
+    2.25rem;
+
+  height:
+    2.25rem;
+
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+
+  border:
+    1px solid
+    var(--color-critical-border);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.settings-danger-zone__heading-copy {
+  min-width:
+    0;
+}
+
+
+.settings-danger-zone__heading-copy h2 {
+  margin:
+    0;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  line-height:
+    var(--line-height-tight);
+}
+
+
+.settings-danger-zone__description {
+  max-width:
+    54rem;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Body
+   ========================================================= */
+
+.settings-danger-zone__body {
+  width:
+    100%;
+
+  min-width:
+    0;
+
+  margin-top:
+    var(--space-4);
+
+  padding-top:
+    var(--space-4);
+
+  border-top:
+    1px solid
+    var(--color-border-subtle);
+}
+
+
+/* =========================================================
+   Armed
+   ========================================================= */
+
+.settings-danger-zone--armed {
+  background:
+    var(--color-critical-soft);
+
+  border-color:
+    var(--color-critical-border);
+}
+
+
+/* =========================================================
+   Confirmation
+   ========================================================= */
+
+.settings-danger-zone__confirmation {
+  margin-top:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-critical-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.settings-danger-zone__confirmation-heading {
+  display:
+    flex;
+
+  align-items:
+    flex-start;
+
+  gap:
+    var(--space-3);
+}
+
+
+.settings-danger-zone__confirmation-heading
+> svg {
+  flex:
+    0 0 auto;
+
+  margin-top:
+    0.1rem;
+
+  color:
+    var(--color-critical);
+}
+
+
+.settings-danger-zone__confirmation-heading
+> div {
+  min-width:
+    0;
+}
+
+
+.settings-danger-zone__confirmation-heading
+strong {
+  display:
+    block;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.settings-danger-zone__confirmation-heading
+span {
+  display:
+    block;
+
+  margin-top:
+    var(--space-1);
+
+  overflow-wrap:
+    anywhere;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+.settings-danger-zone__confirmation-heading
+code {
+  padding:
+    0.1rem
+    0.3rem;
+
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+
+  border:
+    1px solid
+    var(--color-critical-border);
+
+  border-radius:
+    var(--radius-sm);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Confirmation Field
+   ========================================================= */
+
+.settings-danger-zone__field {
+  margin-top:
+    var(--space-4);
+}
+
+
+.settings-danger-zone__field label {
+  display:
+    block;
+
+  margin-bottom:
+    var(--space-2);
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.settings-danger-zone__field input {
+  display:
+    block;
+
+  width:
+    100%;
+
+  min-height:
+    var(--input-height-sm);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-primary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-md);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  outline:
+    none;
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard),
+    box-shadow
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.settings-danger-zone__field
+input::placeholder {
+  color:
+    var(--color-text-muted);
+}
+
+
+.settings-danger-zone__field
+input:focus-visible {
+  border-color:
+    var(--color-critical);
+
+  box-shadow:
+    0
+    0
+    0
+    var(--focus-ring-width)
+    var(--focus-ring-color);
+}
+
+
+.settings-danger-zone__field
+input[aria-invalid="true"] {
+  border-color:
+    var(--color-critical);
+}
+
+
+.settings-danger-zone__field
+input:disabled {
+  opacity:
+    0.6;
+
+  cursor:
+    not-allowed;
+}
+
+
+.settings-danger-zone__field-description {
+  display:
+    block;
+
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+/* =========================================================
+   Error
+   ========================================================= */
+
+.settings-danger-zone__error {
+  display:
+    flex;
+
+  align-items:
+    flex-start;
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+
+  border:
+    1px solid
+    var(--color-critical-border);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    0.6875rem;
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+.settings-danger-zone__error svg {
+  flex:
+    0 0 auto;
+
+  margin-top:
+    0.1rem;
+}
+
+
+.settings-danger-zone__error span {
+  min-width:
+    0;
+
+  overflow-wrap:
+    anywhere;
+}
+
+
+/* =========================================================
+   Confirmation Actions
+   ========================================================= */
+
+.settings-danger-zone__actions {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    flex-end;
+
+  flex-wrap:
+    wrap;
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-4);
+
+  padding-top:
+    var(--space-4);
+
+  border-top:
+    1px solid
+    var(--color-border-subtle);
+}
+
+
+/* =========================================================
+   Boundary
+   ========================================================= */
+
+.settings-danger-zone__boundary {
+  display:
+    flex;
+
+  align-items:
+    flex-start;
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-4);
+
+  padding:
+    var(--space-3);
+
+  color:
+    var(--color-text-muted);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    0.625rem;
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+.settings-danger-zone__boundary svg {
+  flex:
+    0 0 auto;
+
+  margin-top:
+    0.1rem;
+
+  color:
+    var(--color-warning);
+}
+
+
+.settings-danger-zone__boundary span {
+  min-width:
+    0;
+
+  overflow-wrap:
+    anywhere;
+}
+
+
+/* =========================================================
+   Executing
+   ========================================================= */
+
+.settings-danger-zone--executing {
+  cursor:
+    progress;
+}
+
+
+.settings-danger-zone--executing
+.settings-danger-zone__confirmation {
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.settings-danger-zone__spinner {
+  animation:
+    settings-danger-zone-spin
+    1s
+    linear
+    infinite;
+}
+
+
+@keyframes settings-danger-zone-spin {
+  to {
+    transform:
+      rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   Error State
+   ========================================================= */
+
+.settings-danger-zone--error {
+  border-color:
+    var(--color-critical);
+}
+
+
+/* =========================================================
+   Disabled
+   ========================================================= */
+
+.settings-danger-zone--disabled {
+  opacity:
+    0.6;
+}
+
+
+.settings-danger-zone--disabled
+button,
+.settings-danger-zone--disabled
+input {
+  pointer-events:
+    none;
+}
+
+
+/* =========================================================
+   Hover
+   ========================================================= */
+
+@media (hover: hover) {
+  .settings-danger-zone:not(
+    .settings-danger-zone--disabled
+  ) {
+    transition:
+      background-color
+        var(--duration-fast)
+        var(--ease-standard),
+      border-color
+        var(--duration-fast)
+        var(--ease-standard);
+  }
+
+
+  .settings-danger-zone:not(
+    .settings-danger-zone--disabled
+  ):hover {
+    border-color:
+      var(--color-critical);
+  }
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 700px) {
+  .settings-danger-zone {
+    padding:
+      var(--space-4);
+  }
+
+
+  .settings-danger-zone__header {
+    flex-direction:
+      column;
+  }
+
+
+  .settings-danger-zone__header
+  > button {
+    align-self:
+      flex-start;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .settings-danger-zone {
+    padding:
+      var(--space-3);
+
+    border-radius:
+      var(--radius-md);
+  }
+
+
+  .settings-danger-zone__heading {
+    gap:
+      var(--space-2);
+  }
+
+
+  .settings-danger-zone__icon {
+    width:
+      2rem;
+
+    height:
+      2rem;
+  }
+
+
+  .settings-danger-zone__confirmation {
+    margin-top:
+      var(--space-4);
+
+    padding:
+      var(--space-3);
+
+    border-radius:
+      var(--radius-md);
+  }
+
+
+  .settings-danger-zone__actions {
+    display:
+      grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+
+  .settings-danger-zone__actions
+  > * {
+    width:
+      100%;
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-danger-zone,
+  .settings-danger-zone__field input {
+    transition:
+      none;
+  }
+
+
+  .settings-danger-zone__spinner {
+    animation:
+      none;
+  }
+}

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from dataclasses import fields, is_dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from enum import Enum
 from typing import Any, Mapping
 from uuid import NAMESPACE_URL, UUID, uuid5
@@ -19,6 +19,7 @@ from src.api.errors import (
     RemediationNotFoundAPIError,
     RemediationVersionConflictAPIError,
     ResourceConflictError,
+    ResourceNotFoundError,
 )
 from src.api.services.decisions import DecisionRecord, PolicyResult
 from src.api.services.incidents import (
@@ -30,7 +31,7 @@ from src.api.services.remediation import (
     RemediationPlanRecord,
     RemediationStepRecord,
 )
-from src.database.models import Decision, Incident, Remediation
+from src.database.models import AuditEvent, Decision, Incident, Remediation
 from src.database.repositories import (
     DecisionRepository,
     IncidentRepository,
@@ -704,7 +705,286 @@ class SQLAlchemyDecisionRepository:
         return None
 
 
+class SQLAlchemyAutomationRuleRepository:
+    """Persist automation rule snapshots as append-only audit events."""
+
+    def __init__(self, sessions: sessionmaker | None = None) -> None:
+        self._sessions = sessions or get_session_factory()
+
+    @staticmethod
+    def _tenant_uuid(tenant_id: str | None) -> UUID:
+        return _stable_uuid("tenant", tenant_id)
+
+    @staticmethod
+    def _rule_from_event(event: AuditEvent | None) -> dict[str, Any] | None:
+        if event is None or event.action == "delete":
+            return None
+        rule = event.new_state.get("rule")
+        return dict(rule) if isinstance(rule, dict) else None
+
+    @staticmethod
+    def _event_query(tenant_id: str | None, rule_id: str | None = None):
+        statement = select(AuditEvent).where(
+            AuditEvent.tenant_id == SQLAlchemyAutomationRuleRepository._tenant_uuid(
+                tenant_id
+            ),
+            AuditEvent.category == "automation",
+            AuditEvent.target_type == "automation_rule",
+        )
+        if rule_id is not None:
+            statement = statement.where(AuditEvent.target_id == rule_id)
+        return statement.order_by(
+            AuditEvent.occurred_at.desc(),
+            AuditEvent.created_at.desc(),
+        )
+
+    @staticmethod
+    def _append_event(
+        session,
+        *,
+        rule: dict[str, Any],
+        action: str,
+        tenant_id: str | None,
+        actor_id: str | None,
+        request_id: str | None,
+        correlation_id: str | None,
+    ) -> None:
+        session.add(
+            AuditEvent(
+                tenant_id=SQLAlchemyAutomationRuleRepository._tenant_uuid(tenant_id),
+                event_name=f"automation.rule.{action}d",
+                category="automation",
+                action=action,
+                outcome="success",
+                severity="info",
+                occurred_at=datetime.now(timezone.utc),
+                actor_type="api",
+                actor_id=actor_id,
+                target_type="automation_rule",
+                target_id=rule["rule_id"],
+                target_name=rule["name"],
+                request_id=request_id,
+                correlation_id=correlation_id,
+                message=f"Automation rule {action}d",
+                new_state={"rule": _json_value(rule)},
+            )
+        )
+
+    async def list(
+        self,
+        *,
+        tenant_id: str | None,
+    ) -> list[dict[str, Any]]:
+        return await asyncio.to_thread(self._list, tenant_id)
+
+    def _list(self, tenant_id: str | None) -> list[dict[str, Any]]:
+        with self._sessions.begin() as session:
+            events = session.scalars(self._event_query(tenant_id)).all()
+            latest: dict[str, dict[str, Any]] = {}
+            seen: set[str] = set()
+            for event in events:
+                if event.target_id is None or event.target_id in seen:
+                    continue
+                seen.add(event.target_id)
+                rule = self._rule_from_event(event)
+                if rule is not None:
+                    latest[event.target_id] = rule
+            return sorted(
+                latest.values(),
+                key=lambda rule: rule.get("updated_at", ""),
+                reverse=True,
+            )
+
+    async def get(
+        self,
+        rule_id: str,
+        *,
+        tenant_id: str | None,
+    ) -> dict[str, Any] | None:
+        return await asyncio.to_thread(self._get, rule_id, tenant_id)
+
+    def _get(
+        self,
+        rule_id: str,
+        tenant_id: str | None,
+    ) -> dict[str, Any] | None:
+        with self._sessions.begin() as session:
+            event = session.scalar(
+                self._event_query(tenant_id, rule_id).limit(1)
+            )
+            return self._rule_from_event(event)
+
+    async def create(
+        self,
+        rule: dict[str, Any],
+        *,
+        tenant_id: str | None,
+        actor_id: str | None,
+        request_id: str | None,
+        correlation_id: str | None,
+    ) -> dict[str, Any]:
+        return await asyncio.to_thread(
+            self._create,
+            rule,
+            tenant_id,
+            actor_id,
+            request_id,
+            correlation_id,
+        )
+
+    def _create(
+        self,
+        rule: dict[str, Any],
+        tenant_id: str | None,
+        actor_id: str | None,
+        request_id: str | None,
+        correlation_id: str | None,
+    ) -> dict[str, Any]:
+        with self._sessions.begin() as session:
+            existing = session.scalar(
+                self._event_query(tenant_id, rule["rule_id"]).limit(1)
+            )
+            if existing is not None:
+                raise ResourceConflictError(
+                    "An automation rule with this ID already exists."
+                )
+            self._append_event(
+                session,
+                rule=rule,
+                action="create",
+                tenant_id=tenant_id,
+                actor_id=actor_id,
+                request_id=request_id,
+                correlation_id=correlation_id,
+            )
+        return rule
+
+    async def update(
+        self,
+        rule: dict[str, Any],
+        *,
+        expected_version: int,
+        tenant_id: str | None,
+        actor_id: str | None,
+        request_id: str | None,
+        correlation_id: str | None,
+    ) -> dict[str, Any]:
+        return await asyncio.to_thread(
+            self._update,
+            rule,
+            expected_version,
+            tenant_id,
+            actor_id,
+            request_id,
+            correlation_id,
+        )
+
+    def _update(
+        self,
+        rule: dict[str, Any],
+        expected_version: int,
+        tenant_id: str | None,
+        actor_id: str | None,
+        request_id: str | None,
+        correlation_id: str | None,
+    ) -> dict[str, Any]:
+        with self._sessions.begin() as session:
+            event = session.scalar(
+                self._event_query(tenant_id, rule["rule_id"]).limit(1)
+            )
+            current = self._rule_from_event(event)
+            if current is None:
+                raise ResourceNotFoundError(
+                    "The automation rule was not found.",
+                    details={"resource": "automation_rule"},
+                )
+            if int(current["version"]) != expected_version:
+                raise RemediationVersionConflictAPIError(
+                    details={
+                        "resource": "automation_rule",
+                        "expected_version": expected_version,
+                        "actual_version": current["version"],
+                    }
+                )
+            self._append_event(
+                session,
+                rule=rule,
+                action="update",
+                tenant_id=tenant_id,
+                actor_id=actor_id,
+                request_id=request_id,
+                correlation_id=correlation_id,
+            )
+        return rule
+
+    async def delete(
+        self,
+        rule_id: str,
+        *,
+        expected_version: int,
+        tenant_id: str | None,
+        actor_id: str | None,
+        request_id: str | None,
+        correlation_id: str | None,
+    ) -> None:
+        await asyncio.to_thread(
+            self._delete,
+            rule_id,
+            expected_version,
+            tenant_id,
+            actor_id,
+            request_id,
+            correlation_id,
+        )
+
+    def _delete(
+        self,
+        rule_id: str,
+        expected_version: int,
+        tenant_id: str | None,
+        actor_id: str | None,
+        request_id: str | None,
+        correlation_id: str | None,
+    ) -> None:
+        with self._sessions.begin() as session:
+            event = session.scalar(
+                self._event_query(tenant_id, rule_id).limit(1)
+            )
+            current = self._rule_from_event(event)
+            if current is None:
+                raise ResourceNotFoundError(
+                    "The automation rule was not found.",
+                    details={"resource": "automation_rule"},
+                )
+            if int(current["version"]) != expected_version:
+                raise RemediationVersionConflictAPIError(
+                    details={
+                        "resource": "automation_rule",
+                        "expected_version": expected_version,
+                        "actual_version": current["version"],
+                    }
+                )
+            deleted = {
+                **current,
+                "version": expected_version + 1,
+                "updated_at": datetime.now(timezone.utc).isoformat(),
+            }
+            self._append_event(
+                session,
+                rule=deleted,
+                action="delete",
+                tenant_id=tenant_id,
+                actor_id=actor_id,
+                request_id=request_id,
+                correlation_id=correlation_id,
+            )
+
+    async def close(self) -> None:
+        return None
+
+
 __all__ = [
+    "SQLAlchemyAutomationRuleRepository",
     "SQLAlchemyDecisionRepository",
     "SQLAlchemyIncidentRepository",
     "SQLAlchemyRemediationRepository",

@@ -78,7 +78,6 @@ export interface ContentSectionProps
 export function ContentSection({
   children,
   title,
-  description,
   actions,
   className,
   ...props
@@ -93,7 +92,6 @@ export function ContentSection({
 
   const hasHeader =
     Boolean(title) ||
-    Boolean(description) ||
     Boolean(actions);
 
   return (
@@ -110,11 +108,6 @@ export function ContentSection({
               </h2>
             )}
 
-            {description && (
-              <p className="content-section__description">
-                {description}
-              </p>
-            )}
           </div>
 
           {actions && (

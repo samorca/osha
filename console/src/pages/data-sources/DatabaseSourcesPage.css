@@ -1,0 +1,536 @@
+.database-sources-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.database-sources-page__header-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.database-sources-page__header-status > span {
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+}
+
+
+/* =========================================================
+   Scope
+   ========================================================= */
+
+.database-sources-page__scope {
+  display: grid;
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(9rem, 0.5fr)
+    )
+    minmax(9rem, auto);
+  align-items: flex-end;
+  gap: var(--space-3);
+  width: 100%;
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.database-sources-page__scope
+.ui-select {
+  width: 100%;
+}
+
+.database-sources-page__scope-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--input-height-sm);
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  color: var(--color-text-tertiary);
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+}
+
+.database-sources-page__scope-count svg {
+  color: var(--color-brand-400);
+}
+
+.database-sources-page__scope-count strong {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-mono);
+  font-weight: var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Shared Statistics
+   ========================================================= */
+
+.database-sources-page__providers,
+.database-sources-page__replication-summary {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.database-sources-page__performance-summary,
+.database-sources-page__inventory-summary {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.database-sources-page__providers > div,
+.database-sources-page__replication-summary > div,
+.database-sources-page__performance-summary > div {
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.database-sources-page__providers span,
+.database-sources-page__replication-summary span,
+.database-sources-page__performance-summary span {
+  display: block;
+  color: var(--color-text-tertiary);
+  font-size: 0.6875rem;
+}
+
+.database-sources-page__providers strong,
+.database-sources-page__replication-summary strong,
+.database-sources-page__performance-summary strong {
+  display: block;
+  margin-top: var(--space-2);
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   Operational Grids
+   ========================================================= */
+
+.database-sources-page__inventory-summary > div,
+.database-sources-page__connection > div,
+.database-sources-page__inventory > div,
+.database-sources-page__query-performance > div,
+.database-sources-page__collection-health > div {
+  display: grid;
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+  align-items: center;
+  min-width: 0;
+  gap:
+    var(--space-1)
+    var(--space-2);
+  padding: var(--space-3);
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.database-sources-page__inventory-summary svg,
+.database-sources-page__connection svg,
+.database-sources-page__inventory svg,
+.database-sources-page__query-performance svg,
+.database-sources-page__collection-health svg {
+  grid-row: 1 / 3;
+  color: var(--color-brand-400);
+}
+
+.database-sources-page__inventory-summary span,
+.database-sources-page__connection span,
+.database-sources-page__inventory span,
+.database-sources-page__query-performance span,
+.database-sources-page__collection-health span {
+  overflow: hidden;
+  color: var(--color-text-tertiary);
+  font-size: 0.6875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.database-sources-page__inventory-summary strong,
+.database-sources-page__connection strong,
+.database-sources-page__inventory strong,
+.database-sources-page__query-performance strong,
+.database-sources-page__collection-health strong {
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   Detail
+   ========================================================= */
+
+.database-sources-page__detail {
+  width: 100%;
+  min-width: 0;
+}
+
+.database-sources-page__detail-summary {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.database-sources-page__detail-summary > div {
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.database-sources-page__detail-summary span {
+  display: block;
+  color: var(--color-text-tertiary);
+  font-size: 0.6875rem;
+}
+
+.database-sources-page__detail-summary strong {
+  display: block;
+  margin-top: var(--space-2);
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   Database Identity
+   ========================================================= */
+
+.database-sources-page__database {
+  display: grid;
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.database-sources-page__database-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--color-warning);
+  background: var(--color-warning-soft);
+  border: 1px solid var(--color-warning-border);
+  border-radius: var(--radius-md);
+}
+
+.database-sources-page__database span,
+.database-sources-page__database strong,
+.database-sources-page__database small {
+  display: block;
+}
+
+.database-sources-page__database span {
+  color: var(--color-text-tertiary);
+  font-size: 0.6875rem;
+}
+
+.database-sources-page__database strong {
+  margin-top: var(--space-1);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.database-sources-page__database small {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-family: var(--font-family-mono);
+  font-size: 0.625rem;
+}
+
+
+/* =========================================================
+   Connection / Inventory / Query
+   ========================================================= */
+
+.database-sources-page__connection,
+.database-sources-page__inventory,
+.database-sources-page__query-performance,
+.database-sources-page__collection-health {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+
+/* =========================================================
+   Endpoint
+   ========================================================= */
+
+.database-sources-page__endpoint {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.database-sources-page__endpoint span {
+  display: block;
+  color: var(--color-text-tertiary);
+  font-size: 0.6875rem;
+}
+
+.database-sources-page__endpoint strong {
+  display: block;
+  margin-top: var(--space-2);
+  overflow-wrap: anywhere;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+}
+
+
+/* =========================================================
+   Connections / Features
+   ========================================================= */
+
+.database-sources-page__connections,
+.database-sources-page__features {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.database-sources-page__connections > div,
+.database-sources-page__features > div {
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.database-sources-page__connections span,
+.database-sources-page__features span {
+  display: block;
+  color: var(--color-text-tertiary);
+  font-size: 0.6875rem;
+}
+
+.database-sources-page__connections strong,
+.database-sources-page__features strong {
+  display: block;
+  margin-top: var(--space-2);
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   Replication
+   ========================================================= */
+
+.database-sources-page__replication {
+  display: grid;
+  grid-template-columns:
+    auto
+    repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.database-sources-page__replication > svg {
+  color: var(--color-brand-400);
+}
+
+.database-sources-page__replication span {
+  display: block;
+  color: var(--color-text-tertiary);
+  font-size: 0.6875rem;
+}
+
+.database-sources-page__replication strong {
+  display: block;
+  margin-top: var(--space-1);
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.database-sources-page__replication
+.ui-status-badge {
+  width: fit-content;
+  margin-top: var(--space-1);
+}
+
+
+/* =========================================================
+   Error / Security
+   ========================================================= */
+
+.database-sources-page__error,
+.database-sources-page__security {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+}
+
+.database-sources-page__error {
+  background: var(--color-critical-soft);
+  border: 1px solid var(--color-critical-border);
+}
+
+.database-sources-page__security {
+  background: var(--color-warning-soft);
+  border: 1px solid var(--color-warning-border);
+}
+
+.database-sources-page__error > svg {
+  flex: 0 0 auto;
+  color: var(--color-critical);
+}
+
+.database-sources-page__security > svg {
+  flex: 0 0 auto;
+  color: var(--color-warning);
+}
+
+.database-sources-page__error strong,
+.database-sources-page__security strong {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.database-sources-page__error span,
+.database-sources-page__security span {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1200px) {
+  .database-sources-page__scope {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .database-sources-page__inventory-summary,
+  .database-sources-page__performance-summary {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .database-sources-page__scope {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .database-sources-page__replication {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr);
+  }
+
+  .database-sources-page__replication > div {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 550px) {
+  .database-sources-page__scope,
+  .database-sources-page__providers,
+  .database-sources-page__inventory-summary,
+  .database-sources-page__performance-summary,
+  .database-sources-page__replication-summary,
+  .database-sources-page__detail-summary,
+  .database-sources-page__connection,
+  .database-sources-page__inventory,
+  .database-sources-page__connections,
+  .database-sources-page__query-performance,
+  .database-sources-page__features,
+  .database-sources-page__collection-health {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .database-sources-page__scope {
+    padding: var(--space-3);
+  }
+
+  .database-sources-page__database {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr);
+  }
+
+  .database-sources-page__database
+  .ui-status-badge {
+    grid-column: 2;
+  }
+}

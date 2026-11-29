@@ -1,0 +1,1975 @@
+/* ==========================================================
+   Finding detail page
+   ========================================================== */
+
+.finding-detail-page {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+
+/* ==========================================================
+   Breadcrumb
+   ========================================================== */
+
+.finding-detail-breadcrumb {
+  min-height: 30px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #8994a6;
+
+  font-size: 8px;
+}
+
+.finding-detail-breadcrumb a {
+  color: #5d73cf;
+  font-weight: 700;
+}
+
+.finding-detail-breadcrumb a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.finding-detail-breadcrumb
+> span:last-child {
+  color: #667389;
+  font-weight: 650;
+}
+
+
+/* ==========================================================
+   Header
+   ========================================================== */
+
+.finding-detail-header {
+  min-height: 166px;
+  padding: 22px;
+
+  border: 1px solid #e1e5ec;
+  border-radius: 13px;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+
+  background:
+    radial-gradient(
+      circle at 92% 8%,
+      rgba(87, 117, 235, 0.055),
+      transparent 22%
+    ),
+    white;
+
+  box-shadow:
+    0 3px 14px
+    rgba(25, 35, 57, 0.035);
+}
+
+.finding-detail-header-main {
+  min-width: 0;
+  max-width: 850px;
+}
+
+.finding-detail-heading-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.finding-detail-severity {
+  min-height: 25px;
+  padding: 0 9px;
+
+  border-radius: 999px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #b94150;
+  background: #fff0f2;
+
+  font-size: 7px;
+  font-weight: 800;
+}
+
+.finding-detail-severity
+> span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #df5362;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(223, 83, 98, 0.08);
+}
+
+.finding-detail-id,
+.finding-detail-source {
+  color: #8994a5;
+
+  font-size: 7px;
+  font-weight: 650;
+}
+
+.finding-detail-id {
+  font-family:
+    "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    monospace;
+}
+
+.finding-detail-header h1 {
+  margin: 13px 0 8px;
+
+  color: #1b2538;
+
+  font-size: clamp(
+    25px,
+    3vw,
+    34px
+  );
+
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.finding-detail-header-main
+> p {
+  max-width: 770px;
+
+  margin: 0;
+
+  color: #748095;
+
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.finding-detail-header-tags {
+  margin-top: 17px;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.finding-detail-environment,
+.finding-detail-tag {
+  min-height: 25px;
+  padding: 0 8px;
+
+  border: 1px solid #e0e4eb;
+  border-radius: 999px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #69758a;
+  background: #fafbfc;
+
+  font-size: 7px;
+}
+
+.finding-detail-environment
+> span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #30bd82;
+}
+
+
+/* ==========================================================
+   Header actions
+   ========================================================== */
+
+.finding-detail-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.finding-action-secondary,
+.finding-action-primary,
+.finding-action-more {
+  min-height: 39px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  font-size: 8px;
+  font-weight: 750;
+
+  transition:
+    transform 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    background 140ms ease;
+}
+
+.finding-action-secondary {
+  padding: 0 12px;
+
+  border: 1px solid #dfe4eb;
+
+  color: #5f6c81;
+  background: white;
+}
+
+.finding-action-secondary:hover {
+  border-color: #c7cfdb;
+  background: #fafbfc;
+
+  transform: translateY(-1px);
+}
+
+.finding-action-primary {
+  padding: 0 13px;
+
+  border: 0;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #42b985,
+      #29996b
+    );
+
+  box-shadow:
+    0 8px 21px
+    rgba(42, 153, 106, 0.19);
+}
+
+.finding-action-primary:hover {
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 11px 26px
+    rgba(42, 153, 106, 0.25);
+}
+
+.finding-action-more {
+  width: 39px;
+  padding: 0;
+
+  border: 1px solid #dfe4eb;
+
+  color: #738095;
+  background: white;
+}
+
+
+/* ==========================================================
+   Message
+   ========================================================== */
+
+.finding-detail-message {
+  min-height: 47px;
+  padding: 9px 11px;
+
+  border:
+    1px solid
+    rgba(87, 117, 235, 0.18);
+
+  border-radius: 9px;
+
+  display: grid;
+
+  grid-template-columns:
+    auto minmax(0, 1fr) auto;
+
+  align-items: center;
+  gap: 9px;
+
+  color: #4760b7;
+  background: #eef2ff;
+}
+
+.finding-detail-message
+> span {
+  width: 21px;
+  height: 21px;
+
+  border-radius: 50%;
+
+  display: grid;
+  place-items: center;
+
+  color: white;
+  background: #6179dd;
+
+  font-size: 8px;
+  font-weight: 850;
+}
+
+.finding-detail-message p {
+  margin: 0;
+
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.finding-detail-message button {
+  width: 27px;
+  height: 27px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  color: #6072b5;
+  background: transparent;
+
+  font-size: 15px;
+}
+
+
+/* ==========================================================
+   Summary cards
+   ========================================================== */
+
+.finding-detail-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      5,
+      minmax(0, 1fr)
+    );
+
+  gap: 10px;
+}
+
+.finding-summary-card {
+  min-height: 83px;
+  padding: 14px;
+
+  border: 1px solid #e1e5ec;
+  border-radius: 10px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+
+  background: white;
+
+  box-shadow:
+    0 2px 8px
+    rgba(25, 35, 57, 0.025);
+}
+
+.finding-summary-card
+> span {
+  color: #929cac;
+
+  font-size: 7px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.finding-summary-card
+strong {
+  color: #3a465b;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  font-size: 12px;
+}
+
+.finding-summary-card.is-critical
+strong {
+  color: #c84453;
+  font-size: 19px;
+}
+
+.finding-summary-card.is-high
+strong {
+  color: #b36b31;
+}
+
+.finding-summary-card.is-blue
+strong {
+  color: #5069ca;
+}
+
+
+/* ==========================================================
+   Tabs
+   ========================================================== */
+
+.finding-detail-tabs {
+  min-height: 55px;
+  padding: 0 8px;
+
+  border: 1px solid #e1e5ec;
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  gap: 3px;
+
+  overflow-x: auto;
+
+  background: white;
+
+  scrollbar-width: none;
+}
+
+.finding-detail-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.finding-detail-tabs button {
+  min-height: 40px;
+  padding: 0 12px;
+
+  border: 0;
+  border-radius: 7px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  cursor: pointer;
+
+  color: #788598;
+  background: transparent;
+
+  white-space: nowrap;
+
+  font-size: 8px;
+  font-weight: 700;
+
+  transition:
+    color 130ms ease,
+    background 130ms ease;
+}
+
+.finding-detail-tabs button:hover {
+  color: #48566c;
+  background: #f6f7fa;
+}
+
+.finding-detail-tabs button.is-active {
+  color: #5068c7;
+  background: #eef2ff;
+}
+
+.finding-detail-tabs button
+strong {
+  min-width: 19px;
+  padding: 3px 5px;
+
+  border-radius: 999px;
+
+  color: #8a95a6;
+  background: #edf0f4;
+
+  font-size: 6px;
+}
+
+.finding-detail-tabs
+button.is-active strong {
+  color: #5269c8;
+  background: #dfe6ff;
+}
+
+
+/* ==========================================================
+   General panels
+   ========================================================== */
+
+.finding-detail-panel {
+  min-width: 0;
+
+  border: 1px solid #e1e5ec;
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  background: white;
+
+  box-shadow:
+    0 3px 12px
+    rgba(25, 35, 57, 0.025);
+}
+
+.finding-panel-header {
+  min-height: 65px;
+  padding: 14px 17px;
+
+  border-bottom: 1px solid #e8ebf0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.finding-panel-header
+> div:first-child {
+  min-width: 0;
+}
+
+.finding-panel-header h2 {
+  margin: 0;
+
+  color: #2c374c;
+
+  font-size: 12px;
+}
+
+.finding-panel-header p {
+  margin: 5px 0 0;
+
+  color: #939dad;
+
+  font-size: 7.5px;
+}
+
+.finding-panel-header-action {
+  flex: 0 0 auto;
+}
+
+.finding-text-action {
+  padding: 0;
+
+  border: 0;
+
+  cursor: pointer;
+
+  color: #5870d3;
+  background: transparent;
+
+  font-size: 7px;
+  font-weight: 750;
+}
+
+.finding-text-action:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+
+/* ==========================================================
+   Overview layout
+   ========================================================== */
+
+.finding-overview-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.65fr)
+    minmax(300px, 0.7fr);
+
+  align-items: start;
+  gap: 13px;
+}
+
+.finding-overview-main,
+.finding-overview-sidebar {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+
+/* ==========================================================
+   Risk context
+   ========================================================== */
+
+.finding-risk-context {
+  padding: 20px;
+}
+
+.finding-risk-context > p {
+  max-width: 850px;
+
+  margin: 0;
+
+  color: #6f7b90;
+
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+.finding-risk-score-block {
+  margin-top: 21px;
+  padding: 15px;
+
+  border: 1px solid #e5e8ee;
+  border-radius: 9px;
+
+  background: #fafbfc;
+}
+
+.finding-risk-score-block
+> div:first-child {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.finding-risk-score-block
+> div:first-child span {
+  color: #788598;
+  font-size: 8px;
+}
+
+.finding-risk-score-block
+strong {
+  color: #ca4051;
+
+  font-size: 27px;
+  line-height: 1;
+}
+
+.finding-risk-scale {
+  height: 6px;
+  margin-top: 10px;
+
+  border-radius: 999px;
+
+  overflow: hidden;
+
+  background: #e9ecf1;
+}
+
+.finding-risk-scale span {
+  width: 96%;
+  height: 100%;
+
+  display: block;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      #e5ac43,
+      #e76352,
+      #cf3e50
+    );
+}
+
+.finding-risk-score-block
+small {
+  margin-top: 7px;
+
+  display: block;
+
+  color: #bb4856;
+
+  font-size: 7px;
+  font-weight: 750;
+}
+
+.finding-risk-factor-grid {
+  margin-top: 14px;
+
+  display: grid;
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 9px;
+}
+
+.finding-risk-factor {
+  min-height: 100px;
+  padding: 13px;
+
+  border: 1px solid #e5e8ee;
+  border-radius: 9px;
+
+  background: white;
+}
+
+.finding-risk-factor
+> div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.finding-risk-factor
+> div > span {
+  color: #7a8698;
+  font-size: 7px;
+}
+
+.finding-risk-factor
+strong {
+  padding: 4px 7px;
+
+  border-radius: 999px;
+
+  font-size: 7px;
+}
+
+.finding-risk-factor
+strong.is-critical {
+  color: #b94251;
+  background: #fff0f2;
+}
+
+.finding-risk-factor
+strong.is-high {
+  color: #a9672f;
+  background: #fff3e7;
+}
+
+.finding-risk-factor p {
+  margin: 11px 0 0;
+
+  color: #929cac;
+
+  font-size: 7px;
+  line-height: 1.55;
+}
+
+
+/* ==========================================================
+   Primary asset
+   ========================================================== */
+
+.finding-primary-asset {
+  padding: 19px;
+}
+
+.finding-primary-asset-header {
+  padding-bottom: 16px;
+
+  border-bottom: 1px solid #e8ebf0;
+
+  display: grid;
+  grid-template-columns:
+    auto minmax(0, 1fr) auto;
+
+  align-items: center;
+  gap: 11px;
+}
+
+.finding-asset-icon {
+  width: 40px;
+  height: 40px;
+
+  border-radius: 9px;
+
+  display: grid;
+  place-items: center;
+
+  color: #536ddd;
+  background: #edf1ff;
+
+  font-size: 9px;
+  font-weight: 850;
+}
+
+.finding-primary-asset-header
+> div:nth-child(2) {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.finding-primary-asset-header
+a {
+  color: #354156;
+
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.finding-primary-asset-header
+a:hover {
+  color: #536dda;
+}
+
+.finding-primary-asset-header
+> div:nth-child(2) > span {
+  color: #929cac;
+  font-size: 7px;
+}
+
+.finding-asset-properties {
+  margin-top: 16px;
+
+  display: grid;
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 8px;
+}
+
+.finding-property {
+  min-height: 51px;
+  padding: 10px;
+
+  border: 1px solid #e6e9ef;
+  border-radius: 8px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+
+  background: #fafbfc;
+}
+
+.finding-property span {
+  color: #939dad;
+  font-size: 6px;
+}
+
+.finding-property strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: #4c586d;
+  font-size: 7px;
+}
+
+.finding-asset-path {
+  margin-top: 17px;
+  padding: 13px;
+
+  border: 1px solid #e5e8ee;
+  border-radius: 8px;
+
+  background: #fafbfc;
+}
+
+.finding-asset-path
+> span {
+  color: #7d899a;
+
+  font-size: 7px;
+  font-weight: 750;
+}
+
+.finding-asset-path
+> div {
+  margin-top: 11px;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.finding-path-node {
+  min-height: 29px;
+  padding: 0 9px;
+
+  border-radius: 7px;
+
+  display: inline-flex;
+  align-items: center;
+
+  font-size: 6.5px;
+  font-weight: 750;
+}
+
+.finding-path-node.is-critical {
+  color: #b74352;
+  background: #fff0f2;
+}
+
+.finding-path-node.is-high {
+  color: #a6672f;
+  background: #fff3e7;
+}
+
+.finding-path-node.is-blue {
+  color: #536ccc;
+  background: #edf1ff;
+}
+
+.finding-path-connector {
+  color: #99a3b2;
+}
+
+
+/* ==========================================================
+   Evidence
+   ========================================================== */
+
+.finding-evidence-preview,
+.finding-evidence-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.finding-evidence-row {
+  min-height: 105px;
+  padding: 16px 18px;
+
+  border-bottom: 1px solid #ebedf1;
+
+  display: grid;
+  grid-template-columns:
+    auto minmax(0, 1fr);
+
+  align-items: start;
+  gap: 12px;
+}
+
+.finding-evidence-row:last-child {
+  border-bottom: 0;
+}
+
+.finding-evidence-icon {
+  width: 34px;
+  height: 34px;
+
+  border-radius: 8px;
+
+  display: grid;
+  place-items: center;
+
+  color: #6079da;
+  background: #edf1ff;
+
+  font-size: 10px;
+}
+
+.finding-evidence-row
+> div {
+  min-width: 0;
+}
+
+.finding-evidence-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.finding-evidence-heading
+strong {
+  color: #3a465b;
+  font-size: 9px;
+}
+
+.finding-evidence-heading
+> span {
+  color: #a0a9b7;
+
+  font-family:
+    "SFMono-Regular",
+    Consolas,
+    monospace;
+
+  font-size: 6px;
+}
+
+.finding-evidence-row p {
+  margin: 7px 0 0;
+
+  color: #808b9d;
+
+  font-size: 7.5px;
+  line-height: 1.55;
+}
+
+.finding-evidence-meta {
+  margin-top: 9px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  color: #9ba4b3;
+
+  font-size: 6.5px;
+}
+
+
+/* ==========================================================
+   Finding management
+   ========================================================== */
+
+.finding-management-form {
+  padding: 17px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.finding-management-form
+> label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  color: #626f84;
+
+  font-size: 7px;
+  font-weight: 750;
+}
+
+.finding-management-form
+select {
+  width: 100%;
+  height: 38px;
+
+  padding: 0 10px;
+
+  border: 1px solid #dfe4eb;
+  border-radius: 8px;
+
+  outline: 0;
+
+  color: #49566b;
+  background: white;
+
+  font-size: 8px;
+}
+
+.finding-management-form
+select:focus {
+  border-color: #7087e3;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(87, 117, 235, 0.08);
+}
+
+.finding-management-meta {
+  margin-top: 3px;
+  padding-top: 14px;
+
+  border-top: 1px solid #e8ebf0;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+
+/* ==========================================================
+   Related incident
+   ========================================================== */
+
+.finding-related-incident {
+  padding: 17px;
+}
+
+.finding-related-incident
+> div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.finding-incident-severity,
+.finding-incident-status {
+  min-height: 23px;
+  padding: 0 7px;
+
+  border-radius: 999px;
+
+  display: inline-flex;
+  align-items: center;
+
+  font-size: 6px;
+  font-weight: 800;
+}
+
+.finding-incident-severity {
+  color: #b94150;
+  background: #fff0f2;
+}
+
+.finding-incident-status {
+  color: #526cca;
+  background: #edf1ff;
+}
+
+.finding-related-incident
+> a:nth-of-type(1) {
+  margin-top: 14px;
+
+  display: block;
+
+  color: #354156;
+
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.finding-related-incident
+> a:nth-of-type(1):hover {
+  color: #536ddb;
+}
+
+.finding-related-incident p {
+  margin: 6px 0 0;
+
+  color: #929cac;
+  font-size: 7px;
+}
+
+.finding-related-open {
+  min-height: 35px;
+  margin-top: 15px;
+  padding: 0 10px;
+
+  border: 1px solid #e0e4eb;
+  border-radius: 7px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: #5b70ca;
+  background: #fafbfc;
+
+  font-size: 7px;
+  font-weight: 750;
+}
+
+
+/* ==========================================================
+   SLA
+   ========================================================== */
+
+.finding-sla {
+  padding: 17px;
+}
+
+.finding-sla-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.finding-sla-header
+> div {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.finding-sla-header strong {
+  color: #39455a;
+  font-size: 20px;
+}
+
+.finding-sla-header
+> div span {
+  padding-bottom: 2px;
+
+  color: #929cac;
+  font-size: 7px;
+}
+
+.finding-sla-header
+> span {
+  color: #2f875f;
+  font-size: 7px;
+  font-weight: 750;
+}
+
+.finding-sla-track {
+  height: 6px;
+  margin-top: 12px;
+
+  border-radius: 999px;
+
+  overflow: hidden;
+
+  background: #edf0f4;
+}
+
+.finding-sla-track span {
+  width: 8%;
+  height: 100%;
+
+  display: block;
+
+  background: #40b782;
+}
+
+.finding-sla p {
+  margin: 11px 0 0;
+
+  color: #929cac;
+
+  font-size: 7px;
+  line-height: 1.55;
+}
+
+
+/* ==========================================================
+   Full tab panel
+   ========================================================== */
+
+.finding-tab-panel {
+  min-height: 400px;
+}
+
+
+/* ==========================================================
+   Related assets
+   ========================================================== */
+
+.finding-related-assets {
+  display: flex;
+  flex-direction: column;
+}
+
+.finding-related-asset {
+  min-height: 77px;
+  padding: 12px 17px;
+
+  border-bottom: 1px solid #ebedf1;
+
+  display: grid;
+
+  grid-template-columns:
+    auto minmax(0, 1fr) auto auto auto;
+
+  align-items: center;
+  gap: 12px;
+
+  transition: background 130ms ease;
+}
+
+.finding-related-asset:last-child {
+  border-bottom: 0;
+}
+
+.finding-related-asset:hover {
+  background: #fafbfc;
+}
+
+.finding-related-asset-icon {
+  width: 36px;
+  height: 36px;
+
+  border-radius: 8px;
+
+  display: grid;
+  place-items: center;
+
+  color: #6079da;
+  background: #edf1ff;
+}
+
+.finding-related-asset
+> div:nth-child(2) {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.finding-related-asset
+> div:nth-child(2)
+strong {
+  color: #3a465b;
+  font-size: 9px;
+}
+
+.finding-related-asset
+> div:nth-child(2)
+span {
+  color: #969faf;
+  font-size: 7px;
+}
+
+.finding-related-environment {
+  padding: 5px 8px;
+
+  border: 1px solid #e0e4eb;
+  border-radius: 999px;
+
+  color: #657287;
+  background: white;
+
+  font-size: 6px;
+}
+
+.finding-related-risk {
+  min-width: 29px;
+
+  color: #607086;
+
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.finding-related-risk.is-high {
+  color: #ad6831;
+}
+
+.finding-related-risk.is-critical {
+  color: #c44151;
+}
+
+
+/* ==========================================================
+   Activity timeline
+   ========================================================== */
+
+.finding-activity-timeline {
+  padding: 25px 20px;
+}
+
+.finding-activity-event {
+  min-height: 100px;
+
+  display: grid;
+  grid-template-columns:
+    50px 26px minmax(0, 1fr);
+
+  align-items: start;
+}
+
+.finding-activity-time {
+  padding-top: 2px;
+
+  color: #9aa4b3;
+  font-size: 7px;
+}
+
+.finding-activity-marker {
+  min-height: 100px;
+
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+}
+
+.finding-activity-marker
+> span {
+  width: 10px;
+  height: 10px;
+
+  position: relative;
+  z-index: 2;
+
+  border: 3px solid white;
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 1px
+    #dce1e9;
+}
+
+.finding-activity-marker
+> span.is-critical {
+  background: #df5362;
+}
+
+.finding-activity-marker
+> span.is-high {
+  background: #dc9a48;
+}
+
+.finding-activity-marker
+> span.is-blue {
+  background: #5775eb;
+}
+
+.finding-activity-marker
+> span.is-green {
+  background: #30bd82;
+}
+
+.finding-activity-marker i {
+  width: 1px;
+  height: 100%;
+
+  position: absolute;
+  top: 9px;
+
+  background: #e0e4eb;
+}
+
+.finding-activity-copy {
+  padding: 0 0 25px 4px;
+}
+
+.finding-activity-copy strong {
+  color: #39455a;
+  font-size: 9px;
+}
+
+.finding-activity-copy p {
+  max-width: 740px;
+
+  margin: 6px 0 8px;
+
+  color: #7f8a9d;
+
+  font-size: 8px;
+  line-height: 1.55;
+}
+
+.finding-activity-copy
+> span {
+  color: #9aa4b3;
+
+  font-size: 7px;
+  font-weight: 650;
+}
+
+
+/* ==========================================================
+   Remediation
+   ========================================================== */
+
+.finding-remediation-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(280px, 0.65fr);
+
+  align-items: start;
+  gap: 13px;
+}
+
+.finding-remediation-content {
+  padding: 21px;
+}
+
+.finding-remediation-priority {
+  width: fit-content;
+
+  padding: 8px 10px;
+
+  border-radius: 8px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #9b632d;
+  background: #fff3e7;
+}
+
+.finding-remediation-priority
+span {
+  font-size: 7px;
+}
+
+.finding-remediation-priority
+strong {
+  font-size: 8px;
+}
+
+.finding-remediation-content
+h3 {
+  margin: 20px 0 8px;
+
+  color: #344056;
+  font-size: 16px;
+}
+
+.finding-remediation-content
+> p {
+  margin: 0;
+
+  max-width: 820px;
+
+  color: #768196;
+
+  font-size: 8.5px;
+  line-height: 1.65;
+}
+
+.finding-remediation-content
+ol {
+  margin: 21px 0 0;
+  padding-left: 23px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  color: #647186;
+
+  font-size: 8px;
+  line-height: 1.6;
+}
+
+.finding-remediation-content
+li::marker {
+  color: #5870d3;
+  font-weight: 800;
+}
+
+.finding-remediation-actions {
+  margin-top: 25px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.finding-remediation-actions
+button {
+  min-height: 38px;
+  padding: 0 12px;
+
+  border: 1px solid #dce1e8;
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  color: #59667b;
+  background: white;
+
+  font-size: 8px;
+  font-weight: 750;
+}
+
+.finding-remediation-actions
+button:first-child {
+  border-color: transparent;
+
+  color: white;
+  background: #5775eb;
+}
+
+.finding-verification-list {
+  padding: 8px 17px 17px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.finding-verification-item {
+  min-height: 52px;
+
+  border-bottom: 1px solid #ebedf1;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #657287;
+
+  font-size: 8px;
+}
+
+.finding-verification-item:last-child {
+  border-bottom: 0;
+}
+
+.finding-verification-item
+> span:first-child {
+  width: 20px;
+  height: 20px;
+
+  border: 1px solid #dce1e9;
+  border-radius: 50%;
+
+  display: grid;
+  place-items: center;
+
+  color: #8e99aa;
+  background: #fafbfc;
+
+  font-size: 7px;
+}
+
+
+/* ==========================================================
+   Preview notice
+   ========================================================== */
+
+.finding-detail-preview-notice {
+  min-height: 54px;
+  padding: 11px 14px;
+
+  border:
+    1px solid
+    rgba(220, 154, 72, 0.2);
+
+  border-radius: 10px;
+
+  display: grid;
+  grid-template-columns:
+    auto minmax(0, 1fr);
+
+  align-items: center;
+  gap: 10px;
+
+  color: #7e653f;
+  background: #fff9ef;
+}
+
+.finding-detail-preview-notice
+> span {
+  width: 24px;
+  height: 24px;
+
+  border-radius: 50%;
+
+  display: grid;
+  place-items: center;
+
+  color: white;
+  background: #d99a4e;
+
+  font-size: 8px;
+  font-weight: 850;
+}
+
+.finding-detail-preview-notice
+p {
+  margin: 0;
+
+  font-size: 7.5px;
+  line-height: 1.55;
+}
+
+
+/* ==========================================================
+   Focus
+   ========================================================== */
+
+.finding-detail-page
+a:focus-visible,
+.finding-detail-page
+button:focus-visible,
+.finding-detail-page
+select:focus-visible {
+  outline:
+    3px solid
+    rgba(87, 117, 235, 0.2);
+
+  outline-offset: 2px;
+}
+
+
+/* ==========================================================
+   Medium desktop
+   ========================================================== */
+
+@media (max-width: 1200px) {
+  .finding-detail-summary {
+    grid-template-columns:
+      repeat(3, 1fr);
+  }
+
+  .finding-overview-grid {
+    grid-template-columns:
+      minmax(0, 1.4fr)
+      minmax(280px, 0.72fr);
+  }
+
+  .finding-asset-properties {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+}
+
+
+/* ==========================================================
+   Tablet
+   ========================================================== */
+
+@media (max-width: 950px) {
+  .finding-detail-header {
+    flex-direction: column;
+  }
+
+  .finding-detail-header-actions {
+    width: 100%;
+
+    justify-content: flex-start;
+  }
+
+  .finding-overview-grid,
+  .finding-remediation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .finding-overview-sidebar {
+    display: grid;
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+  .finding-overview-sidebar
+  > section:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+
+/* ==========================================================
+   Small tablet
+   ========================================================== */
+
+@media (max-width: 760px) {
+  .finding-detail-summary {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+  .finding-summary-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .finding-risk-factor-grid,
+  .finding-asset-properties {
+    grid-template-columns: 1fr;
+  }
+
+  .finding-overview-sidebar {
+    display: flex;
+  }
+
+  .finding-related-asset {
+    grid-template-columns:
+      auto minmax(0, 1fr) auto;
+  }
+
+  .finding-related-environment {
+    grid-column: 2;
+    width: fit-content;
+  }
+
+  .finding-related-risk {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .finding-related-asset
+  > span:last-child {
+    grid-column: 3;
+    grid-row: 2;
+  }
+}
+
+
+/* ==========================================================
+   Mobile
+   ========================================================== */
+
+@media (max-width: 600px) {
+  .finding-detail-page {
+    gap: 11px;
+  }
+
+  .finding-detail-header {
+    padding: 17px;
+  }
+
+  .finding-detail-header h1 {
+    font-size: 26px;
+  }
+
+  .finding-detail-header-actions {
+    display: grid;
+    grid-template-columns:
+      1fr 1fr;
+  }
+
+  .finding-action-secondary,
+  .finding-action-primary {
+    width: 100%;
+  }
+
+  .finding-action-more {
+    width: 100%;
+
+    grid-column: 1 / -1;
+  }
+
+  .finding-detail-summary {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .finding-summary-card {
+    min-height: 76px;
+  }
+
+  .finding-detail-tabs {
+    padding-inline: 5px;
+  }
+
+  .finding-risk-context,
+  .finding-primary-asset,
+  .finding-remediation-content {
+    padding: 15px;
+  }
+
+  .finding-primary-asset-header {
+    grid-template-columns:
+      auto minmax(0, 1fr);
+  }
+
+  .finding-primary-asset-header
+  .finding-detail-environment {
+    grid-column: 2;
+    width: fit-content;
+  }
+
+  .finding-asset-path
+  > div {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .finding-path-connector {
+    margin-left: 11px;
+
+    transform: rotate(90deg);
+  }
+
+  .finding-evidence-row {
+    padding-inline: 14px;
+  }
+
+  .finding-evidence-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .finding-activity-event {
+    grid-template-columns:
+      42px 23px minmax(0, 1fr);
+  }
+
+  .finding-remediation-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .finding-remediation-actions
+  button {
+    width: 100%;
+  }
+
+  .finding-detail-preview-notice {
+    align-items: flex-start;
+  }
+}
+
+
+/* ==========================================================
+   Very small screens
+   ========================================================== */
+
+@media (max-width: 390px) {
+  .finding-detail-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .finding-summary-card:last-child {
+    grid-column: auto;
+  }
+
+  .finding-detail-header-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .finding-management-meta {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================
+   Reduced motion
+   ========================================================== */
+
+@media (
+  prefers-reduced-motion: reduce
+) {
+  .finding-action-secondary,
+  .finding-action-primary,
+  .finding-related-asset,
+  .finding-related-open {
+    transition: none;
+  }
+}
+
+
+/* ==========================================================
+   Print
+   ========================================================== */
+
+@media print {
+  .finding-detail-header-actions,
+  .finding-detail-tabs,
+  .finding-detail-message,
+  .finding-detail-preview-notice,
+  .finding-text-action,
+  .finding-remediation-actions {
+    display: none !important;
+  }
+
+  .finding-detail-header,
+  .finding-summary-card,
+  .finding-detail-panel {
+    box-shadow: none;
+  }
+
+  .finding-overview-grid,
+  .finding-remediation-grid {
+    display: block;
+  }
+
+  .finding-overview-sidebar {
+    margin-top: 15px;
+  }
+
+  .finding-detail-panel {
+    margin-bottom: 15px;
+
+    break-inside: avoid;
+  }
+}

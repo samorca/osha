@@ -1,0 +1,1877 @@
+/* =========================================================
+   OSHA Console
+   Security Policy Panel
+   ========================================================= */
+
+.security-policy-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+.security-policy-panel__content {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Screen Reader
+   ========================================================= */
+
+.security-policy-panel__sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+
+  white-space: nowrap;
+
+  border: 0;
+}
+
+
+/* =========================================================
+   Summary
+   ========================================================= */
+
+.security-policy-panel__summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.security-policy-panel__summary > div,
+.security-policy-panel__posture > div,
+.security-policy-panel__evaluations-summary > div {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1)
+    var(--space-2);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.security-policy-panel__summary svg,
+.security-policy-panel__posture svg,
+.security-policy-panel__evaluations-summary svg {
+  grid-row:
+    1 / 3;
+
+  flex: 0 0 auto;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+.security-policy-panel__summary--healthy svg {
+  color:
+    var(--color-success);
+}
+
+
+.security-policy-panel__summary--warning svg {
+  color:
+    var(--color-warning);
+}
+
+
+.security-policy-panel__summary--critical svg {
+  color:
+    var(--color-critical);
+}
+
+
+.security-policy-panel__summary span,
+.security-policy-panel__posture span,
+.security-policy-panel__evaluations-summary span {
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.security-policy-panel__summary strong,
+.security-policy-panel__posture strong,
+.security-policy-panel__evaluations-summary strong {
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Sections
+   ========================================================= */
+
+.security-policy-panel__section {
+  margin-top:
+    var(--space-5);
+
+  padding-top:
+    var(--space-4);
+
+  border-top:
+    1px solid
+    var(--color-border-subtle);
+}
+
+
+.security-policy-panel__section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-3);
+}
+
+
+.security-policy-panel__section-heading h4 {
+  margin: 0;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  letter-spacing:
+    0.055em;
+
+  text-transform:
+    uppercase;
+}
+
+
+.security-policy-panel__section-heading span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.security-policy-panel__section-heading > strong {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Coverage
+   ========================================================= */
+
+.security-policy-panel__coverage {
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.security-policy-panel__coverage-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap:
+    var(--space-3);
+}
+
+
+.security-policy-panel__coverage-heading > span {
+  display: inline-flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.security-policy-panel__coverage-heading svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+.security-policy-panel__coverage-heading strong {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.security-policy-panel__coverage-track {
+  width: 100%;
+  height: 0.4rem;
+
+  margin-top:
+    var(--space-3);
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-full);
+}
+
+
+.security-policy-panel__coverage-value {
+  height: 100%;
+
+  background:
+    var(--color-brand-500);
+
+  border-radius:
+    inherit;
+
+  transition:
+    width
+      var(--duration-normal)
+      var(--ease-standard);
+}
+
+
+/* =========================================================
+   Posture
+   ========================================================= */
+
+.security-policy-panel__posture,
+.security-policy-panel__evaluations-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.security-policy-panel__posture
+> div:nth-child(1)
+svg,
+.security-policy-panel__posture
+> div:nth-child(2)
+svg {
+  color:
+    var(--color-success);
+}
+
+
+.security-policy-panel__posture
+> div:nth-child(3)
+svg,
+.security-policy-panel__posture
+> div:nth-child(5)
+svg,
+.security-policy-panel__posture
+> div:nth-child(6)
+svg {
+  color:
+    var(--color-warning);
+}
+
+
+.security-policy-panel__posture
+> div:nth-child(4)
+svg {
+  color:
+    var(--color-critical);
+}
+
+
+.security-policy-panel__evaluations-summary
+> div:nth-child(1)
+svg {
+  color:
+    var(--color-success);
+}
+
+
+.security-policy-panel__evaluations-summary
+> div:nth-child(2)
+svg,
+.security-policy-panel__evaluations-summary
+> div:nth-child(3)
+svg,
+.security-policy-panel__evaluations-summary
+> div:nth-child(5)
+svg {
+  color:
+    var(--color-critical);
+}
+
+
+/* =========================================================
+   Policies
+   ========================================================= */
+
+.security-policy-panel__policies {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.security-policy-panel__policy {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: flex-start;
+
+  width: 100%;
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-4);
+
+  color:
+    inherit;
+
+  text-align:
+    left;
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+
+  cursor: pointer;
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.security-policy-panel__policy--active {
+  border-color:
+    var(--color-success-border);
+}
+
+
+.security-policy-panel__policy--draft,
+.security-policy-panel__policy--paused {
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.security-policy-panel__policy--invalid {
+  border-color:
+    var(--color-critical-border);
+}
+
+
+.security-policy-panel__policy:focus,
+.security-policy-panel__violation:focus,
+.security-policy-panel__evaluation:focus,
+.security-policy-panel__exception:focus {
+  outline: none;
+}
+
+
+.security-policy-panel__policy:focus-visible,
+.security-policy-panel__violation:focus-visible,
+.security-policy-panel__evaluation:focus-visible,
+.security-policy-panel__exception:focus-visible {
+  outline:
+    var(--focus-ring-width)
+    solid
+    var(--focus-ring-color);
+
+  outline-offset:
+    var(--focus-ring-offset);
+}
+
+
+/* =========================================================
+   Policy Icon
+   ========================================================= */
+
+.security-policy-panel__policy-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.5rem;
+  height: 2.5rem;
+
+  flex: 0 0 auto;
+
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.07);
+
+  border:
+    1px solid
+    rgba(6, 182, 212, 0.14);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.security-policy-panel__policy--active
+.security-policy-panel__policy-icon {
+  color:
+    var(--color-success);
+
+  background:
+    var(--color-success-soft);
+
+  border-color:
+    var(--color-success-border);
+}
+
+
+.security-policy-panel__policy--invalid
+.security-policy-panel__policy-icon {
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+
+  border-color:
+    var(--color-critical-border);
+}
+
+
+/* =========================================================
+   Policy Copy
+   ========================================================= */
+
+.security-policy-panel__policy-copy {
+  min-width: 0;
+}
+
+
+.security-policy-panel__policy-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+}
+
+
+.security-policy-panel__policy-heading > div {
+  min-width: 0;
+}
+
+
+.security-policy-panel__policy-heading span {
+  display: block;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  text-transform:
+    uppercase;
+
+  white-space:
+    nowrap;
+}
+
+
+.security-policy-panel__policy-heading strong {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.security-policy-panel__policy-copy > p {
+  margin:
+    var(--space-2)
+    0
+    0;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+.security-policy-panel__policy-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2)
+    var(--space-3);
+
+  margin-top:
+    var(--space-3);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+.security-policy-panel__policy-meta strong {
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+.security-policy-panel__policy-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-1);
+
+  margin-top:
+    var(--space-3);
+}
+
+
+/* =========================================================
+   Policy Coverage
+   ========================================================= */
+
+.security-policy-panel__policy-coverage {
+  margin-top:
+    var(--space-3);
+}
+
+
+.security-policy-panel__policy-coverage-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap:
+    var(--space-2);
+
+  margin-bottom:
+    var(--space-1);
+}
+
+
+.security-policy-panel__policy-coverage-heading span {
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.625rem;
+}
+
+
+.security-policy-panel__policy-coverage-heading strong {
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+}
+
+
+.security-policy-panel__policy-coverage-track {
+  width: 100%;
+  height: 0.35rem;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-full);
+}
+
+
+.security-policy-panel__policy-coverage-value {
+  height: 100%;
+
+  background:
+    var(--color-brand-500);
+
+  border-radius: inherit;
+
+  transition:
+    width
+      var(--duration-normal)
+      var(--ease-standard);
+}
+
+
+/* =========================================================
+   Violations
+   ========================================================= */
+
+.security-policy-panel__violations {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.security-policy-panel__violation {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: flex-start;
+
+  width: 100%;
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  color:
+    inherit;
+
+  text-align:
+    left;
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  cursor: pointer;
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.security-policy-panel__violation--critical,
+.security-policy-panel__violation--high {
+  border-color:
+    var(--color-critical-border);
+}
+
+
+.security-policy-panel__violation--medium {
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.security-policy-panel__violation-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.25rem;
+  height: 2.25rem;
+
+  flex: 0 0 auto;
+
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-warning-soft);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.security-policy-panel__violation--critical
+.security-policy-panel__violation-icon,
+.security-policy-panel__violation--high
+.security-policy-panel__violation-icon {
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+}
+
+
+.security-policy-panel__violation-copy {
+  min-width: 0;
+}
+
+
+.security-policy-panel__violation-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+}
+
+
+.security-policy-panel__violation-heading > div {
+  min-width: 0;
+}
+
+
+.security-policy-panel__violation-heading span {
+  display: block;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+
+  text-transform:
+    uppercase;
+}
+
+
+.security-policy-panel__violation-heading strong {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.security-policy-panel__violation-copy > p {
+  margin:
+    var(--space-2)
+    0
+    0;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+.security-policy-panel__violation-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2)
+    var(--space-3);
+
+  margin-top:
+    var(--space-3);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+.security-policy-panel__violation-meta strong {
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+/* =========================================================
+   Expected / Observed
+   ========================================================= */
+
+.security-policy-panel__comparison {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-3);
+}
+
+
+.security-policy-panel__comparison > div {
+  min-width: 0;
+
+  padding:
+    var(--space-2);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.security-policy-panel__comparison span,
+.security-policy-panel__comparison code {
+  display: block;
+}
+
+
+.security-policy-panel__comparison span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+.security-policy-panel__comparison code {
+  margin-top:
+    var(--space-1);
+
+  overflow-wrap: anywhere;
+
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  white-space:
+    normal;
+}
+
+
+/* =========================================================
+   Evaluation List
+   ========================================================= */
+
+.security-policy-panel__evaluation-list {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.security-policy-panel__evaluation {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: flex-start;
+
+  width: 100%;
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  color:
+    inherit;
+
+  text-align:
+    left;
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  cursor: pointer;
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.security-policy-panel__evaluation--pass {
+  border-color:
+    var(--color-success-border);
+}
+
+
+.security-policy-panel__evaluation--fail,
+.security-policy-panel__evaluation--error {
+  border-color:
+    var(--color-critical-border);
+}
+
+
+.security-policy-panel__evaluation-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.25rem;
+  height: 2.25rem;
+
+  flex: 0 0 auto;
+
+  color:
+    var(--color-text-muted);
+
+  background:
+    var(--color-surface);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.security-policy-panel__evaluation--pass
+.security-policy-panel__evaluation-icon {
+  color:
+    var(--color-success);
+
+  background:
+    var(--color-success-soft);
+}
+
+
+.security-policy-panel__evaluation--fail
+.security-policy-panel__evaluation-icon,
+.security-policy-panel__evaluation--error
+.security-policy-panel__evaluation-icon {
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+}
+
+
+.security-policy-panel__evaluation-copy {
+  min-width: 0;
+}
+
+
+.security-policy-panel__evaluation-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+}
+
+
+.security-policy-panel__evaluation-heading > div {
+  min-width: 0;
+}
+
+
+.security-policy-panel__evaluation-heading span {
+  display: block;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.security-policy-panel__evaluation-heading strong {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.security-policy-panel__evaluation-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2)
+    var(--space-3);
+
+  margin-top:
+    var(--space-3);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+.security-policy-panel__evaluation-meta strong {
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+/* =========================================================
+   Exceptions
+   ========================================================= */
+
+.security-policy-panel__exceptions {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.security-policy-panel__exception {
+  width: 100%;
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  color:
+    inherit;
+
+  text-align:
+    left;
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  cursor: pointer;
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.security-policy-panel__exception--requested,
+.security-policy-panel__exception--approved {
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.security-policy-panel__exception--rejected,
+.security-policy-panel__exception--expired,
+.security-policy-panel__exception--revoked {
+  border-color:
+    var(--color-critical-border);
+}
+
+
+.security-policy-panel__exception-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+}
+
+
+.security-policy-panel__exception-heading > div {
+  min-width: 0;
+}
+
+
+.security-policy-panel__exception-heading span {
+  display: block;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.security-policy-panel__exception-heading strong {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.security-policy-panel__exception > p {
+  margin:
+    var(--space-2)
+    0
+    0;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+.security-policy-panel__exception-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2)
+    var(--space-3);
+
+  margin-top:
+    var(--space-3);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+.security-policy-panel__exception-meta strong {
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+/* =========================================================
+   Compensating Control
+   ========================================================= */
+
+.security-policy-panel__compensating-control {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-3);
+
+  padding:
+    var(--space-2);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-info-soft);
+
+  border:
+    1px solid
+    var(--color-info-border);
+
+  border-radius:
+    var(--radius-sm);
+
+  font-size:
+    0.6875rem;
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+.security-policy-panel__compensating-control svg {
+  flex: 0 0 auto;
+
+  margin-top:
+    0.1rem;
+
+  color:
+    var(--color-info);
+}
+
+
+/* =========================================================
+   Clear State
+   ========================================================= */
+
+.security-policy-panel__clear {
+  display: flex;
+  align-items: center;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-4);
+
+  color:
+    var(--color-success);
+
+  background:
+    var(--color-success-soft);
+
+  border:
+    1px solid
+    var(--color-success-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.security-policy-panel__clear strong {
+  display: block;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.security-policy-panel__clear span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* =========================================================
+   Enforcement Notice
+   ========================================================= */
+
+.security-policy-panel__notice {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-warning-soft);
+
+  border:
+    1px solid
+    var(--color-warning-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.security-policy-panel__notice > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-warning);
+}
+
+
+.security-policy-panel__notice > div {
+  min-width: 0;
+}
+
+
+.security-policy-panel__notice strong {
+  display: block;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.security-policy-panel__notice span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Loading
+   ========================================================= */
+
+.security-policy-panel__policy--loading {
+  min-height:
+    8rem;
+
+  cursor: default;
+
+  box-shadow: none;
+}
+
+
+.security-policy-panel__skeleton-icon,
+.security-policy-panel__skeleton {
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+}
+
+
+.security-policy-panel__skeleton-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.security-policy-panel__skeleton-copy {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+
+.security-policy-panel__skeleton {
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.security-policy-panel__skeleton--title {
+  width: 46%;
+  height: 0.7rem;
+}
+
+
+.security-policy-panel__skeleton--description {
+  width: 76%;
+  height: 0.6rem;
+}
+
+
+.security-policy-panel__skeleton--metadata {
+  width: 58%;
+  height: 0.5rem;
+}
+
+
+.security-policy-panel__skeleton::after,
+.security-policy-panel__skeleton-icon::after {
+  position: absolute;
+
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    security-policy-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes security-policy-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* =========================================================
+   Hover
+   ========================================================= */
+
+@media (hover: hover) {
+  .security-policy-panel__policy:hover,
+  .security-policy-panel__violation:hover,
+  .security-policy-panel__evaluation:hover,
+  .security-policy-panel__exception:hover {
+    background:
+      var(--color-surface-hover);
+
+    border-color:
+      var(--color-border);
+  }
+
+
+  .security-policy-panel__summary > div,
+  .security-policy-panel__posture > div,
+  .security-policy-panel__evaluations-summary > div,
+  .security-policy-panel__coverage {
+    transition:
+      background-color
+        var(--duration-fast)
+        var(--ease-standard),
+      border-color
+        var(--duration-fast)
+        var(--ease-standard);
+  }
+
+
+  .security-policy-panel__summary > div:hover,
+  .security-policy-panel__posture > div:hover,
+  .security-policy-panel__evaluations-summary > div:hover,
+  .security-policy-panel__coverage:hover {
+    background:
+      var(--color-surface-hover);
+
+    border-color:
+      var(--color-border);
+  }
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1200px) {
+  .security-policy-panel__summary {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+
+  .security-policy-panel__posture,
+  .security-policy-panel__evaluations-summary {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 900px) {
+  .security-policy-panel__policies,
+  .security-policy-panel__violations,
+  .security-policy-panel__evaluation-list,
+  .security-policy-panel__exceptions {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+
+@media (max-width: 550px) {
+  .security-policy-panel__summary,
+  .security-policy-panel__posture,
+  .security-policy-panel__evaluations-summary,
+  .security-policy-panel__comparison {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+
+  .security-policy-panel__policy {
+    padding:
+      var(--space-3);
+  }
+
+
+  .security-policy-panel__policy-heading,
+  .security-policy-panel__violation-heading,
+  .security-policy-panel__evaluation-heading,
+  .security-policy-panel__exception-heading {
+    flex-direction:
+      column;
+  }
+
+
+  .security-policy-panel__coverage-heading {
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+
+    gap:
+      var(--space-1);
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .security-policy-panel__policy,
+  .security-policy-panel__violation,
+  .security-policy-panel__evaluation,
+  .security-policy-panel__exception,
+  .security-policy-panel__summary > div,
+  .security-policy-panel__posture > div,
+  .security-policy-panel__evaluations-summary > div,
+  .security-policy-panel__coverage,
+  .security-policy-panel__coverage-value,
+  .security-policy-panel__policy-coverage-value {
+    transition: none;
+  }
+
+
+  .security-policy-panel__skeleton::after,
+  .security-policy-panel__skeleton-icon::after {
+    animation: none;
+  }
+}

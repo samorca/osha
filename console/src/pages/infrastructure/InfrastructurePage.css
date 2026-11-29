@@ -1,13 +1,107 @@
 /* =========================================================
    OSHA Console
-   Infrastructure Page
+   Infrastructure Overview
    ========================================================= */
 
-.infrastructure-workspace-grid {
+.infrastructure-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Header Links
+   ========================================================= */
+
+.infrastructure-page__header-link {
+  display: inline-flex;
+  align-items: center;
+
+  gap:
+    var(--space-1);
+
+  color:
+    var(--color-brand-300);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+.infrastructure-page__header-link:hover {
+  color:
+    var(--color-brand-200);
+}
+
+
+/* =========================================================
+   Attention
+   ========================================================= */
+
+.infrastructure-page__attention {
+  min-width: 0;
+}
+
+.infrastructure-page__attention-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.infrastructure-page__attention-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.infrastructure-page__attention-item > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.infrastructure-page__attention-item strong {
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.infrastructure-page__attention-item span {
+  margin-top: var(--space-1);
+  color: var(--color-text-tertiary);
+  font-size: 0.6875rem;
+}
+
+.infrastructure-page__attention-more {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+  text-align: right;
+}
+
+
+/* =========================================================
+   Infrastructure Domains
+   ========================================================= */
+
+.infrastructure-page__domains {
   display: grid;
 
   grid-template-columns:
-    repeat(4, minmax(0, 1fr));
+    repeat(
+      3,
+      minmax(0, 1fr)
+    );
 
   gap:
     var(--space-4);
@@ -15,17 +109,14 @@
 
 
 /* ---------------------------------------------------------
-   Workspace
+   Domain Card
    --------------------------------------------------------- */
 
-.infrastructure-workspace {
+.infrastructure-domain {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
 
   min-width: 0;
-
-  gap:
-    var(--space-3);
 
   padding:
     var(--space-4);
@@ -62,7 +153,7 @@
 }
 
 
-.infrastructure-workspace:hover {
+.infrastructure-domain:hover {
   background:
     var(--color-surface-secondary);
 
@@ -78,18 +169,28 @@
 
 
 /* ---------------------------------------------------------
-   Icon
+   Domain Header
    --------------------------------------------------------- */
 
-.infrastructure-workspace__icon {
+.infrastructure-domain__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap:
+    var(--space-3);
+}
+
+
+.infrastructure-domain__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  flex: 0 0 auto;
-
   width: 2.5rem;
   height: 2.5rem;
+
+  flex: 0 0 auto;
 
   color:
     var(--color-brand-300);
@@ -107,17 +208,18 @@
 
 
 /* ---------------------------------------------------------
-   Content
+   Domain Body
    --------------------------------------------------------- */
 
-.infrastructure-workspace__content {
+.infrastructure-domain__body {
   flex: 1;
 
-  min-width: 0;
+  margin-top:
+    var(--space-4);
 }
 
 
-.infrastructure-workspace__heading {
+.infrastructure-domain__heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -127,7 +229,7 @@
 }
 
 
-.infrastructure-workspace__title {
+.infrastructure-domain__heading h3 {
   margin: 0;
 
   color:
@@ -141,7 +243,7 @@
 }
 
 
-.infrastructure-workspace__description {
+.infrastructure-domain__body p {
   margin-top:
     var(--space-2);
 
@@ -156,11 +258,7 @@
 }
 
 
-/* ---------------------------------------------------------
-   Chevron
-   --------------------------------------------------------- */
-
-.infrastructure-workspace__chevron {
+.infrastructure-domain__chevron {
   flex: 0 0 auto;
 
   color:
@@ -176,8 +274,8 @@
 }
 
 
-.infrastructure-workspace:hover
-.infrastructure-workspace__chevron {
+.infrastructure-domain:hover
+.infrastructure-domain__chevron {
   color:
     var(--color-brand-400);
 
@@ -187,34 +285,381 @@
 
 
 /* ---------------------------------------------------------
-   Responsive
+   Domain Footer
    --------------------------------------------------------- */
 
-@media (max-width: 1300px) {
-  .infrastructure-workspace-grid {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-  }
+.infrastructure-domain__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-4);
+
+  padding-top:
+    var(--space-3);
+
+  border-top:
+    1px solid
+    var(--color-border-subtle);
 }
 
 
-@media (max-width: 700px) {
-  .infrastructure-workspace-grid {
+.infrastructure-domain__footer span {
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.infrastructure-domain__footer strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+/* =========================================================
+   Discovery Coverage
+   ========================================================= */
+
+.infrastructure-page__coverage {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0, 1fr)
+    );
+
+  gap:
+    var(--space-3);
+}
+
+
+.infrastructure-page__coverage-metric {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.infrastructure-page__coverage-metric span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.infrastructure-page__coverage-metric strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-lg);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+.infrastructure-page__coverage-note {
+  margin-top:
+    var(--space-4);
+
+  padding:
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px dashed
+    var(--color-border);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Topology
+   ========================================================= */
+
+.infrastructure-page__topology {
+  min-height: 22rem;
+}
+
+.infrastructure-page__topology-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 19rem;
+  gap: var(--space-4);
+}
+
+.infrastructure-page__topology-preview > div:first-child span {
+  display: block;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+.infrastructure-page__topology-preview > div:first-child strong {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+}
+
+.infrastructure-page__topology
+.ui-empty-state {
+  min-height: 19rem;
+}
+
+
+/* =========================================================
+   Quick Actions
+   ========================================================= */
+
+.infrastructure-page__quick-actions {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0, 1fr)
+    );
+
+  gap:
+    var(--space-3);
+}
+
+
+.infrastructure-page__quick-action {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-4);
+
+  color:
+    inherit;
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard),
+    transform
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.infrastructure-page__quick-action:hover {
+  background:
+    var(--color-surface-secondary);
+
+  border-color:
+    var(--color-border-strong);
+
+  transform:
+    translateY(-1px);
+}
+
+
+.infrastructure-page__quick-action > svg:first-child {
+  color:
+    var(--color-brand-400);
+}
+
+
+.infrastructure-page__quick-action > svg:last-child {
+  color:
+    var(--color-text-muted);
+
+  transition:
+    color
+      var(--duration-fast)
+      var(--ease-standard),
+    transform
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.infrastructure-page__quick-action:hover
+> svg:last-child {
+  color:
+    var(--color-brand-400);
+
+  transform:
+    translateX(2px);
+}
+
+
+.infrastructure-page__quick-action div {
+  min-width: 0;
+}
+
+
+.infrastructure-page__quick-action strong {
+  display: block;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.infrastructure-page__quick-action span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  line-height:
+    var(--line-height-normal);
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1150px) {
+  .infrastructure-page__domains {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+  .infrastructure-page__quick-actions {
     grid-template-columns:
       minmax(0, 1fr);
   }
 }
 
 
+@media (max-width: 650px) {
+  .infrastructure-page__domains {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .infrastructure-page__coverage {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
 @media (prefers-reduced-motion: reduce) {
-  .infrastructure-workspace,
-  .infrastructure-workspace__chevron {
+  .infrastructure-domain,
+  .infrastructure-domain__chevron,
+  .infrastructure-page__quick-action,
+  .infrastructure-page__quick-action
+  > svg:last-child {
     transition: none;
   }
 
-  .infrastructure-workspace:hover,
-  .infrastructure-workspace:hover
-  .infrastructure-workspace__chevron {
+  .infrastructure-domain:hover,
+  .infrastructure-domain:hover
+  .infrastructure-domain__chevron,
+  .infrastructure-page__quick-action:hover,
+  .infrastructure-page__quick-action:hover
+  > svg:last-child {
     transform: none;
   }
 }

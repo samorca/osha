@@ -1,0 +1,544 @@
+/* =========================================================
+   OSHA Console
+   Automation Safety Page
+   ========================================================= */
+
+.automation-safety-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.automation-safety-page__header-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2);
+}
+
+
+.automation-safety-page__header-status > span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* =========================================================
+   Scope
+   ========================================================= */
+
+.automation-safety-page__scope {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(10rem, 0.5fr)
+    )
+    minmax(9rem, auto);
+
+  align-items: flex-end;
+
+  gap:
+    var(--space-3);
+
+  width: 100%;
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.automation-safety-page__scope
+.ui-select {
+  width: 100%;
+}
+
+
+.automation-safety-page__scope-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.automation-safety-page__scope-count svg {
+  color:
+    var(--color-brand-400);
+}
+
+
+.automation-safety-page__scope-count strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Runtime
+   ========================================================= */
+
+.automation-safety-page__runtime {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.automation-safety-page__runtime > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.automation-safety-page__runtime span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.automation-safety-page__runtime strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.automation-safety-page__runtime
+.ui-status-badge {
+  width: fit-content;
+
+  margin-top:
+    var(--space-2);
+}
+
+
+/* =========================================================
+   Boundaries
+   ========================================================= */
+
+.automation-safety-page__boundaries {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.automation-safety-page__boundaries > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.automation-safety-page__boundaries span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.automation-safety-page__boundaries strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Requirements
+   ========================================================= */
+
+.automation-safety-page__requirements {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.automation-safety-page__requirements > div {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1)
+    var(--space-2);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.automation-safety-page__requirements svg {
+  grid-row:
+    1 / 3;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+.automation-safety-page__requirements span {
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.automation-safety-page__requirements strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Selected Control
+   ========================================================= */
+
+.automation-safety-page__detail {
+  width: 100%;
+}
+
+
+.automation-safety-page__detail-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-5);
+}
+
+
+.automation-safety-page__detail-summary > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.automation-safety-page__detail-summary span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.automation-safety-page__detail-summary strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Drawer Notice
+   ========================================================= */
+
+.automation-safety-page__drawer-notice {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-warning-soft);
+
+  border:
+    1px solid
+    var(--color-warning-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.automation-safety-page__drawer-notice > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-warning);
+}
+
+
+.automation-safety-page__drawer-notice strong {
+  display: block;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.automation-safety-page__drawer-notice span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .automation-safety-page__runtime {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 850px) {
+  .automation-safety-page__scope {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 550px) {
+  .automation-safety-page__scope,
+  .automation-safety-page__runtime,
+  .automation-safety-page__boundaries,
+  .automation-safety-page__requirements,
+  .automation-safety-page__detail-summary {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .automation-safety-page__scope {
+    padding:
+      var(--space-3);
+  }
+}

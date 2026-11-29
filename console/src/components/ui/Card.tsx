@@ -77,7 +77,7 @@ export function Card({
    ========================================================= */
 
 export interface CardHeaderProps
-  extends HTMLAttributes<HTMLDivElement> {
+  extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   title?: ReactNode;
 
   description?: ReactNode;
@@ -90,7 +90,6 @@ export interface CardHeaderProps
 
 export function CardHeader({
   title,
-  description,
   icon,
   action,
   className,
@@ -126,11 +125,6 @@ export function CardHeader({
             </div>
           )}
 
-          {description && (
-            <div className="ui-card__description">
-              {description}
-            </div>
-          )}
         </div>
       </div>
 

@@ -20,6 +20,14 @@ from src.database.config import get_database_config
 # Import the model package so every mapped table is registered with
 # Base.metadata before Alembic performs schema comparison.
 import src.database.models  # noqa: F401
+import src.settings.models  # noqa: F401
+import src.settings.api_clients.models  # noqa: F401
+import src.settings.data.models  # noqa: F401
+import src.settings.notifications.models  # noqa: F401
+import src.settings.webhooks.models  # noqa: F401
+
+# The integrations package remains excluded until its permission model is
+# complete; importing it currently pulls in a router with missing models.
 
 
 config = context.config

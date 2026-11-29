@@ -1,0 +1,835 @@
+/* =========================================================
+   OSHA Console
+   Model Inference Page
+   ========================================================= */
+
+.model-inference-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.model-inference-page__header-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2);
+}
+
+
+.model-inference-page__header-status > span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* =========================================================
+   Scope
+   ========================================================= */
+
+.model-inference-page__scope {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(9rem, 0.5fr)
+    )
+    minmax(9rem, auto);
+
+  align-items: flex-end;
+
+  gap:
+    var(--space-3);
+
+  width: 100%;
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.model-inference-page__scope
+.ui-select {
+  width: 100%;
+}
+
+
+.model-inference-page__scope-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.model-inference-page__scope-count svg {
+  color:
+    var(--color-brand-400);
+}
+
+
+.model-inference-page__scope-count strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Summary Grids
+   ========================================================= */
+
+.model-inference-page__states,
+.model-inference-page__tokens {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.model-inference-page__capacity,
+.model-inference-page__latency,
+.model-inference-page__reliability,
+.model-inference-page__accelerators,
+.model-inference-page__timing {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.model-inference-page__states > div,
+.model-inference-page__capacity > div,
+.model-inference-page__latency > div,
+.model-inference-page__reliability > div,
+.model-inference-page__accelerators > div,
+.model-inference-page__tokens > div,
+.model-inference-page__timing > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.model-inference-page__states span,
+.model-inference-page__capacity span,
+.model-inference-page__latency span,
+.model-inference-page__reliability span,
+.model-inference-page__accelerators span,
+.model-inference-page__tokens span,
+.model-inference-page__timing span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.model-inference-page__states strong,
+.model-inference-page__capacity strong,
+.model-inference-page__latency strong,
+.model-inference-page__reliability strong,
+.model-inference-page__accelerators strong,
+.model-inference-page__tokens strong,
+.model-inference-page__timing strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Detail
+   ========================================================= */
+
+.model-inference-page__detail {
+  width: 100%;
+  min-width: 0;
+}
+
+
+.model-inference-page__detail-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-5);
+}
+
+
+.model-inference-page__detail-summary > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.model-inference-page__detail-summary span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.model-inference-page__detail-summary strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Identity
+   ========================================================= */
+
+.model-inference-page__identity {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.model-inference-page__identity-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.75rem;
+  height: 2.75rem;
+
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.08);
+
+  border:
+    1px solid
+    rgba(6, 182, 212, 0.16);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.model-inference-page__identity span,
+.model-inference-page__identity strong,
+.model-inference-page__identity small {
+  display: block;
+}
+
+
+.model-inference-page__identity span {
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.model-inference-page__identity strong {
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.model-inference-page__identity small {
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+}
+
+
+/* =========================================================
+   Endpoint
+   ========================================================= */
+
+.model-inference-page__endpoint {
+  margin-top:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.model-inference-page__endpoint span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.model-inference-page__endpoint strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow-wrap:
+    anywhere;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+/* =========================================================
+   Performance Detail
+   ========================================================= */
+
+.model-inference-page__performance-detail {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.model-inference-page__performance-detail > div {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1)
+    var(--space-2);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.model-inference-page__performance-detail svg {
+  grid-row:
+    1 / 3;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+.model-inference-page__performance-detail span {
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.model-inference-page__performance-detail strong {
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Utilization Detail
+   ========================================================= */
+
+.model-inference-page__utilization-detail {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.model-inference-page__utilization-detail > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.model-inference-page__utilization-detail > div > div:first-child {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap:
+    var(--space-2);
+}
+
+
+.model-inference-page__utilization-detail svg {
+  color:
+    var(--color-brand-400);
+}
+
+
+.model-inference-page__utilization-detail span {
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.model-inference-page__utilization-detail strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.model-inference-page__utilization-track {
+  width: 100%;
+  height: 0.35rem;
+
+  margin-top:
+    var(--space-3);
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-full);
+}
+
+
+.model-inference-page__utilization-value {
+  height: 100%;
+
+  background:
+    var(--color-brand-500);
+
+  border-radius:
+    inherit;
+
+  transition:
+    width
+      var(--duration-normal)
+      var(--ease-standard);
+}
+
+
+/* =========================================================
+   Error / Notice
+   ========================================================= */
+
+.model-inference-page__error,
+.model-inference-page__notice {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.model-inference-page__error {
+  background:
+    var(--color-critical-soft);
+
+  border:
+    1px solid
+    var(--color-critical-border);
+}
+
+
+.model-inference-page__notice {
+  background:
+    var(--color-warning-soft);
+
+  border:
+    1px solid
+    var(--color-warning-border);
+}
+
+
+.model-inference-page__error > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-critical);
+}
+
+
+.model-inference-page__notice > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-warning);
+}
+
+
+.model-inference-page__error strong,
+.model-inference-page__notice strong {
+  display: block;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.model-inference-page__error span,
+.model-inference-page__notice span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1200px) {
+  .model-inference-page__scope {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .model-inference-page__states,
+  .model-inference-page__tokens {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 850px) {
+  .model-inference-page__scope {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 550px) {
+  .model-inference-page__scope,
+  .model-inference-page__states,
+  .model-inference-page__capacity,
+  .model-inference-page__latency,
+  .model-inference-page__reliability,
+  .model-inference-page__accelerators,
+  .model-inference-page__tokens,
+  .model-inference-page__detail-summary,
+  .model-inference-page__performance-detail,
+  .model-inference-page__utilization-detail,
+  .model-inference-page__timing {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .model-inference-page__scope {
+    padding:
+      var(--space-3);
+  }
+
+  .model-inference-page__identity {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr);
+  }
+
+  .model-inference-page__identity
+  .ui-status-badge {
+    grid-column: 2;
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .model-inference-page__utilization-value {
+    transition: none;
+  }
+}

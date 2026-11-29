@@ -1,0 +1,1012 @@
+/* =========================================================
+   OSHA Console
+   Security Identity Page
+   ========================================================= */
+
+.security-identity-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.security-identity-page__header-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2);
+}
+
+.security-identity-page__header-status > span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* =========================================================
+   Identity Types
+   ========================================================= */
+
+.security-identity-page__types {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+.security-identity-page__types > div {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1)
+    var(--space-2);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.security-identity-page__types svg {
+  grid-row:
+    1 / 3;
+
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-brand-400);
+}
+
+.security-identity-page__types
+> div:nth-child(1)
+svg {
+  color:
+    var(--color-info);
+}
+
+.security-identity-page__types
+> div:nth-child(2)
+svg,
+.security-identity-page__types
+> div:nth-child(3)
+svg,
+.security-identity-page__types
+> div:nth-child(4)
+svg,
+.security-identity-page__types
+> div:nth-child(5)
+svg {
+  color:
+    var(--color-warning);
+}
+
+.security-identity-page__types
+> div:nth-child(6)
+svg {
+  color:
+    var(--color-success);
+}
+
+.security-identity-page__types span {
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+.security-identity-page__types strong {
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Identity Posture / Risk
+   ========================================================= */
+
+.security-identity-page__posture,
+.security-identity-page__risk {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+.security-identity-page__posture > div,
+.security-identity-page__risk > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.security-identity-page__posture span,
+.security-identity-page__risk span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.security-identity-page__posture strong,
+.security-identity-page__risk strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Authentication Assurance
+   ========================================================= */
+
+.security-identity-page__assurance {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+.security-identity-page__assurance > div {
+  min-width: 0;
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.security-identity-page__assurance-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap:
+    var(--space-3);
+}
+
+.security-identity-page__assurance-heading span {
+  min-width: 0;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+.security-identity-page__assurance-heading strong {
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+.security-identity-page__assurance-track {
+  width: 100%;
+  height: 0.4rem;
+
+  margin-top:
+    var(--space-3);
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-full);
+}
+
+.security-identity-page__assurance-value {
+  height: 100%;
+
+  background:
+    var(--color-brand-500);
+
+  border-radius:
+    inherit;
+
+  transition:
+    width
+      var(--duration-normal)
+      var(--ease-standard);
+}
+
+
+/* =========================================================
+   Detail
+   ========================================================= */
+
+.security-identity-page__detail {
+  width: 100%;
+  min-width: 0;
+}
+
+.security-identity-page__detail-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-5);
+}
+
+.security-identity-page__detail-summary > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.security-identity-page__detail-summary span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.security-identity-page__detail-summary strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Identity Hero
+   ========================================================= */
+
+.security-identity-page__identity {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+.security-identity-page__identity-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width:
+    2.75rem;
+
+  height:
+    2.75rem;
+
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.08);
+
+  border:
+    1px solid
+    rgba(6, 182, 212, 0.16);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.security-identity-page__identity > div:nth-child(2) {
+  min-width: 0;
+}
+
+.security-identity-page__identity span,
+.security-identity-page__identity strong,
+.security-identity-page__identity small {
+  display: block;
+}
+
+.security-identity-page__identity span {
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.security-identity-page__identity strong {
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+.security-identity-page__identity small {
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Detail Posture
+   ========================================================= */
+
+.security-identity-page__detail-posture {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+.security-identity-page__detail-posture > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.security-identity-page__detail-posture span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.security-identity-page__detail-posture strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Risk / Finding Heroes
+   ========================================================= */
+
+.security-identity-page__risk-hero,
+.security-identity-page__finding-hero {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+.security-identity-page__risk-icon,
+.security-identity-page__finding-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width:
+    2.75rem;
+
+  height:
+    2.75rem;
+
+  flex:
+    0 0 auto;
+
+  border-radius:
+    var(--radius-md);
+}
+
+.security-identity-page__risk-icon {
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-warning-soft);
+
+  border:
+    1px solid
+    var(--color-warning-border);
+}
+
+.security-identity-page__finding-icon {
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+
+  border:
+    1px solid
+    var(--color-critical-border);
+}
+
+.security-identity-page__risk-hero > div:nth-child(2),
+.security-identity-page__finding-hero > div:nth-child(2) {
+  min-width: 0;
+}
+
+.security-identity-page__risk-hero span,
+.security-identity-page__risk-hero strong,
+.security-identity-page__risk-hero small,
+.security-identity-page__finding-hero span,
+.security-identity-page__finding-hero strong,
+.security-identity-page__finding-hero small {
+  display: block;
+}
+
+.security-identity-page__risk-hero span,
+.security-identity-page__finding-hero span {
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.security-identity-page__risk-hero strong,
+.security-identity-page__finding-hero strong {
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+.security-identity-page__risk-hero small,
+.security-identity-page__finding-hero small {
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Recommendation
+   ========================================================= */
+
+.security-identity-page__recommendation {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-info-soft);
+
+  border:
+    1px solid
+    var(--color-info-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+.security-identity-page__recommendation > svg {
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-info);
+}
+
+.security-identity-page__recommendation > div {
+  min-width: 0;
+}
+
+.security-identity-page__recommendation strong {
+  display: block;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+.security-identity-page__recommendation span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  overflow-wrap:
+    anywhere;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Security Boundary Notice
+   ========================================================= */
+
+.security-identity-page__notice {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-warning-soft);
+
+  border:
+    1px solid
+    var(--color-warning-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+.security-identity-page__notice > svg {
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-warning);
+}
+
+.security-identity-page__notice > div {
+  min-width: 0;
+}
+
+.security-identity-page__notice strong {
+  display: block;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+.security-identity-page__notice span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  overflow-wrap:
+    anywhere;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Hover
+   ========================================================= */
+
+@media (hover: hover) {
+  .security-identity-page__types > div,
+  .security-identity-page__posture > div,
+  .security-identity-page__risk > div,
+  .security-identity-page__assurance > div,
+  .security-identity-page__detail-summary > div,
+  .security-identity-page__detail-posture > div {
+    transition:
+      background-color
+        var(--duration-fast)
+        var(--ease-standard),
+      border-color
+        var(--duration-fast)
+        var(--ease-standard);
+  }
+
+  .security-identity-page__types > div:hover,
+  .security-identity-page__posture > div:hover,
+  .security-identity-page__risk > div:hover,
+  .security-identity-page__assurance > div:hover,
+  .security-identity-page__detail-summary > div:hover,
+  .security-identity-page__detail-posture > div:hover {
+    background:
+      var(--color-surface-hover);
+
+    border-color:
+      var(--color-border);
+  }
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .security-identity-page__types {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 850px) {
+  .security-identity-page__assurance,
+  .security-identity-page__detail-summary {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 550px) {
+  .security-identity-page__types,
+  .security-identity-page__posture,
+  .security-identity-page__risk,
+  .security-identity-page__assurance,
+  .security-identity-page__detail-summary,
+  .security-identity-page__detail-posture {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .security-identity-page__identity,
+  .security-identity-page__risk-hero,
+  .security-identity-page__finding-hero {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr);
+  }
+
+  .security-identity-page__identity
+  .ui-status-badge,
+  .security-identity-page__risk-hero
+  .ui-status-badge,
+  .security-identity-page__finding-hero
+  .ui-status-badge {
+    grid-column:
+      2;
+  }
+
+  .security-identity-page__assurance-heading {
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+
+    gap:
+      var(--space-1);
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .security-identity-page__types > div,
+  .security-identity-page__posture > div,
+  .security-identity-page__risk > div,
+  .security-identity-page__assurance > div,
+  .security-identity-page__detail-summary > div,
+  .security-identity-page__detail-posture > div,
+  .security-identity-page__assurance-value {
+    transition:
+      none;
+  }
+}

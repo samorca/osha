@@ -1,0 +1,1135 @@
+/* =========================================================
+   OSHA Console
+   Integration Card
+   ========================================================= */
+
+.integration-card {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard),
+    box-shadow
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+/* =========================================================
+   Connection State
+   ========================================================= */
+
+.integration-card--connected {
+  box-shadow:
+    inset
+    0.2rem
+    0
+    0
+    var(--color-success);
+}
+
+
+.integration-card--connecting,
+.integration-card--degraded {
+  border-color:
+    var(--color-warning-border);
+
+  box-shadow:
+    inset
+    0.2rem
+    0
+    0
+    var(--color-warning);
+}
+
+
+.integration-card--error {
+  border-color:
+    var(--color-critical-border);
+
+  box-shadow:
+    inset
+    0.2rem
+    0
+    0
+    var(--color-critical);
+}
+
+
+.integration-card--disconnected,
+.integration-card--disabled {
+  box-shadow:
+    inset
+    0.2rem
+    0
+    0
+    var(--color-text-muted);
+}
+
+
+.integration-card--selected {
+  border-color:
+    var(--color-brand-400);
+
+  box-shadow:
+    inset
+    0.2rem
+    0
+    0
+    var(--color-brand-400),
+    0
+    0
+    0
+    1px
+    rgba(6, 182, 212, 0.12);
+}
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.integration-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+}
+
+
+/* =========================================================
+   Identity Button
+   ========================================================= */
+
+.integration-card__identity {
+  display: flex;
+  align-items: flex-start;
+
+  min-width: 0;
+
+  flex:
+    1 1 auto;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    0;
+
+  color:
+    inherit;
+
+  text-align:
+    left;
+
+  background:
+    transparent;
+
+  border:
+    0;
+
+  cursor:
+    pointer;
+}
+
+
+.integration-card__identity:focus {
+  outline:
+    none;
+}
+
+
+.integration-card__identity:focus-visible
+.integration-card__icon {
+  outline:
+    var(--focus-ring-width)
+    solid
+    var(--focus-ring-color);
+
+  outline-offset:
+    var(--focus-ring-offset);
+}
+
+
+.integration-card__identity:disabled {
+  cursor:
+    default;
+}
+
+
+/* =========================================================
+   Provider Icon
+   ========================================================= */
+
+.integration-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width:
+    2.75rem;
+
+  height:
+    2.75rem;
+
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.08);
+
+  border:
+    1px solid
+    rgba(6, 182, 212, 0.14);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.integration-card--connected
+.integration-card__icon {
+  color:
+    var(--color-success);
+
+  background:
+    var(--color-success-soft);
+
+  border-color:
+    var(--color-success-border);
+}
+
+
+.integration-card--connecting
+.integration-card__icon,
+.integration-card--degraded
+.integration-card__icon {
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-warning-soft);
+
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.integration-card--error
+.integration-card__icon {
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+
+  border-color:
+    var(--color-critical-border);
+}
+
+
+/* =========================================================
+   Identity Copy
+   ========================================================= */
+
+.integration-card__identity-copy {
+  min-width:
+    0;
+}
+
+
+.integration-card__identity-copy span,
+.integration-card__identity-copy strong,
+.integration-card__identity-copy small {
+  display:
+    block;
+}
+
+
+.integration-card__identity-copy span {
+  overflow:
+    hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+
+  font-weight:
+    var(--font-weight-medium);
+
+  text-overflow:
+    ellipsis;
+
+  text-transform:
+    uppercase;
+
+  white-space:
+    nowrap;
+}
+
+
+.integration-card__identity-copy strong {
+  margin-top:
+    var(--space-1);
+
+  overflow:
+    hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.integration-card__identity-copy small {
+  margin-top:
+    var(--space-1);
+
+  overflow:
+    hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Description
+   ========================================================= */
+
+.integration-card__description {
+  margin:
+    var(--space-3)
+    0
+    0;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Posture
+   ========================================================= */
+
+.integration-card__posture {
+  display:
+    grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-4);
+}
+
+
+.integration-card__posture > div {
+  min-width:
+    0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.integration-card__posture
+> div
+> span:first-child {
+  display:
+    block;
+
+  margin-bottom:
+    var(--space-2);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.625rem;
+
+  font-weight:
+    var(--font-weight-medium);
+
+  text-transform:
+    uppercase;
+}
+
+
+/* =========================================================
+   Metadata
+   ========================================================= */
+
+.integration-card__metadata {
+  display:
+    grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-3);
+}
+
+
+.integration-card__metadata > div {
+  min-width:
+    0;
+
+  padding:
+    var(--space-2)
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.integration-card__metadata span {
+  display:
+    block;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+.integration-card__metadata strong {
+  display:
+    block;
+
+  margin-top:
+    var(--space-1);
+
+  overflow:
+    hidden;
+
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.6875rem;
+
+  font-weight:
+    var(--font-weight-medium);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Permissions
+   ========================================================= */
+
+.integration-card__permissions {
+  margin-top:
+    var(--space-4);
+
+  padding-top:
+    var(--space-3);
+
+  border-top:
+    1px solid
+    var(--color-border-subtle);
+}
+
+
+.integration-card__permissions-label {
+  display:
+    block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.625rem;
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  letter-spacing:
+    0.04em;
+
+  text-transform:
+    uppercase;
+}
+
+
+.integration-card__permission-list {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  flex-wrap:
+    wrap;
+
+  gap:
+    var(--space-1);
+
+  margin-top:
+    var(--space-2);
+}
+
+
+.integration-card__permission {
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  gap:
+    var(--space-1);
+
+  max-width:
+    100%;
+
+  padding:
+    0.15rem
+    0.4rem;
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-sm);
+
+  font-size:
+    0.625rem;
+}
+
+
+.integration-card__permission svg {
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-success);
+}
+
+
+.integration-card__permission--required {
+  border-color:
+    var(--color-info-border);
+}
+
+
+.integration-card__permission--missing {
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-warning-soft);
+
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.integration-card__permission--missing svg {
+  color:
+    var(--color-warning);
+}
+
+
+/* =========================================================
+   Error
+   ========================================================= */
+
+.integration-card__error {
+  display:
+    flex;
+
+  align-items:
+    flex-start;
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+
+  border:
+    1px solid
+    var(--color-critical-border);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    0.6875rem;
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+.integration-card__error svg {
+  flex:
+    0 0 auto;
+
+  margin-top:
+    0.1rem;
+}
+
+
+.integration-card__error span {
+  min-width:
+    0;
+
+  overflow-wrap:
+    anywhere;
+
+  color:
+    var(--color-text-tertiary);
+}
+
+
+/* =========================================================
+   Credential Boundary
+   ========================================================= */
+
+.integration-card__credential-boundary {
+  display:
+    flex;
+
+  align-items:
+    flex-start;
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-3);
+
+  padding:
+    var(--space-2)
+    var(--space-3);
+
+  color:
+    var(--color-text-muted);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    0.625rem;
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+.integration-card__credential-boundary svg {
+  flex:
+    0 0 auto;
+
+  margin-top:
+    0.1rem;
+
+  color:
+    var(--color-warning);
+}
+
+
+.integration-card__credential-boundary span {
+  min-width:
+    0;
+
+  overflow-wrap:
+    anywhere;
+}
+
+
+/* =========================================================
+   Footer
+   ========================================================= */
+
+.integration-card__footer {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  flex-wrap:
+    wrap;
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-4);
+
+  padding-top:
+    var(--space-3);
+
+  border-top:
+    1px solid
+    var(--color-border-subtle);
+}
+
+
+.integration-card__footer-meta {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  flex-wrap:
+    wrap;
+
+  min-width:
+    0;
+
+  gap:
+    var(--space-2)
+    var(--space-3);
+}
+
+
+.integration-card__footer-meta span {
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  gap:
+    var(--space-1);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+.integration-card__footer-meta svg {
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+/* =========================================================
+   Actions
+   ========================================================= */
+
+.integration-card__actions {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  flex-wrap:
+    wrap;
+
+  gap:
+    var(--space-2);
+}
+
+
+.integration-card__documentation {
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-1);
+
+  padding:
+    0
+    var(--space-2);
+
+  color:
+    var(--color-text-tertiary);
+
+  text-decoration:
+    none;
+
+  background:
+    transparent;
+
+  border:
+    1px solid
+    transparent;
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+.integration-card__documentation svg {
+  flex:
+    0 0 auto;
+}
+
+
+.integration-card__documentation:focus {
+  outline:
+    none;
+}
+
+
+.integration-card__documentation:focus-visible {
+  outline:
+    var(--focus-ring-width)
+    solid
+    var(--focus-ring-color);
+
+  outline-offset:
+    var(--focus-ring-offset);
+}
+
+
+/* =========================================================
+   Sync
+   ========================================================= */
+
+.integration-card__sync-icon {
+  animation:
+    integration-card-spin
+    1s
+    linear
+    infinite;
+}
+
+
+@keyframes integration-card-spin {
+  to {
+    transform:
+      rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   Compact
+   ========================================================= */
+
+.integration-card--compact {
+  padding:
+    var(--space-3);
+}
+
+
+.integration-card--compact
+.integration-card__icon {
+  width:
+    2.25rem;
+
+  height:
+    2.25rem;
+}
+
+
+.integration-card--compact
+.integration-card__posture {
+  margin-top:
+    var(--space-3);
+}
+
+
+.integration-card--compact
+.integration-card__metadata {
+  display:
+    none;
+}
+
+
+.integration-card--compact
+.integration-card__credential-boundary {
+  display:
+    none;
+}
+
+
+/* =========================================================
+   Disabled / Read Only
+   ========================================================= */
+
+.integration-card--disabled {
+  opacity:
+    0.65;
+}
+
+
+.integration-card--disabled
+.integration-card__identity,
+.integration-card--disabled
+.integration-card__actions {
+  pointer-events:
+    none;
+}
+
+
+.integration-card--disabled
+.integration-card__actions {
+  user-select:
+    none;
+}
+
+
+/* =========================================================
+   Hover
+   ========================================================= */
+
+@media (hover: hover) {
+  .integration-card:not(
+    .integration-card--disabled
+  ):hover {
+    background:
+      var(--color-surface-hover);
+
+    border-color:
+      var(--color-border);
+  }
+
+
+  .integration-card__identity:not(
+    :disabled
+  ):hover
+  .integration-card__identity-copy strong {
+    color:
+      var(--color-brand-300);
+  }
+
+
+  .integration-card__documentation:hover {
+    color:
+      var(--color-text-primary);
+
+    background:
+      var(--color-background-secondary);
+
+    border-color:
+      var(--color-border-subtle);
+  }
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 700px) {
+  .integration-card__posture,
+  .integration-card__metadata {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+
+  .integration-card__footer {
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+  }
+
+
+  .integration-card__actions {
+    width:
+      100%;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .integration-card {
+    padding:
+      var(--space-3);
+
+    border-radius:
+      var(--radius-md);
+  }
+
+
+  .integration-card__header {
+    flex-direction:
+      column;
+  }
+
+
+  .integration-card__identity {
+    width:
+      100%;
+  }
+
+
+  .integration-card__actions {
+    display:
+      grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+
+  .integration-card__actions
+  > * {
+    width:
+      100%;
+  }
+
+
+  .integration-card__documentation {
+    justify-content:
+      center;
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .integration-card {
+    transition:
+      none;
+  }
+
+
+  .integration-card__sync-icon {
+    animation:
+      none;
+  }
+}

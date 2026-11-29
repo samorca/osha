@@ -18,8 +18,13 @@ resources:
   - namespace.yaml
   - configmap.yaml
   - serviceaccount.yaml
+  - kubernetes-inventory-rbac.yaml
   - api-deployment.yaml
   - api-service.yaml
+  - console-deployment.yaml
+  - console-service.yaml
+  - kubernetes-collector-deployment.yaml
+  - kubernetes-collector-service.yaml
   - runtime-deployment.yaml
   - worker-deployment.yaml
 

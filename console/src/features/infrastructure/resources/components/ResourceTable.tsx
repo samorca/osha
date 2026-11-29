@@ -52,6 +52,8 @@ export interface InfrastructureResource {
 
   source?: string;
 
+  namespace?: string;
+
   environment?: string;
 
   status?: string;
@@ -81,7 +83,11 @@ export interface ResourceTableProps {
 
   showEnvironment?: boolean;
 
+  environmentLabel?: string;
+
   showSource?: boolean;
+
+  showMetrics?: boolean;
 
   emptyTitle?: string;
 
@@ -157,7 +163,9 @@ export function ResourceTable({
   loading = false,
   compact = false,
   showEnvironment = true,
+  environmentLabel = "Environment",
   showSource = true,
+  showMetrics = true,
   emptyTitle = "No infrastructure resources",
   emptyDescription = "Discovered resources will appear here when infrastructure data is available.",
   className,
@@ -172,7 +180,8 @@ export function ResourceTable({
 
 
   const visibleColumnCount =
-    7 +
+    4 +
+    (showMetrics ? 3 : 0) +
     (showSource ? 1 : 0) +
     (showEnvironment ? 1 : 0);
 
@@ -205,7 +214,7 @@ export function ResourceTable({
 
             {showEnvironment && (
               <TableHeaderCell>
-                Environment
+                {environmentLabel}
               </TableHeaderCell>
             )}
 
@@ -213,17 +222,23 @@ export function ResourceTable({
               Status
             </TableHeaderCell>
 
-            <TableHeaderCell align="right">
-              CPU
-            </TableHeaderCell>
+            {showMetrics && (
+              <TableHeaderCell align="right">
+                CPU
+              </TableHeaderCell>
+            )}
 
-            <TableHeaderCell align="right">
-              Memory
-            </TableHeaderCell>
+            {showMetrics && (
+              <TableHeaderCell align="right">
+                Memory
+              </TableHeaderCell>
+            )}
 
-            <TableHeaderCell align="right">
-              Storage
-            </TableHeaderCell>
+            {showMetrics && (
+              <TableHeaderCell align="right">
+                Storage
+              </TableHeaderCell>
+            )}
 
             <TableHeaderCell>
               Updated
@@ -338,7 +353,8 @@ export function ResourceTable({
 
                   {showEnvironment && (
                     <TableCell muted>
-                      {resource.environment ??
+                      {resource.namespace ??
+                        resource.environment ??
                         "--"}
                     </TableCell>
                   )}
@@ -364,66 +380,72 @@ export function ResourceTable({
                       CPU
                       ---------------------------------------- */}
 
-                  <TableCell
-                    align="right"
-                    mono
-                  >
-                    <span className="resource-table__metric">
-                      <Cpu
-                        size={12}
-                        strokeWidth={1.8}
-                        aria-hidden="true"
-                      />
+                  {showMetrics && (
+                    <TableCell
+                      align="right"
+                      mono
+                    >
+                      <span className="resource-table__metric">
+                        <Cpu
+                          size={12}
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                        />
 
-                      {percentageValue(
-                        resource.cpuPercent,
-                      )}
-                    </span>
-                  </TableCell>
+                        {percentageValue(
+                          resource.cpuPercent,
+                        )}
+                      </span>
+                    </TableCell>
+                  )}
 
 
                   {/* ----------------------------------------
                       Memory
                       ---------------------------------------- */}
 
-                  <TableCell
-                    align="right"
-                    mono
-                  >
-                    <span className="resource-table__metric">
-                      <MemoryStick
-                        size={12}
-                        strokeWidth={1.8}
-                        aria-hidden="true"
-                      />
+                  {showMetrics && (
+                    <TableCell
+                      align="right"
+                      mono
+                    >
+                      <span className="resource-table__metric">
+                        <MemoryStick
+                          size={12}
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                        />
 
-                      {percentageValue(
-                        resource.memoryPercent,
-                      )}
-                    </span>
-                  </TableCell>
+                        {percentageValue(
+                          resource.memoryPercent,
+                        )}
+                      </span>
+                    </TableCell>
+                  )}
 
 
                   {/* ----------------------------------------
                       Storage
                       ---------------------------------------- */}
 
-                  <TableCell
-                    align="right"
-                    mono
-                  >
-                    <span className="resource-table__metric">
-                      <HardDrive
-                        size={12}
-                        strokeWidth={1.8}
-                        aria-hidden="true"
-                      />
+                  {showMetrics && (
+                    <TableCell
+                      align="right"
+                      mono
+                    >
+                      <span className="resource-table__metric">
+                        <HardDrive
+                          size={12}
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                        />
 
-                      {percentageValue(
-                        resource.storagePercent,
-                      )}
-                    </span>
-                  </TableCell>
+                        {percentageValue(
+                          resource.storagePercent,
+                        )}
+                      </span>
+                    </TableCell>
+                  )}
 
 
                   {/* ----------------------------------------

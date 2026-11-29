@@ -33,7 +33,6 @@ export interface PageHeaderProps {
 
 export function PageHeader({
   title,
-  description,
   eyebrow,
   status,
   metadata,
@@ -81,12 +80,6 @@ export function PageHeader({
             )}
 
           </div>
-
-          {description && (
-            <p className="page-header__description">
-              {description}
-            </p>
-          )}
 
           {metadata && (
             <div className="page-header__metadata">

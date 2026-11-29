@@ -1,0 +1,471 @@
+/* =========================================================
+   OSHA Console
+   Metric Explorer
+   ========================================================= */
+
+.metric-explorer {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Controls
+   ========================================================= */
+
+.metric-explorer__controls {
+  display: grid;
+
+  grid-template-columns:
+    minmax(13rem, 1fr)
+    minmax(9rem, auto)
+    minmax(10rem, auto)
+    auto;
+
+  align-items: flex-end;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.metric-explorer__controls
+.ui-select {
+  width: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   Context
+   --------------------------------------------------------- */
+
+.metric-explorer__context {
+  display: inline-flex;
+  align-items: center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.6875rem;
+
+  white-space:
+    nowrap;
+}
+
+
+.metric-explorer__context svg {
+  color:
+    var(--color-brand-400);
+}
+
+
+.metric-explorer__context-divider {
+  display: block;
+
+  width: 1px;
+  height: 1rem;
+
+  background:
+    var(--color-border);
+}
+
+
+/* =========================================================
+   Summary
+   ========================================================= */
+
+.metric-explorer__summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-4);
+}
+
+
+.metric-explorer__summary-item {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.metric-explorer__summary-item--current {
+  border-color:
+    rgba(6, 182, 212, 0.18);
+
+  background:
+    rgba(6, 182, 212, 0.04);
+}
+
+
+.metric-explorer__summary-label {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.metric-explorer__summary-item strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-lg);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Metric Description
+   ========================================================= */
+
+.metric-explorer__metric-description {
+  margin-top:
+    var(--space-4);
+
+  padding:
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border-left:
+    2px solid
+    var(--color-brand-500);
+
+  border-radius:
+    0
+    var(--radius-md)
+    var(--radius-md)
+    0;
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Chart
+   ========================================================= */
+
+.metric-explorer__chart {
+  width: 100%;
+  min-width: 0;
+
+  margin-top:
+    var(--space-4);
+}
+
+
+/* ---------------------------------------------------------
+   Chart Skeleton
+   --------------------------------------------------------- */
+
+.metric-explorer__chart-skeleton {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.metric-explorer__chart-skeleton::before {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 54px,
+      var(--chart-grid) 55px
+    );
+
+  opacity: 0.65;
+}
+
+
+.metric-explorer__chart-skeleton-line {
+  position: relative;
+
+  width: calc(
+    100% -
+    var(--space-8)
+  );
+
+  height: 2px;
+
+  margin:
+    0
+    var(--space-4);
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-full);
+}
+
+
+.metric-explorer__chart-skeleton-line::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--color-brand-700),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    metric-explorer-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+/* ---------------------------------------------------------
+   Summary Skeleton
+   --------------------------------------------------------- */
+
+.metric-explorer__summary-skeleton {
+  position: relative;
+
+  width: 5rem;
+  height: 1.25rem;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.metric-explorer__summary-skeleton::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    metric-explorer-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes metric-explorer-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .metric-explorer__controls {
+    grid-template-columns:
+      minmax(0, 1fr)
+      repeat(
+        2,
+        minmax(9rem, 0.4fr)
+      );
+  }
+
+  .metric-explorer__context {
+    grid-column:
+      1 / -1;
+
+    width: fit-content;
+  }
+}
+
+
+@media (max-width: 750px) {
+  .metric-explorer__controls {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+  .metric-explorer__controls
+  > :first-child {
+    grid-column:
+      1 / -1;
+  }
+
+  .metric-explorer__summary {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+}
+
+
+@media (max-width: 500px) {
+  .metric-explorer__controls,
+  .metric-explorer__summary {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .metric-explorer__controls
+  > :first-child,
+  .metric-explorer__context {
+    grid-column:
+      auto;
+  }
+
+  .metric-explorer__context {
+    width: 100%;
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .metric-explorer__chart-skeleton-line::after,
+  .metric-explorer__summary-skeleton::after {
+    animation: none;
+  }
+}

@@ -1,0 +1,556 @@
+/* =========================================================
+   OSHA Console
+   Settings Save Bar
+   ========================================================= */
+
+.settings-save-bar {
+  position: sticky;
+
+  bottom:
+    var(--space-3);
+
+  z-index:
+    20;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-width: 0;
+
+  gap:
+    var(--space-4);
+
+  padding:
+    var(--space-3)
+    var(--space-4);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+
+  box-shadow:
+    0
+    0.75rem
+    2rem
+    rgba(0, 0, 0, 0.22);
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard),
+    box-shadow
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+/* =========================================================
+   Status
+   ========================================================= */
+
+.settings-save-bar__status {
+  display: flex;
+  align-items: flex-start;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+}
+
+
+.settings-save-bar__status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width:
+    2.25rem;
+
+  height:
+    2.25rem;
+
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-text-muted);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.settings-save-bar__copy {
+  min-width:
+    0;
+}
+
+
+.settings-save-bar__copy > strong {
+  display:
+    block;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.settings-save-bar__copy > span {
+  display:
+    block;
+
+  max-width:
+    54rem;
+
+  margin-top:
+    var(--space-1);
+
+  overflow-wrap:
+    anywhere;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+.settings-save-bar__copy > small {
+  display:
+    block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+.settings-save-bar__copy
+> small
+> strong {
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+/* =========================================================
+   Actions
+   ========================================================= */
+
+.settings-save-bar__actions {
+  display: inline-flex;
+  align-items: center;
+
+  flex:
+    0 0 auto;
+
+  gap:
+    var(--space-2);
+}
+
+
+/* =========================================================
+   Idle
+   ========================================================= */
+
+.settings-save-bar--idle {
+  box-shadow:
+    0
+    0.5rem
+    1.5rem
+    rgba(0, 0, 0, 0.14);
+}
+
+
+.settings-save-bar--idle
+.settings-save-bar__status-icon {
+  color:
+    var(--color-text-muted);
+}
+
+
+/* =========================================================
+   Dirty
+   ========================================================= */
+
+.settings-save-bar--dirty {
+  border-color:
+    var(--color-warning-border);
+
+  box-shadow:
+    0
+    0.75rem
+    2rem
+    rgba(0, 0, 0, 0.22),
+    inset
+    0.2rem
+    0
+    0
+    var(--color-warning);
+}
+
+
+.settings-save-bar--dirty
+.settings-save-bar__status-icon {
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-warning-soft);
+
+  border-color:
+    var(--color-warning-border);
+}
+
+
+/* =========================================================
+   Saving
+   ========================================================= */
+
+.settings-save-bar--saving {
+  border-color:
+    var(--color-info-border);
+
+  box-shadow:
+    0
+    0.75rem
+    2rem
+    rgba(0, 0, 0, 0.22),
+    inset
+    0.2rem
+    0
+    0
+    var(--color-info);
+}
+
+
+.settings-save-bar--saving
+.settings-save-bar__status-icon {
+  color:
+    var(--color-info);
+
+  background:
+    var(--color-info-soft);
+
+  border-color:
+    var(--color-info-border);
+}
+
+
+.settings-save-bar--saving
+.settings-save-bar__status-icon svg,
+.settings-save-bar__saving-icon {
+  animation:
+    settings-save-bar-spin
+    1s
+    linear
+    infinite;
+}
+
+
+@keyframes settings-save-bar-spin {
+  to {
+    transform:
+      rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   Saved
+   ========================================================= */
+
+.settings-save-bar--saved {
+  border-color:
+    var(--color-success-border);
+
+  box-shadow:
+    0
+    0.75rem
+    2rem
+    rgba(0, 0, 0, 0.18),
+    inset
+    0.2rem
+    0
+    0
+    var(--color-success);
+}
+
+
+.settings-save-bar--saved
+.settings-save-bar__status-icon {
+  color:
+    var(--color-success);
+
+  background:
+    var(--color-success-soft);
+
+  border-color:
+    var(--color-success-border);
+}
+
+
+/* =========================================================
+   Error
+   ========================================================= */
+
+.settings-save-bar--error {
+  border-color:
+    var(--color-critical-border);
+
+  box-shadow:
+    0
+    0.75rem
+    2rem
+    rgba(0, 0, 0, 0.22),
+    inset
+    0.2rem
+    0
+    0
+    var(--color-critical);
+}
+
+
+.settings-save-bar--error
+.settings-save-bar__status-icon {
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+
+  border-color:
+    var(--color-critical-border);
+}
+
+
+/* =========================================================
+   Conflict
+   ========================================================= */
+
+.settings-save-bar--conflict {
+  border-color:
+    var(--color-warning-border);
+
+  background:
+    var(--color-warning-soft);
+
+  box-shadow:
+    0
+    0.75rem
+    2rem
+    rgba(0, 0, 0, 0.22),
+    inset
+    0.2rem
+    0
+    0
+    var(--color-warning);
+}
+
+
+.settings-save-bar--conflict
+.settings-save-bar__status-icon {
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-surface);
+
+  border-color:
+    var(--color-warning-border);
+}
+
+
+/* =========================================================
+   Disabled
+   ========================================================= */
+
+.settings-save-bar--disabled {
+  opacity:
+    0.6;
+}
+
+
+.settings-save-bar--disabled
+.settings-save-bar__actions {
+  pointer-events:
+    none;
+
+  user-select:
+    none;
+}
+
+
+/* =========================================================
+   Sticky Boundary Support
+   ========================================================= */
+
+/*
+ * Pages may place this spacer after their settings body when
+ * the sticky save bar would otherwise overlap final content.
+ */
+.settings-save-bar-spacer {
+  height:
+    5.5rem;
+}
+
+
+/* =========================================================
+   Focus Within
+   ========================================================= */
+
+.settings-save-bar:focus-within {
+  border-color:
+    var(--color-border);
+}
+
+
+.settings-save-bar--dirty:focus-within,
+.settings-save-bar--conflict:focus-within {
+  border-color:
+    var(--color-warning);
+}
+
+
+.settings-save-bar--error:focus-within {
+  border-color:
+    var(--color-critical);
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 750px) {
+  .settings-save-bar {
+    align-items:
+      stretch;
+
+    flex-direction:
+      column;
+
+    gap:
+      var(--space-3);
+  }
+
+
+  .settings-save-bar__actions {
+    width:
+      100%;
+
+    justify-content:
+      flex-end;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .settings-save-bar {
+    bottom:
+      var(--space-2);
+
+    padding:
+      var(--space-3);
+
+    border-radius:
+      var(--radius-md);
+  }
+
+
+  .settings-save-bar__status {
+    gap:
+      var(--space-2);
+  }
+
+
+  .settings-save-bar__status-icon {
+    width:
+      2rem;
+
+    height:
+      2rem;
+  }
+
+
+  .settings-save-bar__actions {
+    display:
+      grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+
+  .settings-save-bar__actions
+  > * {
+    width:
+      100%;
+  }
+
+
+  .settings-save-bar-spacer {
+    height:
+      7rem;
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-save-bar {
+    transition:
+      none;
+  }
+
+
+  .settings-save-bar--saving
+  .settings-save-bar__status-icon svg,
+  .settings-save-bar__saving-icon {
+    animation:
+      none;
+  }
+}

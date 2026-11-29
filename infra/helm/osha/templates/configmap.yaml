@@ -55,6 +55,18 @@ metadata:
 
 
 data:
+  OSHA_KUBERNETES_DISCOVERY_ENABLED: {{ and .Values.api.kubernetesDiscovery.enabled .Values.kubernetesCollector.enabled | toString | quote }}
+
+  OSHA_KUBERNETES_CONFIG_MODE: "in_cluster"
+
+  OSHA_KUBERNETES_TARGET_ID: {{ .Values.kubernetesCollector.targetId | quote }}
+
+  OSHA_KUBERNETES_COLLECTOR_URL: {{ if and .Values.api.kubernetesDiscovery.enabled .Values.kubernetesCollector.enabled }}{{ printf "http://%s:%v" (include "osha.kubernetesCollector.fullname" .) .Values.kubernetesCollector.port | quote }}{{ else }}""{{ end }}
+
+  OSHA_KUBERNETES_COLLECTOR_CONNECTION_MODE: "in_cluster"
+
+  OSHA_KUBERNETES_COLLECTOR_INTERVAL_SECONDS: {{ .Values.kubernetesCollector.intervalSeconds | toString | quote }}
+
   # =================================================================
   # Environment / runtime identity
   # =================================================================

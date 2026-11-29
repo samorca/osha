@@ -1,0 +1,198 @@
+/* =========================================================
+   OSHA Console
+   Infrastructure Topology Page
+   ========================================================= */
+
+.topology-page {
+  min-height: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   Header
+   --------------------------------------------------------- */
+
+.topology-page__header {
+  width: 100%;
+
+  padding:
+    0;
+
+  margin-bottom:
+    var(--space-2);
+}
+
+
+/* ---------------------------------------------------------
+   Workspace Navigation
+   --------------------------------------------------------- */
+
+.topology-page__navigation {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+
+  gap:
+    var(--space-1);
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-1);
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+
+  scrollbar-width: none;
+}
+
+
+.topology-page__navigation::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* ---------------------------------------------------------
+   Navigation Link
+   --------------------------------------------------------- */
+
+.topology-page__nav-link {
+  display: inline-flex;
+  align-items: center;
+
+  flex: 0 0 auto;
+
+  min-height: 2rem;
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  border:
+    1px solid
+    transparent;
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-medium);
+
+  white-space: nowrap;
+
+  transition:
+    color
+      var(--duration-fast)
+      var(--ease-standard),
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.topology-page__nav-link:hover {
+  color:
+    var(--color-text-primary);
+
+  background:
+    var(--color-surface-hover);
+}
+
+
+.topology-page__nav-link--active {
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.09);
+
+  border-color:
+    rgba(6, 182, 212, 0.14);
+}
+
+
+/* ---------------------------------------------------------
+   Topology Graph Height
+   --------------------------------------------------------- */
+
+.topology-page
+.infrastructure-topology__graph {
+  min-height: 32rem;
+}
+
+.topology-page__namespace-filter {
+  width: min(100%, 22rem);
+
+  margin-bottom:
+    var(--space-3);
+}
+
+
+/* ---------------------------------------------------------
+   Section Spacing
+   --------------------------------------------------------- */
+
+.topology-page
+.content-section:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .topology-page
+  .infrastructure-topology__graph {
+    min-height: 28rem;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .topology-page__navigation {
+    margin-bottom:
+      var(--space-4);
+  }
+
+  .topology-page
+  .infrastructure-topology__graph {
+    min-height: 25rem;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Reduced Motion
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .topology-page__nav-link {
+    transition: none;
+  }
+}

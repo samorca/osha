@@ -1,0 +1,353 @@
+/* =========================================================
+   OSHA Console
+   Anomalies Page
+   ========================================================= */
+
+.anomalies-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Header Status
+   ========================================================= */
+
+.anomalies-page__header-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2);
+}
+
+
+.anomalies-page__header-status > span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* =========================================================
+   Scope
+   ========================================================= */
+
+.anomalies-page__scope {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(10rem, 0.5fr)
+    )
+    minmax(10rem, auto);
+
+  align-items: flex-end;
+
+  gap:
+    var(--space-3);
+
+  width: 100%;
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.anomalies-page__scope
+.ui-select {
+  width: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   Scope Count
+   --------------------------------------------------------- */
+
+.anomalies-page__scope-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.anomalies-page__scope-count svg {
+  color:
+    var(--color-brand-400);
+}
+
+
+.anomalies-page__scope-count strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+/* =========================================================
+   Coverage
+   ========================================================= */
+
+.anomalies-page__coverage {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.anomalies-page__coverage > div,
+.anomalies-page__model-state > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.anomalies-page__coverage span,
+.anomalies-page__model-state span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.anomalies-page__coverage strong,
+.anomalies-page__model-state strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Model State
+   ========================================================= */
+
+.anomalies-page__model-state {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.anomalies-page__model-state
+.ui-status-badge {
+  width: fit-content;
+
+  margin-top:
+    var(--space-2);
+}
+
+
+/* =========================================================
+   Detail Summary
+   ========================================================= */
+
+.anomalies-page__detail {
+  width: 100%;
+}
+
+
+.anomalies-page__detail-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-5);
+}
+
+
+.anomalies-page__detail-summary > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.anomalies-page__detail-summary span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.anomalies-page__detail-summary strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  text-transform:
+    capitalize;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .anomalies-page__scope {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .anomalies-page__coverage {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 550px) {
+  .anomalies-page__scope,
+  .anomalies-page__coverage,
+  .anomalies-page__model-state,
+  .anomalies-page__detail-summary {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .anomalies-page__scope {
+    padding:
+      var(--space-3);
+  }
+}

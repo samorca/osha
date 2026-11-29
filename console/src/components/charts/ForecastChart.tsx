@@ -134,7 +134,7 @@ interface ForecastTooltipProps {
 
   label?: string | number;
 
-  payload?: ForecastTooltipPayload[];
+  payload?: readonly ForecastTooltipPayload[];
 
   unit?: string;
 
@@ -454,7 +454,7 @@ export function ForecastChart({
                   }
                   payload={
                     tooltipProps.payload as
-                      | ForecastTooltipPayload[]
+                      | readonly ForecastTooltipPayload[]
                       | undefined
                   }
                   unit={unit}

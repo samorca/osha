@@ -47,7 +47,6 @@ from collections.abc import (
 from datetime import datetime
 from typing import Any, TypeVar
 
-
 # ---------------------------------------------------------------------------
 # Limits
 # ---------------------------------------------------------------------------
@@ -73,7 +72,7 @@ MAX_PORT = 65_535
 # ---------------------------------------------------------------------------
 
 _HOST_LABEL_RE = re.compile(
-    r"^?:[A-Za-z0-9-]{0,61}[A-Za-z0-9]?$"
+    r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$"
 )
 
 _SAFE_IDENTIFIER_RE = re.compile(

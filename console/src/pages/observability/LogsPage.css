@@ -1,0 +1,287 @@
+/* =========================================================
+   OSHA Console
+   Logs Page
+   ========================================================= */
+
+.logs-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Header Status
+   --------------------------------------------------------- */
+
+.logs-page__header-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2);
+}
+
+
+.logs-page__header-status > span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* ---------------------------------------------------------
+   Scope
+   --------------------------------------------------------- */
+
+.logs-page__scope {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(10rem, 0.5fr)
+    )
+    minmax(9rem, auto);
+
+  align-items: flex-end;
+
+  gap:
+    var(--space-3);
+
+  width: 100%;
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.logs-page__scope
+.ui-select {
+  width: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   Scope Summary
+   --------------------------------------------------------- */
+
+.logs-page__scope-summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.logs-page__scope-summary svg {
+  color:
+    var(--color-brand-400);
+}
+
+
+.logs-page__scope-summary strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+/* ---------------------------------------------------------
+   Coverage
+   --------------------------------------------------------- */
+
+.logs-page__coverage {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.logs-page__coverage > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.logs-page__coverage span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.logs-page__coverage strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* ---------------------------------------------------------
+   Detail
+   --------------------------------------------------------- */
+
+.logs-page__detail {
+  width: 100%;
+}
+
+
+.logs-page__detail-message {
+  padding:
+    var(--space-4);
+
+  margin-bottom:
+    var(--space-5);
+
+  overflow-wrap:
+    anywhere;
+
+  color:
+    var(--color-text-secondary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+
+  white-space:
+    pre-wrap;
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .logs-page__scope {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .logs-page__coverage {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 550px) {
+  .logs-page__scope,
+  .logs-page__coverage {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .logs-page__scope {
+    padding:
+      var(--space-3);
+  }
+}

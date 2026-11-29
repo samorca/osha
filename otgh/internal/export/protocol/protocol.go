@@ -50,14 +50,14 @@ func (s ProtocolState) Valid() bool {
 
 // ProtocolConfig controls one OTGH protocol runtime.
 type ProtocolConfig struct {
-	NodeID string
+	NodeID string `json:"node_id"`
 
-	Handshake HandshakePolicy
+	Handshake HandshakePolicy `json:"handshake"`
 
-	Encoder EncoderConfig
-	Decoder DecoderConfig
+	Encoder EncoderConfig `json:"encoder"`
+	Decoder DecoderConfig `json:"decoder"`
 
-	Compression CompressionConfig
+	Compression CompressionConfig `json:"compression"`
 }
 
 // DefaultProtocolConfig creates a baseline configuration for an OTGH node.

@@ -1,0 +1,447 @@
+.automation-policies-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.automation-policies-page__header-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.automation-policies-page__header-status > span {
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+}
+
+
+/* =========================================================
+   Scope
+   ========================================================= */
+
+.automation-policies-page__scope {
+  display: grid;
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(9rem, 0.5fr)
+    )
+    minmax(9rem, auto);
+  align-items: flex-end;
+  width: 100%;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.automation-policies-page__scope
+.ui-select {
+  width: 100%;
+}
+
+.automation-policies-page__scope-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--input-height-sm);
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  color: var(--color-text-tertiary);
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+}
+
+.automation-policies-page__scope-count svg {
+  color: var(--color-brand-400);
+}
+
+.automation-policies-page__scope-count strong {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-mono);
+  font-weight: var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Authority / Coverage
+   ========================================================= */
+
+.automation-policies-page__authority {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.automation-policies-page__coverage {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.automation-policies-page__authority > div,
+.automation-policies-page__coverage > div,
+.automation-policies-page__performance > div,
+.automation-policies-page__limits > div {
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.automation-policies-page__authority span,
+.automation-policies-page__coverage span,
+.automation-policies-page__performance span,
+.automation-policies-page__limits span {
+  display: block;
+  color: var(--color-text-tertiary);
+  font-size: 0.6875rem;
+}
+
+.automation-policies-page__authority strong,
+.automation-policies-page__coverage strong,
+.automation-policies-page__performance strong,
+.automation-policies-page__limits strong {
+  display: block;
+  margin-top: var(--space-2);
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   Safeguards
+   ========================================================= */
+
+.automation-policies-page__safeguards,
+.automation-policies-page__detail-safeguards {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.automation-policies-page__safeguards > div,
+.automation-policies-page__safeguard {
+  display: grid;
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+  align-items: center;
+  min-width: 0;
+  gap:
+    var(--space-1)
+    var(--space-2);
+  padding: var(--space-3);
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.automation-policies-page__safeguards svg,
+.automation-policies-page__safeguard svg {
+  grid-row: 1 / 3;
+  color: var(--color-text-muted);
+}
+
+.automation-policies-page__safeguards span,
+.automation-policies-page__safeguard span {
+  overflow: hidden;
+  color: var(--color-text-tertiary);
+  font-size: 0.6875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.automation-policies-page__safeguards strong,
+.automation-policies-page__safeguard strong {
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.automation-policies-page__safeguard--enabled {
+  border-color: var(--color-success-border);
+}
+
+.automation-policies-page__safeguard--enabled svg {
+  color: var(--color-success);
+}
+
+
+/* =========================================================
+   Performance
+   ========================================================= */
+
+.automation-policies-page__performance {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+
+/* =========================================================
+   Detail
+   ========================================================= */
+
+.automation-policies-page__detail {
+  width: 100%;
+}
+
+.automation-policies-page__detail-summary {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.automation-policies-page__detail-summary > div {
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.automation-policies-page__detail-summary span {
+  display: block;
+  color: var(--color-text-tertiary);
+  font-size: 0.6875rem;
+}
+
+.automation-policies-page__detail-summary strong {
+  display: block;
+  margin-top: var(--space-2);
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   Logic
+   ========================================================= */
+
+.automation-policies-page__logic {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.automation-policies-page__logic > div {
+  display: grid;
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+  align-items: center;
+  gap:
+    var(--space-1)
+    var(--space-2);
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.automation-policies-page__logic svg {
+  grid-row: 1 / 3;
+  color: var(--color-brand-400);
+}
+
+.automation-policies-page__logic span {
+  color: var(--color-text-tertiary);
+  font-size: 0.6875rem;
+}
+
+.automation-policies-page__logic strong {
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   Target
+   ========================================================= */
+
+.automation-policies-page__target {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.automation-policies-page__target-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  color: var(--color-brand-300);
+  background: rgba(6, 182, 212, 0.08);
+  border-radius: var(--radius-md);
+}
+
+.automation-policies-page__target strong {
+  display: block;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.automation-policies-page__target span {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-text-tertiary);
+  font-size: 0.6875rem;
+}
+
+
+/* =========================================================
+   Limits
+   ========================================================= */
+
+.automation-policies-page__limits {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+
+/* =========================================================
+   Warning
+   ========================================================= */
+
+.automation-policies-page__warning {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  background: var(--color-warning-soft);
+  border: 1px solid var(--color-warning-border);
+  border-radius: var(--radius-lg);
+}
+
+.automation-policies-page__warning > svg {
+  flex: 0 0 auto;
+  color: var(--color-warning);
+}
+
+.automation-policies-page__warning strong {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.automation-policies-page__warning span {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Drawer Actions
+   ========================================================= */
+
+.automation-policies-page__drawer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  gap: var(--space-2);
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1200px) {
+  .automation-policies-page__scope {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .automation-policies-page__authority {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .automation-policies-page__scope {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .automation-policies-page__scope,
+  .automation-policies-page__authority,
+  .automation-policies-page__coverage,
+  .automation-policies-page__safeguards,
+  .automation-policies-page__performance,
+  .automation-policies-page__detail-summary,
+  .automation-policies-page__logic,
+  .automation-policies-page__detail-safeguards,
+  .automation-policies-page__limits {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .automation-policies-page__scope {
+    padding: var(--space-3);
+  }
+
+  .automation-policies-page__drawer-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .automation-policies-page__drawer-actions
+  .ui-button {
+    width: 100%;
+  }
+}

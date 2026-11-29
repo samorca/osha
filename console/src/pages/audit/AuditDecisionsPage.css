@@ -1,0 +1,1241 @@
+/* =========================================================
+   OSHA Console
+   Audit Decisions Page
+   ========================================================= */
+
+.audit-decisions-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.audit-decisions-page__header-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2);
+}
+
+.audit-decisions-page__header-status > span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* =========================================================
+   Scope
+   ========================================================= */
+
+.audit-decisions-page__scope {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      6,
+      minmax(8.5rem, 0.5fr)
+    )
+    minmax(9rem, auto);
+
+  align-items: flex-end;
+
+  gap:
+    var(--space-3);
+
+  width: 100%;
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+.audit-decisions-page__scope
+.ui-select {
+  width: 100%;
+}
+
+.audit-decisions-page__scope-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    var(--font-size-xs);
+
+  white-space:
+    nowrap;
+}
+
+.audit-decisions-page__scope-count svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-brand-400);
+}
+
+.audit-decisions-page__scope-count strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Decision Types
+   ========================================================= */
+
+.audit-decisions-page__types {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+.audit-decisions-page__types > div {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1)
+    var(--space-2);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.audit-decisions-page__types svg {
+  grid-row:
+    1 / 3;
+
+  color:
+    var(--color-brand-400);
+}
+
+.audit-decisions-page__types span {
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+.audit-decisions-page__types strong {
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Authorities / Outcomes / Reviews
+   ========================================================= */
+
+.audit-decisions-page__authorities,
+.audit-decisions-page__outcomes,
+.audit-decisions-page__reviews {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+.audit-decisions-page__authorities > div,
+.audit-decisions-page__outcomes > div,
+.audit-decisions-page__reviews > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.audit-decisions-page__authorities span,
+.audit-decisions-page__outcomes span,
+.audit-decisions-page__reviews span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.audit-decisions-page__authorities strong,
+.audit-decisions-page__outcomes strong,
+.audit-decisions-page__reviews strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Evidence Summary
+   ========================================================= */
+
+.audit-decisions-page__evidence {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+.audit-decisions-page__evidence > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.audit-decisions-page__evidence span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.audit-decisions-page__evidence strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Confidence
+   ========================================================= */
+
+.audit-decisions-page__confidence {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr);
+
+  gap:
+    var(--space-3);
+}
+
+.audit-decisions-page__confidence > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.audit-decisions-page__confidence span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.audit-decisions-page__confidence strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Detail Drawer
+   ========================================================= */
+
+.audit-decisions-page__detail {
+  width: 100%;
+  min-width: 0;
+}
+
+.audit-decisions-page__detail-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-5);
+}
+
+.audit-decisions-page__detail-summary > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.audit-decisions-page__detail-summary span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.audit-decisions-page__detail-summary strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Decision Identity
+   ========================================================= */
+
+.audit-decisions-page__identity {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+.audit-decisions-page__identity-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.75rem;
+  height: 2.75rem;
+
+  flex: 0 0 auto;
+
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.08);
+
+  border:
+    1px solid
+    rgba(6, 182, 212, 0.16);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.audit-decisions-page__identity > div:nth-child(2) {
+  min-width: 0;
+}
+
+.audit-decisions-page__identity span,
+.audit-decisions-page__identity strong,
+.audit-decisions-page__identity small {
+  display: block;
+}
+
+.audit-decisions-page__identity span {
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.audit-decisions-page__identity strong {
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+.audit-decisions-page__identity small {
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Recommendation / Rationale
+   ========================================================= */
+
+.audit-decisions-page__callout {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-4);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-info-soft);
+
+  border:
+    1px solid
+    var(--color-info-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+.audit-decisions-page__callout > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-info);
+}
+
+.audit-decisions-page__callout > div {
+  min-width: 0;
+}
+
+.audit-decisions-page__callout strong {
+  display: block;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+.audit-decisions-page__callout span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  overflow-wrap:
+    anywhere;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Detail Posture Grid
+   ========================================================= */
+
+.audit-decisions-page__detail-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+.audit-decisions-page__detail-grid > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.audit-decisions-page__detail-grid span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.audit-decisions-page__detail-grid strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+.audit-decisions-page__detail-grid
+.ui-status-badge {
+  width: fit-content;
+
+  margin-top:
+    var(--space-2);
+}
+
+
+/* =========================================================
+   Override
+   ========================================================= */
+
+.audit-decisions-page__override {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-critical-soft);
+
+  border:
+    1px solid
+    var(--color-critical-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+.audit-decisions-page__override > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-critical);
+}
+
+.audit-decisions-page__override > div {
+  min-width: 0;
+}
+
+.audit-decisions-page__override strong {
+  display: block;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+.audit-decisions-page__override span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  overflow-wrap:
+    anywhere;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+.audit-decisions-page__override small {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+}
+
+
+/* =========================================================
+   Evidence List
+   ========================================================= */
+
+.audit-decisions-page__evidence-list {
+  display: flex;
+  flex-direction: column;
+
+  gap:
+    var(--space-3);
+}
+
+.audit-decisions-page__evidence-item {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.audit-decisions-page__evidence-item > svg {
+  color:
+    var(--color-brand-400);
+}
+
+.audit-decisions-page__evidence-item > div {
+  min-width: 0;
+}
+
+.audit-decisions-page__evidence-item strong,
+.audit-decisions-page__evidence-item span,
+.audit-decisions-page__evidence-item small {
+  display: block;
+}
+
+.audit-decisions-page__evidence-item strong {
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+.audit-decisions-page__evidence-item span {
+  margin-top:
+    0.15rem;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-transform:
+    capitalize;
+}
+
+.audit-decisions-page__evidence-item small {
+  margin-top:
+    var(--space-1);
+
+  overflow:
+    hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+.audit-decisions-page__unknown {
+  display: block;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+/* =========================================================
+   Integrity Digest
+   ========================================================= */
+
+.audit-decisions-page__digest {
+  margin-top:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.audit-decisions-page__digest span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.audit-decisions-page__digest strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow-wrap:
+    anywhere;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+/* =========================================================
+   Enforcement Notice
+   ========================================================= */
+
+.audit-decisions-page__notice {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-warning-soft);
+
+  border:
+    1px solid
+    var(--color-warning-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+.audit-decisions-page__notice > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-warning);
+}
+
+.audit-decisions-page__notice > div {
+  min-width: 0;
+}
+
+.audit-decisions-page__notice strong {
+  display: block;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+.audit-decisions-page__notice span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Hover
+   ========================================================= */
+
+@media (hover: hover) {
+  .audit-decisions-page__types > div,
+  .audit-decisions-page__authorities > div,
+  .audit-decisions-page__outcomes > div,
+  .audit-decisions-page__reviews > div,
+  .audit-decisions-page__evidence > div,
+  .audit-decisions-page__confidence > div {
+    transition:
+      border-color
+        var(--duration-fast)
+        var(--ease-standard),
+      background-color
+        var(--duration-fast)
+        var(--ease-standard);
+  }
+
+  .audit-decisions-page__types > div:hover,
+  .audit-decisions-page__authorities > div:hover,
+  .audit-decisions-page__outcomes > div:hover,
+  .audit-decisions-page__reviews > div:hover,
+  .audit-decisions-page__evidence > div:hover,
+  .audit-decisions-page__confidence > div:hover {
+    background:
+      var(--color-surface-hover);
+
+    border-color:
+      var(--color-border);
+  }
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1500px) {
+  .audit-decisions-page__scope {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 1200px) {
+  .audit-decisions-page__scope {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .audit-decisions-page__types {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 850px) {
+  .audit-decisions-page__scope {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .audit-decisions-page__detail-summary {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 550px) {
+  .audit-decisions-page__scope,
+  .audit-decisions-page__types,
+  .audit-decisions-page__authorities,
+  .audit-decisions-page__outcomes,
+  .audit-decisions-page__reviews,
+  .audit-decisions-page__evidence,
+  .audit-decisions-page__confidence,
+  .audit-decisions-page__detail-summary,
+  .audit-decisions-page__detail-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .audit-decisions-page__scope {
+    padding:
+      var(--space-3);
+  }
+
+  .audit-decisions-page__identity {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr);
+  }
+
+  .audit-decisions-page__identity
+  .ui-status-badge {
+    grid-column:
+      2;
+  }
+
+  .audit-decisions-page__evidence-item {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr);
+  }
+
+  .audit-decisions-page__evidence-item
+  .ui-status-badge {
+    grid-column:
+      2;
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .audit-decisions-page__types > div,
+  .audit-decisions-page__authorities > div,
+  .audit-decisions-page__outcomes > div,
+  .audit-decisions-page__reviews > div,
+  .audit-decisions-page__evidence > div,
+  .audit-decisions-page__confidence > div {
+    transition:
+      none;
+  }
+}

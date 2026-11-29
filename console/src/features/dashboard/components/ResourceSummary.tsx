@@ -218,7 +218,6 @@ function mapOperationalStatus(
 export function ResourceSummary({
   metrics = DEFAULT_METRICS,
   title = "Resource Health",
-  description = "Utilization and capacity across core infrastructure resources.",
   loading = false,
   compact = false,
   className,
@@ -252,11 +251,6 @@ export function ResourceSummary({
             {title}
           </h3>
 
-          {description && (
-            <p className="resource-summary__description">
-              {description}
-            </p>
-          )}
         </div>
       </header>
 

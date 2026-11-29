@@ -1,0 +1,1004 @@
+/* =========================================================
+   OSHA Console
+   Inference Health Panel
+   ========================================================= */
+
+.inference-health-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+.inference-health-panel__content {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Screen reader
+   ========================================================= */
+
+.inference-health-panel__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* =========================================================
+   Summary
+   ========================================================= */
+
+.inference-health-panel__summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: var(--space-3);
+}
+
+.inference-health-panel__summary > div {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1)
+    var(--space-2);
+
+  padding: var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.inference-health-panel__summary svg {
+  grid-row: 1 / 3;
+
+  color:
+    var(--color-brand-400);
+}
+
+.inference-health-panel__summary--healthy svg {
+  color:
+    var(--color-success);
+}
+
+.inference-health-panel__summary--warning svg {
+  color:
+    var(--color-warning);
+}
+
+.inference-health-panel__summary--critical svg {
+  color:
+    var(--color-critical);
+}
+
+.inference-health-panel__summary span {
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.inference-health-panel__summary strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-lg);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Runtime
+   ========================================================= */
+
+.inference-health-panel__runtime {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: var(--space-3);
+
+  margin-top:
+    var(--space-3);
+}
+
+.inference-health-panel__runtime > div,
+.inference-health-panel__latency > div,
+.inference-health-panel__reliability > div {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1)
+    var(--space-2);
+
+  padding: var(--space-3);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.inference-health-panel__runtime svg,
+.inference-health-panel__latency svg,
+.inference-health-panel__reliability svg {
+  grid-row: 1 / 3;
+
+  color:
+    var(--color-brand-400);
+}
+
+.inference-health-panel__runtime span,
+.inference-health-panel__latency span,
+.inference-health-panel__reliability span {
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+.inference-health-panel__runtime strong,
+.inference-health-panel__latency strong,
+.inference-health-panel__reliability strong {
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Section
+   ========================================================= */
+
+.inference-health-panel__section {
+  margin-top:
+    var(--space-5);
+
+  padding-top:
+    var(--space-4);
+
+  border-top:
+    1px solid
+    var(--color-border-subtle);
+}
+
+.inference-health-panel__section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-3);
+}
+
+.inference-health-panel__section-heading h4 {
+  margin: 0;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  letter-spacing:
+    0.055em;
+
+  text-transform:
+    uppercase;
+}
+
+.inference-health-panel__section-heading span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.inference-health-panel__section-heading > strong {
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+/* =========================================================
+   Latency / Reliability
+   ========================================================= */
+
+.inference-health-panel__latency {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+.inference-health-panel__reliability {
+  display: grid;
+
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+/* =========================================================
+   Utilization
+   ========================================================= */
+
+.inference-health-panel__utilization {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+.inference-health-panel__utilization > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.inference-health-panel__utilization-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap:
+    var(--space-3);
+}
+
+.inference-health-panel__utilization-heading span {
+  display: inline-flex;
+  align-items: center;
+
+  gap:
+    var(--space-2);
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+.inference-health-panel__utilization-heading svg {
+  color:
+    var(--color-brand-400);
+}
+
+.inference-health-panel__utilization-heading strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+.inference-health-panel__utilization-track {
+  width: 100%;
+  height: 0.35rem;
+
+  margin-top:
+    var(--space-3);
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-full);
+}
+
+.inference-health-panel__utilization-value {
+  height: 100%;
+
+  background:
+    var(--color-brand-500);
+
+  border-radius:
+    inherit;
+
+  transition:
+    width
+    var(--duration-normal)
+    var(--ease-standard);
+}
+
+
+/* =========================================================
+   Tokens
+   ========================================================= */
+
+.inference-health-panel__tokens {
+  display: grid;
+
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+.inference-health-panel__tokens > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.inference-health-panel__tokens span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.inference-health-panel__tokens strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Endpoints
+   ========================================================= */
+
+.inference-health-panel__endpoints {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+.inference-health-panel__endpoint {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: flex-start;
+
+  width: 100%;
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  color:
+    inherit;
+
+  text-align: left;
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  cursor: pointer;
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard),
+    transform
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+.inference-health-panel__endpoint:hover {
+  background:
+    var(--color-surface-hover);
+
+  border-color:
+    var(--color-border-strong);
+
+  transform:
+    translateY(-1px);
+}
+
+.inference-health-panel__endpoint--warning {
+  border-color:
+    var(--color-warning-border);
+}
+
+.inference-health-panel__endpoint--critical {
+  border-color:
+    var(--color-critical-border);
+}
+
+.inference-health-panel__endpoint:focus {
+  outline: none;
+}
+
+.inference-health-panel__endpoint:focus-visible {
+  outline:
+    var(--focus-ring-width)
+    solid
+    var(--focus-ring-color);
+
+  outline-offset:
+    var(--focus-ring-offset);
+}
+
+
+/* =========================================================
+   Endpoint Icon
+   ========================================================= */
+
+.inference-health-panel__endpoint-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.25rem;
+  height: 2.25rem;
+
+  flex: 0 0 auto;
+
+  color:
+    var(--color-text-muted);
+
+  background:
+    var(--color-surface);
+
+  border-radius:
+    var(--radius-md);
+}
+
+.inference-health-panel__endpoint--healthy
+.inference-health-panel__endpoint-icon {
+  color:
+    var(--color-success);
+
+  background:
+    var(--color-success-soft);
+}
+
+.inference-health-panel__endpoint--warning
+.inference-health-panel__endpoint-icon {
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-warning-soft);
+}
+
+.inference-health-panel__endpoint--critical
+.inference-health-panel__endpoint-icon {
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+}
+
+
+/* =========================================================
+   Endpoint Copy
+   ========================================================= */
+
+.inference-health-panel__endpoint-copy {
+  min-width: 0;
+}
+
+.inference-health-panel__endpoint-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap:
+    var(--space-2);
+}
+
+.inference-health-panel__endpoint-heading > div:first-child {
+  min-width: 0;
+}
+
+.inference-health-panel__endpoint-heading span {
+  display: block;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+
+  text-transform:
+    uppercase;
+}
+
+.inference-health-panel__endpoint-heading strong {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+.inference-health-panel__endpoint-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+
+  gap:
+    var(--space-1);
+}
+
+.inference-health-panel__endpoint-copy p {
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+.inference-health-panel__endpoint-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2)
+    var(--space-3);
+
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+.inference-health-panel__endpoint-meta strong {
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+.inference-health-panel__endpoint-error {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-1);
+
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-critical);
+}
+
+.inference-health-panel__endpoint-error svg {
+  flex: 0 0 auto;
+
+  margin-top:
+    0.1rem;
+}
+
+.inference-health-panel__endpoint-error span {
+  overflow: hidden;
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+}
+
+
+/* =========================================================
+   Notice
+   ========================================================= */
+
+.inference-health-panel__notice {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-warning-soft);
+
+  border:
+    1px solid
+    var(--color-warning-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+.inference-health-panel__notice > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-warning);
+}
+
+.inference-health-panel__notice strong {
+  display: block;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+.inference-health-panel__notice span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Loading
+   ========================================================= */
+
+.inference-health-panel__endpoint--loading {
+  min-height: 6rem;
+
+  cursor: default;
+}
+
+.inference-health-panel__skeleton-icon,
+.inference-health-panel__skeleton {
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+}
+
+.inference-health-panel__skeleton-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+
+  border-radius:
+    var(--radius-md);
+}
+
+.inference-health-panel__skeleton-copy {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+.inference-health-panel__skeleton {
+  border-radius:
+    var(--radius-sm);
+}
+
+.inference-health-panel__skeleton--title {
+  width: 45%;
+  height: 0.7rem;
+}
+
+.inference-health-panel__skeleton--description {
+  width: 74%;
+  height: 0.6rem;
+}
+
+.inference-health-panel__skeleton--metadata {
+  width: 62%;
+  height: 0.5rem;
+}
+
+.inference-health-panel__skeleton-icon::after,
+.inference-health-panel__skeleton::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    inference-health-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+@keyframes inference-health-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1200px) {
+  .inference-health-panel__summary,
+  .inference-health-panel__runtime,
+  .inference-health-panel__latency,
+  .inference-health-panel__reliability {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .inference-health-panel__tokens {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 750px) {
+  .inference-health-panel__endpoints {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .inference-health-panel__tokens {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .inference-health-panel__summary,
+  .inference-health-panel__runtime,
+  .inference-health-panel__latency,
+  .inference-health-panel__reliability,
+  .inference-health-panel__utilization,
+  .inference-health-panel__tokens {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .inference-health-panel__endpoint-heading {
+    flex-direction:
+      column;
+  }
+
+  .inference-health-panel__endpoint-status {
+    justify-content:
+      flex-start;
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .inference-health-panel__endpoint,
+  .inference-health-panel__utilization-value {
+    transition: none;
+  }
+
+  .inference-health-panel__endpoint:hover {
+    transform: none;
+  }
+
+  .inference-health-panel__skeleton-icon::after,
+  .inference-health-panel__skeleton::after {
+    animation: none;
+  }
+}

@@ -1,0 +1,145 @@
+.osha-feature-form {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.osha-feature-form--grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.osha-feature-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.osha-feature-form__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.osha-feature-form__actions > span {
+  flex: 1 1 100%;
+}
+
+.osha-feature-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.osha-feature-summary {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding: var(--space-3);
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.osha-feature-summary > div {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 7rem;
+}
+
+.osha-feature-label {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+.osha-feature-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+
+.osha-feature-metrics > div {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--color-background-secondary);
+  border-radius: var(--radius-md);
+}
+
+.osha-feature-metrics dt {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+.osha-feature-metrics dd {
+  overflow-wrap: anywhere;
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.osha-feature-json {
+  max-height: 22rem;
+  overflow: auto;
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  color: var(--color-text-secondary);
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.osha-feature-steps {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+  padding-left: var(--space-5);
+}
+
+.osha-feature-steps li {
+  padding-left: var(--space-1);
+}
+
+.osha-feature-steps li span {
+  margin-left: var(--space-2);
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-sm);
+}
+
+.osha-feature-notice {
+  margin-bottom: var(--space-4);
+  border-color: var(--color-warning);
+}
+
+.osha-feature-notice .ui-card__content {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.osha-feature-error {
+  color: var(--color-critical);
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 760px) {
+  .osha-feature-form--grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .osha-feature-form__row,
+  .osha-feature-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .osha-feature-steps li span {
+    display: block;
+    margin-left: 0;
+  }
+}

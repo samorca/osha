@@ -6,8 +6,8 @@ global:
 
   image:
     repository: docker.io/samorca/osha
-    tag: latest
-    pullPolicy: Never
+    tag: dev-20261129-0050
+    pullPolicy: IfNotPresent
 
 
 config:
@@ -45,6 +45,19 @@ api:
     limits:
       cpu: "1"
       memory: 1Gi
+
+
+kubernetesCollector:
+  targetId: atonixcorp
+
+
+console:
+  ingress:
+    enabled: true
+
+    className: traefik
+
+    host: osha.local
 
 
 runtime:

@@ -43,7 +43,18 @@ Examples:
 
     OSHA_API_TRUSTED_HOSTS=api.example.com
 
-    OSHA_API_ENABLE_REMEDIATION=false
+    OSHA_API_ENABLE_DECISION_EVALUATION=true
+
+    OSHA_API_ENABLE_REMEDIATION_PLAN_CREATION=true
+
+    OSHA_API_ENABLE_REMEDIATION_APPROVAL=true
+
+    OSHA_API_ENABLE_REMEDIATION_EXECUTION=true
+
+    OSHA_API_ENABLE_LIVE_REMEDIATION=false
+
+Safe remediation plans can be created, approved, and executed in dry-run mode.
+Live remediation remains disabled by default.
 
 This module does not:
 
@@ -899,15 +910,15 @@ class APIFeatureConfig:
 
     decision_read_enabled: bool = True
 
-    decision_evaluation_enabled: bool = False
+    decision_evaluation_enabled: bool = True
 
     remediation_read_enabled: bool = True
 
-    remediation_plan_creation_enabled: bool = False
+    remediation_plan_creation_enabled: bool = True
 
-    remediation_approval_enabled: bool = False
+    remediation_approval_enabled: bool = True
 
-    remediation_execution_enabled: bool = False
+    remediation_execution_enabled: bool = True
 
     remediation_live_execution_enabled: bool = False
 
@@ -1878,11 +1889,11 @@ def production_config(
             incident_read_enabled=True,
             incident_create_enabled=False,
             decision_read_enabled=True,
-            decision_evaluation_enabled=False,
+            decision_evaluation_enabled=True,
             remediation_read_enabled=True,
-            remediation_plan_creation_enabled=False,
-            remediation_approval_enabled=False,
-            remediation_execution_enabled=False,
+            remediation_plan_creation_enabled=True,
+            remediation_approval_enabled=True,
+            remediation_execution_enabled=True,
             remediation_live_execution_enabled=False,
         ),
         observability=(

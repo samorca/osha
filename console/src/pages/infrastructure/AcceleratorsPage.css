@@ -1,0 +1,182 @@
+/* =========================================================
+   OSHA Console
+   Accelerators Page
+   ========================================================= */
+
+.accelerators-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Filters
+   --------------------------------------------------------- */
+
+.accelerators-page__filters {
+  display: grid;
+
+  grid-template-columns:
+    minmax(16rem, 1fr)
+    repeat(
+      3,
+      minmax(9rem, auto)
+    );
+
+  align-items: flex-end;
+
+  width: 100%;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+/* ---------------------------------------------------------
+   Search
+   --------------------------------------------------------- */
+
+.accelerators-page__search {
+  min-width: 0;
+}
+
+
+.accelerators-page__search
+.ui-search {
+  width: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   Selects
+   --------------------------------------------------------- */
+
+.accelerators-page__filters
+.ui-select {
+  width: 100%;
+
+  min-width: 9rem;
+}
+
+
+/* ---------------------------------------------------------
+   Tabs
+   --------------------------------------------------------- */
+
+.accelerators-page
+.ui-tabs__list {
+  margin-bottom:
+    var(--space-1);
+}
+
+
+.accelerators-page
+.ui-tabs__trigger--active
+.ui-tabs__icon {
+  color:
+    var(--color-brand-400);
+}
+
+
+/* ---------------------------------------------------------
+   Empty Workspace
+   --------------------------------------------------------- */
+
+.accelerators-page
+.ui-empty-state--bordered {
+  min-height: 18rem;
+}
+
+
+/* ---------------------------------------------------------
+   Thermal / Power Layout
+   --------------------------------------------------------- */
+
+.accelerators-page__thermal-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0, 1fr)
+    );
+
+  gap:
+    var(--space-4);
+}
+
+
+.accelerators-page__thermal-grid
+.ui-empty-state--bordered {
+  height: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 1300px) {
+  .accelerators-page__filters {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .accelerators-page__search {
+    grid-column:
+      1 / -1;
+  }
+}
+
+
+@media (max-width: 850px) {
+  .accelerators-page__filters {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+  .accelerators-page__filters
+  .ui-select {
+    min-width: 0;
+  }
+
+  .accelerators-page__thermal-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+
+@media (max-width: 520px) {
+  .accelerators-page__filters {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    padding:
+      var(--space-3);
+  }
+
+  .accelerators-page__search {
+    grid-column:
+      auto;
+  }
+}

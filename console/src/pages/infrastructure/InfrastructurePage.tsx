@@ -1,4 +1,5 @@
 import {
+  Activity,
   Boxes,
   ChevronRight,
   Cloud,
@@ -7,6 +8,7 @@ import {
   HardDrive,
   Network,
   Orbit,
+  RefreshCw,
   Server,
   Terminal,
   Waypoints,
@@ -15,6 +17,14 @@ import {
 import {
   Link,
 } from "react-router-dom";
+
+import {
+  useQuery,
+} from "@tanstack/react-query";
+
+import {
+  useMemo,
+} from "react";
 
 import {
   ROUTES,
@@ -31,6 +41,7 @@ import {
 import PageHeader from "@/components/layout/PageHeader";
 
 import Button from "@/components/ui/Button";
+import Alert from "@/components/ui/Alert";
 
 import Card, {
   CardContent,
@@ -40,84 +51,52 @@ import Card, {
 import EmptyState from "@/components/ui/EmptyState";
 
 import StatusBadge from "@/components/ui/StatusBadge";
+import type {
+  OperationalStatus,
+} from "@/components/ui/StatusBadge";
+
+import InfrastructureNavigation from "@/features/infrastructure/components/InfrastructureNavigation";
+
+import ResourceHealth from "@/features/infrastructure/components/ResourceHealth";
 
 import StatusCard from "@/features/dashboard/components/StatusCard";
+
+import {
+  getAccelerators,
+  getKubernetesTopology,
+} from "@/services/api/endpoints";
+
+import type {
+  KubernetesTopologyNode,
+} from "@/types/api";
+
+import "./InfrastructurePage.css";
 
 
 /* =========================================================
    OSHA Console
-   Infrastructure Workspace
+   Infrastructure Overview
    ========================================================= */
 
-interface InfrastructureWorkspace {
-  id: string;
 
-  title: string;
+/* =========================================================
+   Infrastructure Domains
+   ========================================================= */
 
-  description: string;
-
-  path: string;
-
-  icon: React.ReactNode;
-}
-
-
-const INFRASTRUCTURE_WORKSPACES: InfrastructureWorkspace[] = [
-  {
-    id: "resources",
-
-    title: "Resources",
-
-    description:
-      "Browse discovered infrastructure resources and their operational state.",
-
-    path:
-      ROUTES.infrastructure.resources,
-
-    icon: (
-      <Boxes
-        size={19}
-        strokeWidth={1.8}
-      />
-    ),
-  },
-
-  {
-    id: "topology",
-
-    title: "Topology",
-
-    description:
-      "Explore resource relationships, dependencies, and infrastructure structure.",
-
-    path:
-      ROUTES.infrastructure.topology,
-
-    icon: (
-      <Waypoints
-        size={19}
-        strokeWidth={1.8}
-      />
-    ),
-  },
-
+const INFRASTRUCTURE_DOMAINS = [
   {
     id: "kubernetes",
 
     title: "Kubernetes",
 
     description:
-      "Inspect clusters, nodes, workloads, pods, and Kubernetes health.",
+      "Cluster resources and workloads.",
 
     path:
       ROUTES.infrastructure.kubernetes,
 
-    icon: (
-      <Orbit
-        size={19}
-        strokeWidth={1.8}
-      />
-    ),
+    icon: Orbit,
+
   },
 
   {
@@ -126,17 +105,13 @@ const INFRASTRUCTURE_WORKSPACES: InfrastructureWorkspace[] = [
     title: "Linux",
 
     description:
-      "Inspect Linux hosts, services, processes, networking, and storage.",
+      "Hosts, services, and system telemetry.",
 
     path:
       ROUTES.infrastructure.linux,
 
-    icon: (
-      <Terminal
-        size={19}
-        strokeWidth={1.8}
-      />
-    ),
+    icon: Terminal,
+
   },
 
   {
@@ -145,17 +120,13 @@ const INFRASTRUCTURE_WORKSPACES: InfrastructureWorkspace[] = [
     title: "Cloud",
 
     description:
-      "View cloud compute, network, storage, and managed infrastructure resources.",
+      "Cloud providers and resources.",
 
     path:
       ROUTES.infrastructure.cloud,
 
-    icon: (
-      <Cloud
-        size={19}
-        strokeWidth={1.8}
-      />
-    ),
+    icon: Cloud,
+
   },
 
   {
@@ -164,17 +135,13 @@ const INFRASTRUCTURE_WORKSPACES: InfrastructureWorkspace[] = [
     title: "Storage",
 
     description:
-      "Review capacity, utilization, performance, and storage health.",
+      "Capacity, devices, and performance.",
 
     path:
       ROUTES.infrastructure.storage,
 
-    icon: (
-      <HardDrive
-        size={19}
-        strokeWidth={1.8}
-      />
-    ),
+    icon: HardDrive,
+
   },
 
   {
@@ -183,17 +150,13 @@ const INFRASTRUCTURE_WORKSPACES: InfrastructureWorkspace[] = [
     title: "Databases",
 
     description:
-      "Inspect database infrastructure and service health.",
+      "Database instances and health.",
 
     path:
       ROUTES.infrastructure.databases,
 
-    icon: (
-      <Database
-        size={19}
-        strokeWidth={1.8}
-      />
-    ),
+    icon: Database,
+
   },
 
   {
@@ -202,19 +165,95 @@ const INFRASTRUCTURE_WORKSPACES: InfrastructureWorkspace[] = [
     title: "Accelerators",
 
     description:
-      "Inspect CPU, GPU, CUDA, ROCm, and accelerator telemetry.",
+      "CPU and GPU inventory and metrics.",
 
     path:
       ROUTES.infrastructure.accelerators,
 
-    icon: (
-      <Cpu
-        size={19}
-        strokeWidth={1.8}
-      />
-    ),
+    icon: Cpu,
+
   },
 ];
+
+const TOPOLOGY_STATUS_PRIORITY: Partial<
+  Record<KubernetesTopologyNode["status"], number>
+> = {
+  critical: 0,
+  warning: 1,
+  offline: 2,
+};
+
+
+function getTopologyCounts(
+  nodes: KubernetesTopologyNode[],
+) {
+  return nodes.reduce(
+    (counts, node) => {
+      counts[node.status] += 1;
+      return counts;
+    },
+    {
+      total: nodes.length,
+      healthy: 0,
+      warning: 0,
+      critical: 0,
+      offline: 0,
+      unknown: 0,
+    },
+  );
+}
+
+
+function topologyStatus(
+  counts?: ReturnType<typeof getTopologyCounts>,
+): OperationalStatus {
+  if (!counts || counts.total === 0) {
+    return "unknown";
+  }
+
+  if (counts.critical > 0) {
+    return "critical";
+  }
+
+  if (counts.warning > 0) {
+    return "warning";
+  }
+
+  if (counts.offline > 0) {
+    return "offline";
+  }
+
+  return counts.unknown > 0
+    ? "warning"
+    : "healthy";
+}
+
+function inventoryConnectionLabel(
+  loaded: boolean,
+  isError: boolean,
+): string {
+  if (loaded) {
+    return isError ? "Stale" : "Live";
+  }
+
+  return isError ? "Unavailable" : "Loading";
+}
+
+
+function acceleratorQueryLabel(
+  deviceCount?: number,
+  isError = false,
+): string {
+  if (deviceCount !== undefined) {
+    return isError
+      ? "Stale"
+      : deviceCount > 0
+        ? "Live"
+        : "No devices";
+  }
+
+  return isError ? "Unavailable" : "Loading";
+}
 
 
 /* =========================================================
@@ -222,8 +261,117 @@ const INFRASTRUCTURE_WORKSPACES: InfrastructureWorkspace[] = [
    ========================================================= */
 
 export function InfrastructurePage() {
+  const topologyQuery = useQuery({
+    queryKey: ["kubernetes", "topology", "all"],
+    queryFn: () => getKubernetesTopology(),
+    refetchInterval: 30_000,
+    retry: 1,
+  });
+
+  const acceleratorsQuery = useQuery({
+    queryKey: ["dashboard", "accelerators"],
+    queryFn: getAccelerators,
+    refetchInterval: 30_000,
+    retry: 1,
+  });
+
+  const topologyCounts = useMemo(
+    () =>
+      topologyQuery.data
+        ? getTopologyCounts(topologyQuery.data.nodes)
+        : undefined,
+    [topologyQuery.data],
+  );
+
+  const attentionNodes = useMemo(
+    () =>
+      (topologyQuery.data?.nodes ?? [])
+        .filter((node) =>
+          ["warning", "critical", "offline"].includes(node.status),
+        )
+        .sort((left, right) => {
+          return (
+            (TOPOLOGY_STATUS_PRIORITY[left.status] ?? 3) -
+            (TOPOLOGY_STATUS_PRIORITY[right.status] ?? 3)
+          );
+        }),
+    [topologyQuery.data],
+  );
+
+  const acceleratorDevices =
+    acceleratorsQuery.data?.devices ?? [];
+  const hasAcceleratorAttention =
+    acceleratorDevices.some(
+      (device) => !device.available || device.degraded,
+    );
+  const acceleratorStatus: OperationalStatus =
+    !acceleratorsQuery.data
+      ? acceleratorsQuery.isError
+        ? "critical"
+        : "unknown"
+      : acceleratorsQuery.data.device_count === 0
+        ? "unknown"
+        : hasAcceleratorAttention
+          ? "warning"
+          : "healthy";
+
+  const topologyLoaded =
+    topologyQuery.data !== undefined;
+  const acceleratorsLoaded =
+    acceleratorsQuery.data !== undefined;
+  const connectedInventories =
+    Number(topologyLoaded) +
+    Number(acceleratorsLoaded);
+  const anyInventoryError =
+    topologyQuery.isError ||
+    acceleratorsQuery.isError;
+  const allInventoriesLoaded =
+    topologyLoaded &&
+    acceleratorsLoaded &&
+    !anyInventoryError;
+
+  const refresh = () => {
+    void Promise.all([
+      topologyQuery.refetch(),
+      acceleratorsQuery.refetch(),
+    ]);
+  };
+
+  const statusData = topologyCounts
+    ? [
+        {
+          label: "Healthy",
+          value: topologyCounts.healthy,
+          color: "var(--color-success)",
+        },
+        {
+          label: "Warning",
+          value: topologyCounts.warning,
+          color: "var(--color-warning)",
+        },
+        {
+          label: "Critical",
+          value: topologyCounts.critical,
+          color: "var(--color-critical)",
+        },
+        {
+          label: "Offline",
+          value: topologyCounts.offline,
+          color: "var(--color-offline)",
+        },
+        {
+          label: "Unknown",
+          value: topologyCounts.unknown,
+          color: "var(--color-unknown)",
+        },
+      ]
+    : [];
+
   return (
-    <ContentArea size="wide">
+    <ContentArea
+      size="wide"
+      className="infrastructure-page"
+    >
 
       {/* ===================================================
           Header
@@ -232,34 +380,49 @@ export function InfrastructurePage() {
       <PageHeader
         eyebrow="Operations"
         title="Infrastructure"
-        description="Explore discovered resources, infrastructure relationships, workloads, storage, databases, and accelerator systems."
+        description="Live infrastructure inventory and health."
         status={
           <StatusBadge
-            status="unknown"
-            label="Awaiting data"
+            status={
+              allInventoriesLoaded
+                ? "healthy"
+                : connectedInventories > 0
+                  ? "warning"
+                  : anyInventoryError
+                    ? "critical"
+                    : "unknown"
+            }
+            label={
+              allInventoriesLoaded
+                ? "Live data"
+                : connectedInventories > 0
+                  ? "Partial data"
+                  : anyInventoryError
+                    ? "API unavailable"
+                    : "Connecting"
+            }
             size="sm"
           />
         }
         actions={
           <>
-            <Link
-              to={
-                ROUTES.infrastructure.resources
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={
+                topologyQuery.isFetching ||
+                acceleratorsQuery.isFetching
               }
+              leftIcon={
+                <RefreshCw
+                  size={15}
+                  strokeWidth={1.8}
+                />
+              }
+              onClick={refresh}
             >
-              <Button
-                variant="secondary"
-                size="sm"
-                leftIcon={
-                  <Boxes
-                    size={15}
-                    strokeWidth={1.8}
-                  />
-                }
-              >
-                Resources
-              </Button>
-            </Link>
+              Refresh
+            </Button>
 
             <Link
               to={
@@ -276,7 +439,7 @@ export function InfrastructurePage() {
                   />
                 }
               >
-                Topology
+                Open Topology
               </Button>
             </Link>
           </>
@@ -285,93 +448,388 @@ export function InfrastructurePage() {
 
 
       {/* ===================================================
-          Summary
+          Workspace Navigation
+          =================================================== */}
+
+      <InfrastructureNavigation />
+
+      {topologyQuery.isError && (
+        <Alert
+          variant="critical"
+          title="Kubernetes inventory unavailable"
+        >
+          {topologyQuery.error instanceof Error
+            ? topologyQuery.error.message
+            : "The Console could not load Kubernetes inventory."}
+        </Alert>
+      )}
+
+      {acceleratorsQuery.isError && (
+        <Alert
+          variant="critical"
+          title="Accelerator inventory unavailable"
+        >
+          {acceleratorsQuery.error instanceof Error
+            ? acceleratorsQuery.error.message
+            : "The Console could not load accelerator inventory."}
+        </Alert>
+      )}
+
+      {topologyQuery.data?.truncated && (
+        <Alert
+          variant="warning"
+          title="Kubernetes inventory is truncated"
+        >
+          Counts reflect the resources returned by the API limit.
+        </Alert>
+      )}
+
+
+      {/* ===================================================
+          Operational Summary
           =================================================== */}
 
       <ContentSection
-        title="Infrastructure Summary"
-        description="High-level resource discovery and operational state."
+        title="Operational Summary"
+        description="Current infrastructure inventory, health, discovery, and topology state."
       >
         <ContentGrid columns={4}>
           <StatusCard
             title="Resources"
-            value="--"
-            label="Discovered resources"
+            value={
+              topologyCounts
+                ? topologyCounts.total
+                : "--"
+            }
+            label="Kubernetes resources"
             icon={
               <Boxes
                 size={16}
                 strokeWidth={1.8}
               />
             }
-            status="unknown"
-            statusLabel="No data"
+            status={
+              topologyCounts
+                ? topologyStatus(topologyCounts)
+                : "unknown"
+            }
+            statusLabel={
+              topologyLoaded
+                ? "Live"
+                : "Unavailable"
+            }
+            loading={topologyQuery.isLoading}
             href={
               ROUTES.infrastructure.resources
             }
+            linkLabel="View resources"
           />
 
           <StatusCard
-            title="Sources"
-            value="--"
-            label="Infrastructure sources"
+            title="Healthy"
+            value={
+              topologyCounts
+                ? topologyCounts.healthy
+                : "--"
+            }
+            label="Kubernetes resources"
+            icon={
+              <Activity
+                size={16}
+                strokeWidth={1.8}
+              />
+            }
+            status={
+              topologyCounts
+                ? topologyStatus(topologyCounts)
+                : "unknown"
+            }
+            statusLabel={
+              topologyLoaded
+                ? "Live"
+                : "Unavailable"
+            }
+            loading={topologyQuery.isLoading}
+          />
+
+          <StatusCard
+            title="Attention"
+            value={
+              topologyCounts
+                ? topologyCounts.warning +
+                  topologyCounts.critical +
+                  topologyCounts.offline
+                : "--"
+            }
+            label="Warnings, critical, or offline"
             icon={
               <Server
                 size={16}
                 strokeWidth={1.8}
               />
             }
-            status="unknown"
-            statusLabel="No data"
-            href={
-              ROUTES.sources.root
+            status={
+              topologyCounts
+                ? topologyCounts.warning +
+                    topologyCounts.critical +
+                    topologyCounts.offline >
+                  0
+                  ? "warning"
+                  : "healthy"
+                : "unknown"
             }
+            statusLabel={
+              topologyLoaded
+                ? "Live"
+                : "Unavailable"
+            }
+            loading={topologyQuery.isLoading}
+            href={
+              ROUTES.infrastructure.resources
+            }
+            linkLabel="Investigate"
           />
 
           <StatusCard
             title="Relationships"
-            value="--"
-            label="Topology relationships"
+            value={
+              topologyQuery.data?.edges.length ?? "--"
+            }
+            label="Kubernetes relationships"
             icon={
               <Waypoints
                 size={16}
                 strokeWidth={1.8}
               />
             }
-            status="unknown"
-            statusLabel="No data"
+            status={
+              topologyLoaded
+                ? "healthy"
+                : "unknown"
+            }
+            statusLabel={
+              topologyLoaded
+                ? "Live"
+                : "Unavailable"
+            }
+            loading={topologyQuery.isLoading}
             href={
               ROUTES.infrastructure.topology
             }
-          />
-
-          <StatusCard
-            title="Health"
-            value="--"
-            label="Resources requiring attention"
-            icon={
-              <Network
-                size={16}
-                strokeWidth={1.8}
-              />
-            }
-            status="unknown"
-            statusLabel="No data"
+            linkLabel="Open topology"
           />
         </ContentGrid>
       </ContentSection>
 
 
       {/* ===================================================
-          Resource Status
+          Health
           =================================================== */}
 
       <ContentSection>
         <ContentGrid columns={12}>
 
+          <div className="content-span-7">
+            <ResourceHealth
+              title="Infrastructure Health"
+              description="Live Kubernetes resource health."
+              counts={topologyCounts}
+              overallStatus={topologyStatus(topologyCounts)}
+              loading={topologyQuery.isLoading}
+              showDistribution={false}
+            />
+          </div>
+
+
+          <Card className="content-span-5 infrastructure-page__attention">
+            <CardHeader
+              title="Needs Attention"
+              description="Kubernetes resources requiring review."
+              icon={
+                <Activity
+                  size={16}
+                  strokeWidth={1.8}
+                />
+              }
+              action={
+                <Link
+                  to={
+                    ROUTES.infrastructure.resources
+                  }
+                  className="infrastructure-page__header-link"
+                >
+                  Investigate
+
+                  <ChevronRight
+                    size={13}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                </Link>
+              }
+            />
+
+            <CardContent>
+              {topologyQuery.isLoading ? (
+                <EmptyState
+                  title="Loading inventory"
+                  description="Checking Kubernetes resource health."
+                  compact
+                />
+              ) : topologyQuery.isError ? (
+                <EmptyState
+                  title="Health data unavailable"
+                  description="Kubernetes inventory could not be loaded."
+                  compact
+                />
+              ) : attentionNodes.length === 0 ? (
+                <EmptyState
+                  title="No resources need attention"
+                  description="No Kubernetes warnings or outages reported."
+                  compact
+                />
+              ) : (
+                <div className="infrastructure-page__attention-list">
+                  {attentionNodes.slice(0, 5).map((node) => (
+                    <div
+                      key={node.id}
+                      className="infrastructure-page__attention-item"
+                    >
+                      <div>
+                        <strong>{node.label}</strong>
+                        <span>{node.resource_type}</span>
+                      </div>
+                      <StatusBadge
+                        status={node.status}
+                        size="sm"
+                      />
+                    </div>
+                  ))}
+                  {attentionNodes.length > 5 && (
+                    <span className="infrastructure-page__attention-more">
+                      +{attentionNodes.length - 5} more
+                    </span>
+                  )}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+        </ContentGrid>
+      </ContentSection>
+
+
+      {/* ===================================================
+          Infrastructure Domains
+          =================================================== */}
+
+      <ContentSection
+        title="Infrastructure Domains"
+        description="Operational state by infrastructure technology and resource domain."
+      >
+        <div className="infrastructure-page__domains">
+          {INFRASTRUCTURE_DOMAINS.map(
+            (domain) => {
+              const Icon =
+                domain.icon;
+              const domainState =
+                domain.id === "kubernetes"
+                  ? {
+                      status: topologyLoaded
+                        ? topologyStatus(topologyCounts)
+                        : topologyQuery.isError
+                          ? "critical" as const
+                          : "unknown" as const,
+                      label: topologyLoaded
+                        ? "Live"
+                        : topologyQuery.isError
+                          ? "Unavailable"
+                          : "Loading",
+                      count: topologyQuery.data?.nodes.length ?? null,
+                    }
+                  : domain.id === "accelerators"
+                    ? {
+                        status: acceleratorStatus,
+                        label: acceleratorQueryLabel(
+                          acceleratorsQuery.data?.device_count,
+                          acceleratorsQuery.isError,
+                        ),
+                        count: acceleratorsQuery.data?.device_count ?? null,
+                      }
+                    : {
+                        status: "unknown" as const,
+                        label: "No API",
+                        count: null,
+                      };
+
+              return (
+                <Link
+                  key={domain.id}
+                  to={domain.path}
+                  className="infrastructure-domain"
+                >
+                  <div className="infrastructure-domain__header">
+                    <div className="infrastructure-domain__icon">
+                      <Icon
+                        size={19}
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                      />
+                    </div>
+
+                    <StatusBadge
+                      status={domainState.status}
+                      label={domainState.label}
+                      size="sm"
+                      showDot
+                    />
+                  </div>
+
+                  <div className="infrastructure-domain__body">
+                    <div className="infrastructure-domain__heading">
+                      <h3>
+                        {domain.title}
+                      </h3>
+
+                      <ChevronRight
+                        className="infrastructure-domain__chevron"
+                        size={16}
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                      />
+                    </div>
+
+                  </div>
+
+                  <div className="infrastructure-domain__footer">
+                    <span>
+                      {domain.id === "accelerators"
+                        ? "Devices"
+                        : "Resources"}
+                    </span>
+
+                    <strong>
+                      {domainState.count ?? "--"}
+                    </strong>
+                  </div>
+                </Link>
+              );
+            },
+          )}
+        </div>
+      </ContentSection>
+
+
+      {/* ===================================================
+          Status Distribution
+          =================================================== */}
+
+      <ContentSection>
+        <ContentGrid columns={12}>
           <Card className="content-span-7">
             <CardHeader
-              title="Resource Status"
-              description="Distribution of monitored infrastructure by operational state."
+              title="Kubernetes Status"
+              description="Resources grouped by reported state."
               icon={
                 <Network
                   size={16}
@@ -382,13 +840,13 @@ export function InfrastructurePage() {
 
             <CardContent>
               <DistributionChart
-                data={[]}
+                data={statusData}
                 height={280}
                 valueLabel="Resources"
                 emptyState={
                   <EmptyState
-                    title="No resource status data"
-                    description="Infrastructure health distribution will appear here after resource data is connected."
+                    title="No status data"
+                    description="Kubernetes resource status is unavailable."
                     compact
                   />
                 }
@@ -399,8 +857,8 @@ export function InfrastructurePage() {
 
           <Card className="content-span-5">
             <CardHeader
-              title="Discovery"
-              description="Current infrastructure discovery state."
+              title="Live Inventory"
+              description="Connected inventory endpoints."
               icon={
                 <Server
                   size={16}
@@ -410,76 +868,70 @@ export function InfrastructurePage() {
             />
 
             <CardContent>
-              <EmptyState
-                title="Discovery data not connected"
-                description="Collector and resource discovery status will appear here after OSHA data is connected."
-                icon={
-                  <Server
-                    size={24}
-                    strokeWidth={1.8}
-                  />
-                }
-                compact
-              />
+              <div className="infrastructure-page__coverage">
+                <div className="infrastructure-page__coverage-metric">
+                  <span>
+                    Kubernetes API
+                  </span>
+
+                  <strong>
+                    {inventoryConnectionLabel(
+                      topologyLoaded,
+                      topologyQuery.isError,
+                    )}
+                  </strong>
+                </div>
+
+                <div className="infrastructure-page__coverage-metric">
+                  <span>
+                    Accelerator API
+                  </span>
+
+                  <strong>
+                    {inventoryConnectionLabel(
+                      acceleratorsLoaded,
+                      acceleratorsQuery.isError,
+                    )}
+                  </strong>
+                </div>
+
+                <div className="infrastructure-page__coverage-metric">
+                  <span>
+                    Kubernetes resources
+                  </span>
+
+                  <strong>
+                    {topologyCounts?.total ?? "--"}
+                  </strong>
+                </div>
+
+                <div className="infrastructure-page__coverage-metric">
+                  <span>
+                    Accelerator devices
+                  </span>
+
+                  <strong>
+                    {acceleratorsQuery.data?.device_count ?? "--"}
+                  </strong>
+                </div>
+              </div>
+
+              <div className="infrastructure-page__coverage-note">
+                Linux, cloud, storage, and database inventory APIs are unavailable.
+              </div>
             </CardContent>
           </Card>
-
         </ContentGrid>
       </ContentSection>
 
 
       {/* ===================================================
-          Infrastructure Workspaces
-          =================================================== */}
-
-      <ContentSection
-        title="Infrastructure Workspaces"
-        description="Open a specialized infrastructure view."
-      >
-        <div className="infrastructure-workspace-grid">
-          {INFRASTRUCTURE_WORKSPACES.map(
-            (workspace) => (
-              <Link
-                key={workspace.id}
-                to={workspace.path}
-                className="infrastructure-workspace"
-              >
-                <div className="infrastructure-workspace__icon">
-                  {workspace.icon}
-                </div>
-
-                <div className="infrastructure-workspace__content">
-                  <div className="infrastructure-workspace__heading">
-                    <h3 className="infrastructure-workspace__title">
-                      {workspace.title}
-                    </h3>
-
-                    <ChevronRight
-                      className="infrastructure-workspace__chevron"
-                      size={16}
-                      strokeWidth={1.8}
-                      aria-hidden="true"
-                    />
-                  </div>
-
-                  <p className="infrastructure-workspace__description">
-                    {workspace.description}
-                  </p>
-                </div>
-              </Link>
-            ),
-          )}
-        </div>
-      </ContentSection>
-
-
-      {/* ===================================================
-          Topology Preview
+          Topology
           =================================================== */}
 
       <ContentSection
         title="Infrastructure Topology"
-        description="Resource relationships and infrastructure dependencies."
+        description="Infrastructure relationships and dependencies across discovered resources."
         actions={
           <Link
             to={
@@ -496,26 +948,156 @@ export function InfrastructurePage() {
                 />
               }
             >
-              Open Topology
+              Explore Topology
             </Button>
           </Link>
         }
       >
-        <Card>
+        <Card className="infrastructure-page__topology">
           <CardContent>
-            <EmptyState
-              title="Topology data not connected"
-              description="Discovered infrastructure relationships will appear here when topology data becomes available."
-              icon={
-                <Waypoints
-                  size={26}
-                  strokeWidth={1.8}
-                />
-              }
-              size="lg"
-            />
+            {topologyQuery.data ? (
+              <div className="infrastructure-page__topology-preview">
+                <div>
+                  <span>Cluster</span>
+                  <strong>{topologyQuery.data.cluster_name}</strong>
+                </div>
+                <div className="infrastructure-page__coverage">
+                  <div className="infrastructure-page__coverage-metric">
+                    <span>Resources</span>
+                    <strong>{topologyQuery.data.nodes.length}</strong>
+                  </div>
+                  <div className="infrastructure-page__coverage-metric">
+                    <span>Relationships</span>
+                    <strong>{topologyQuery.data.edges.length}</strong>
+                  </div>
+                  <div className="infrastructure-page__coverage-metric">
+                    <span>Namespaces</span>
+                    <strong>{topologyQuery.data.summary.namespaces}</strong>
+                  </div>
+                  <div className="infrastructure-page__coverage-metric">
+                    <span>Nodes</span>
+                    <strong>{topologyQuery.data.summary.nodes}</strong>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <EmptyState
+                title="Topology unavailable"
+                description="Kubernetes topology could not be loaded."
+                icon={
+                  <Waypoints
+                    size={28}
+                    strokeWidth={1.8}
+                  />
+                }
+                size="lg"
+              />
+            )}
           </CardContent>
         </Card>
+      </ContentSection>
+
+
+      {/* ===================================================
+          Resource Inventory
+          =================================================== */}
+
+      <ContentSection
+        title="Resource Inventory"
+        description="Entry points for infrastructure investigation."
+      >
+        <div className="infrastructure-page__quick-actions">
+
+          <Link
+            to={
+              ROUTES.infrastructure.resources
+            }
+            className="infrastructure-page__quick-action"
+          >
+            <Boxes
+              size={19}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+
+            <div>
+              <strong>
+                Browse Resources
+              </strong>
+
+              <span>
+                Search and filter the complete infrastructure inventory.
+              </span>
+            </div>
+
+            <ChevronRight
+              size={16}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+          </Link>
+
+
+          <Link
+            to={
+              ROUTES.infrastructure.topology
+            }
+            className="infrastructure-page__quick-action"
+          >
+            <Waypoints
+              size={19}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+
+            <div>
+              <strong>
+                Explore Relationships
+              </strong>
+
+              <span>
+                Investigate dependencies and resource topology.
+              </span>
+            </div>
+
+            <ChevronRight
+              size={16}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+          </Link>
+
+
+          <Link
+            to={
+              ROUTES.sources.root
+            }
+            className="infrastructure-page__quick-action"
+          >
+            <Server
+              size={19}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+
+            <div>
+              <strong>
+                Data Sources
+              </strong>
+
+              <span>
+                Review collectors and connected infrastructure sources.
+              </span>
+            </div>
+
+            <ChevronRight
+              size={16}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+          </Link>
+
+        </div>
       </ContentSection>
 
     </ContentArea>

@@ -1,36 +1,82 @@
 import {
   Navigate,
-  Outlet,
   RouterProvider,
   createBrowserRouter,
+  useLocation,
 } from "react-router-dom";
 
+import AppShell from "@/components/layout/AppShell";
+import PublicSiteLayout from "@/components/layout/PublicSiteLayout";
+import {
+  useConsolePreview,
+} from "@/context/ConsolePreviewContext";
 import {
   ROUTES,
   ROUTE_PATTERNS,
 } from "@/app/routes";
+import HomePage from "@/app/page";
+import LoginPage from "@/app/login/page";
+import SignupPage from "@/app/signup/page";
+import ProductPage from "@/app/product/page";
+import SolutionsPage from "@/app/solutions/page";
+import DocumentationPage from "@/app/docs/page";
+import AppDashboardPage from "@/app/app/page";
+import AppFindingsPage from "@/app/app/findings/page";
+import InfrastructurePage from "@/pages/infrastructure/InfrastructurePage";
+import ResourcesPage from "@/pages/infrastructure/ResourcesPage";
+import OverviewPage from "@/pages/overview/OverviewPage";
+import AnomaliesPage from "@/pages/intelligence/AnomaliesPage";
+import CorrelationsPage from "@/pages/intelligence/CorrelationsPage";
+import PredictionsPage from "@/pages/intelligence/PredictionsPage";
+import ForecastingPage from "@/pages/intelligence/ForecastingPage";
+import RootCausePage from "@/pages/intelligence/RootCausePage";
+import IncidentsPage from "@/pages/incidents/IncidentsPage";
+import IncidentDetailPage from "@/pages/incidents/IncidentDetailPage";
+import RemediationPage from "@/pages/remediation/RemediationPage";
+import RecommendationsPage from "@/pages/remediation/RecommendationsPage";
+import ApprovalsPage from "@/pages/remediation/ApprovalsPage";
+import ExecutionsPage from "@/pages/remediation/ExecutionsPage";
+import RemediationHistoryPage from "@/pages/remediation/RemediationHistoryPage";
+import AutomationPage from "@/pages/automation/AutomationPage";
+import AutomationPoliciesPage from "@/pages/automation/AutomationPoliciesPage";
+import AutomationActionsPage from "@/pages/automation/AutomationActionsPage";
+import AutomationRunsPage from "@/pages/automation/AutomationRunsPage";
+import AutomationSafetyPage from "@/pages/automation/AutomationSafetyPage";
+import DataSourcesPage from "@/pages/data-sources/DataSourcesPage";
+import CloudSourcesPage from "@/pages/data-sources/CloudSourcesPage";
+import DatabaseSourcesPage from "@/pages/data-sources/DatabaseSourcesPage";
+import KubernetesSourcesPage from "@/pages/data-sources/KubernetesSourcesPage";
+import ObservabilitySourcesPage from "@/pages/data-sources/ObservabilitySourcesPage";
+import IntegrationsSourcesPage from "@/pages/data-sources/IntegrationsSourcesPage";
+import MetricsPage from "@/pages/observability/MetricsPage";
+import LogsPage from "@/pages/observability/LogsPage";
+import EventsPage from "@/pages/observability/EventsPage";
+import TracesPage from "@/pages/observability/TracesPage";
 
 
 /* =========================================================
-   Temporary Console Layout
+   Console Layout
    ========================================================= */
 
-/*
- * This temporary layout gives the router an Outlet while the
- * production AppShell, Sidebar, and TopBar are being built.
- *
- * It will later be replaced with:
- *
- *   <AppShell />
- *
- * AppShell itself will own the nested <Outlet />.
- */
 function RouterLayout() {
-  return (
-    <div className="osha-theme">
-      <Outlet />
-    </div>
-  );
+  const {
+    previewAccessGranted,
+  } = useConsolePreview();
+  const location = useLocation();
+
+  if (!previewAccessGranted) {
+    return (
+      <Navigate
+        to={ROUTES.login}
+        replace
+        state={{
+          from: location,
+        }}
+      />
+    );
+  }
+
+  return <AppShell />;
 }
 
 
@@ -53,10 +99,9 @@ interface RoutePlaceholderProps {
 
 function RoutePlaceholder({
   title,
-  description,
 }: RoutePlaceholderProps) {
   return (
-    <main className="page">
+    <div className="page">
       <div className="page-content">
         <section className="panel">
           <div className="panel-header">
@@ -65,9 +110,6 @@ function RoutePlaceholder({
                 {title}
               </h1>
 
-              <p className="panel-subtitle">
-                {description}
-              </p>
             </div>
 
             <span className="status status-healthy">
@@ -75,14 +117,9 @@ function RoutePlaceholder({
             </span>
           </div>
 
-          <div className="panel-content">
-            <p className="text-secondary">
-              This OSHA Console workspace is ready for implementation.
-            </p>
-          </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }
 
@@ -93,7 +130,7 @@ function RoutePlaceholder({
 
 function NotFoundPage() {
   return (
-    <main className="page">
+    <div className="page">
       <div className="page-content">
         <section className="panel">
           <div className="panel-header">
@@ -113,7 +150,7 @@ function NotFoundPage() {
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }
 
@@ -124,18 +161,52 @@ function NotFoundPage() {
 
 export const router = createBrowserRouter([
   {
-    path: ROUTES.root,
+    element: <PublicSiteLayout />,
+    children: [
+      {
+        index: true,
+        element: <HomePage />,
+      },
+      {
+        path: ROUTES.login,
+        element: <LoginPage />,
+      },
+      {
+        path: "/signup",
+        element: <SignupPage />,
+      },
+      {
+        path: "/product",
+        element: <ProductPage />,
+      },
+      {
+        path: "/solutions",
+        element: <SolutionsPage />,
+      },
+      {
+        path: "/docs",
+        element: <DocumentationPage />,
+      },
+    ],
+  },
+
+  {
     element: <RouterLayout />,
 
     children: [
       {
-        index: true,
-        element: (
-          <Navigate
-            to={ROUTES.overview}
-            replace
-          />
-        ),
+        path: ROUTES.app.root,
+        element: <AppDashboardPage />,
+      },
+
+      {
+        path: ROUTES.app.findings,
+        element: <AppFindingsPage />,
+      },
+
+      {
+        path: ROUTE_PATTERNS.appFinding,
+        element: <AppFindingsPage />,
       },
 
       /* -----------------------------------------------------
@@ -144,12 +215,7 @@ export const router = createBrowserRouter([
 
       {
         path: ROUTES.overview,
-        element: (
-          <RoutePlaceholder
-            title="Overview"
-            description="Infrastructure health and operational status."
-          />
-        ),
+        element: <OverviewPage />,
       },
 
       /* -----------------------------------------------------
@@ -158,22 +224,12 @@ export const router = createBrowserRouter([
 
       {
         path: ROUTES.infrastructure.root,
-        element: (
-          <RoutePlaceholder
-            title="Infrastructure"
-            description="Infrastructure resources and operational health."
-          />
-        ),
+        element: <InfrastructurePage />,
       },
 
       {
         path: ROUTES.infrastructure.resources,
-        element: (
-          <RoutePlaceholder
-            title="Resources"
-            description="Discovered and managed infrastructure resources."
-          />
-        ),
+        element: <ResourcesPage />,
       },
 
       {
@@ -188,72 +244,79 @@ export const router = createBrowserRouter([
 
       {
         path: ROUTES.infrastructure.topology,
-        element: (
-          <RoutePlaceholder
-            title="Topology"
-            description="Infrastructure relationships and dependency topology."
-          />
-        ),
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/infrastructure/TopologyPage"
+            )
+          ).default,
+        }),
       },
 
       {
         path: ROUTES.infrastructure.kubernetes,
-        element: (
-          <RoutePlaceholder
-            title="Kubernetes"
-            description="Clusters, nodes, workloads, pods, and Kubernetes health."
-          />
-        ),
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/infrastructure/KubernetesPage"
+            )
+          ).default,
+        }),
       },
 
       {
         path: ROUTES.infrastructure.linux,
-        element: (
-          <RoutePlaceholder
-            title="Linux"
-            description="Linux hosts, services, processes, storage, and networking."
-          />
-        ),
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/infrastructure/LinuxPage"
+            )
+          ).default,
+        }),
       },
 
       {
         path: ROUTES.infrastructure.cloud,
-        element: (
-          <RoutePlaceholder
-            title="Cloud"
-            description="Cloud infrastructure resources and services."
-          />
-        ),
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/infrastructure/CloudPage"
+            )
+          ).default,
+        }),
       },
 
       {
         path: ROUTES.infrastructure.storage,
-        element: (
-          <RoutePlaceholder
-            title="Storage"
-            description="Storage capacity, performance, and health."
-          />
-        ),
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/infrastructure/StoragePage"
+            )
+          ).default,
+        }),
       },
 
       {
         path: ROUTES.infrastructure.databases,
-        element: (
-          <RoutePlaceholder
-            title="Databases"
-            description="Database resources and operational health."
-          />
-        ),
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/infrastructure/DatabasesPage"
+            )
+          ).default,
+        }),
       },
 
       {
         path: ROUTES.infrastructure.accelerators,
-        element: (
-          <RoutePlaceholder
-            title="Accelerators"
-            description="CPU, GPU, CUDA, ROCm, and accelerator telemetry."
-          />
-        ),
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/infrastructure/AcceleratorsPage"
+            )
+          ).default,
+        }),
       },
 
       /* -----------------------------------------------------
@@ -272,42 +335,22 @@ export const router = createBrowserRouter([
 
       {
         path: ROUTES.observability.metrics,
-        element: (
-          <RoutePlaceholder
-            title="Metrics"
-            description="Real-time and historical infrastructure telemetry."
-          />
-        ),
+        element: <MetricsPage />,
       },
 
       {
         path: ROUTES.observability.logs,
-        element: (
-          <RoutePlaceholder
-            title="Logs"
-            description="Search and investigate operational logs."
-          />
-        ),
+        element: <LogsPage />,
       },
 
       {
         path: ROUTES.observability.events,
-        element: (
-          <RoutePlaceholder
-            title="Events"
-            description="Infrastructure and system event activity."
-          />
-        ),
+        element: <EventsPage />,
       },
 
       {
         path: ROUTES.observability.traces,
-        element: (
-          <RoutePlaceholder
-            title="Traces"
-            description="Distributed execution and service trace investigation."
-          />
-        ),
+        element: <TracesPage />,
       },
 
       /* -----------------------------------------------------
@@ -326,12 +369,7 @@ export const router = createBrowserRouter([
 
       {
         path: ROUTES.intelligence.anomalies,
-        element: (
-          <RoutePlaceholder
-            title="Anomalies"
-            description="Detected abnormal infrastructure behavior."
-          />
-        ),
+        element: <AnomaliesPage />,
       },
 
       {
@@ -346,42 +384,22 @@ export const router = createBrowserRouter([
 
       {
         path: ROUTES.intelligence.correlations,
-        element: (
-          <RoutePlaceholder
-            title="Correlations"
-            description="Relationships between metrics, events, anomalies, and resources."
-          />
-        ),
+        element: <CorrelationsPage />,
       },
 
       {
         path: ROUTES.intelligence.predictions,
-        element: (
-          <RoutePlaceholder
-            title="Predictions"
-            description="Model-generated infrastructure predictions."
-          />
-        ),
+        element: <PredictionsPage />,
       },
 
       {
         path: ROUTES.intelligence.forecasting,
-        element: (
-          <RoutePlaceholder
-            title="Forecasting"
-            description="Capacity and resource trend forecasting."
-          />
-        ),
+        element: <ForecastingPage />,
       },
 
       {
         path: ROUTES.intelligence.rootCause,
-        element: (
-          <RoutePlaceholder
-            title="Root Cause"
-            description="Evidence-based infrastructure cause analysis."
-          />
-        ),
+        element: <RootCausePage />,
       },
 
       /* -----------------------------------------------------
@@ -390,22 +408,22 @@ export const router = createBrowserRouter([
 
       {
         path: ROUTES.incidents.root,
-        element: (
-          <RoutePlaceholder
-            title="Incidents"
-            description="Operational incidents requiring investigation."
-          />
-        ),
+        element: <IncidentsPage />,
+      },
+
+      {
+        path: ROUTES.incidents.active,
+        element: <IncidentsPage initialState="active" />,
+      },
+
+      {
+        path: ROUTES.incidents.resolved,
+        element: <IncidentsPage initialState="resolved" />,
       },
 
       {
         path: ROUTE_PATTERNS.incident,
-        element: (
-          <RoutePlaceholder
-            title="Incident Workspace"
-            description="Incident timeline, evidence, impact, and remediation."
-          />
-        ),
+        element: <IncidentDetailPage />,
       },
 
       /* -----------------------------------------------------
@@ -414,52 +432,27 @@ export const router = createBrowserRouter([
 
       {
         path: ROUTES.remediation.root,
-        element: (
-          <Navigate
-            to={ROUTES.remediation.recommendations}
-            replace
-          />
-        ),
+        element: <RemediationPage />,
       },
 
       {
         path: ROUTES.remediation.recommendations,
-        element: (
-          <RoutePlaceholder
-            title="Recommendations"
-            description="Proposed corrective actions and operational guidance."
-          />
-        ),
+        element: <RecommendationsPage />,
       },
 
       {
         path: ROUTES.remediation.approvals,
-        element: (
-          <RoutePlaceholder
-            title="Approvals"
-            description="Remediation actions awaiting authorization."
-          />
-        ),
+        element: <ApprovalsPage />,
       },
 
       {
         path: ROUTES.remediation.executions,
-        element: (
-          <RoutePlaceholder
-            title="Executions"
-            description="Active and completed remediation executions."
-          />
-        ),
+        element: <ExecutionsPage />,
       },
 
       {
         path: ROUTES.remediation.history,
-        element: (
-          <RoutePlaceholder
-            title="Remediation History"
-            description="Historical remediation activity and outcomes."
-          />
-        ),
+        element: <RemediationHistoryPage />,
       },
 
       /* -----------------------------------------------------
@@ -468,12 +461,27 @@ export const router = createBrowserRouter([
 
       {
         path: ROUTES.automation.root,
-        element: (
-          <RoutePlaceholder
-            title="Automation"
-            description="Operational automation rules and execution policies."
-          />
-        ),
+        element: <AutomationPage />,
+      },
+
+      {
+        path: ROUTES.automation.policies,
+        element: <AutomationPoliciesPage />,
+      },
+
+      {
+        path: ROUTES.automation.actions,
+        element: <AutomationActionsPage />,
+      },
+
+      {
+        path: ROUTES.automation.runs,
+        element: <AutomationRunsPage />,
+      },
+
+      {
+        path: ROUTES.automation.safety,
+        element: <AutomationSafetyPage />,
       },
 
       /* -----------------------------------------------------
@@ -482,22 +490,79 @@ export const router = createBrowserRouter([
 
       {
         path: ROUTES.models.root,
-        element: (
-          <RoutePlaceholder
-            title="Models"
-            description="AI and machine learning model operations."
-          />
-        ),
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/models/ModelsPage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.models.registry,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/models/ModelRegistryPage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.models.deployments,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/models/ModelDeploymentsPage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.models.evaluation,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/models/ModelEvaluationPage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.models.inference,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/models/ModelInferencePage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.models.governance,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/models/ModelGovernancePage"
+            )
+          ).default,
+        }),
       },
 
       {
         path: ROUTE_PATTERNS.model,
-        element: (
-          <RoutePlaceholder
-            title="Model Details"
-            description="Model versions, status, performance, and deployment information."
-          />
-        ),
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/models/ModelsPage"
+            )
+          ).default,
+        }),
       },
 
       /* -----------------------------------------------------
@@ -506,12 +571,68 @@ export const router = createBrowserRouter([
 
       {
         path: ROUTES.security.root,
-        element: (
-          <RoutePlaceholder
-            title="Security"
-            description="Authorization, policy, and console security status."
-          />
-        ),
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/security/SecurityPage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.security.findings,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/security/SecurityFindingsPage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.security.vulnerabilities,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/security/SecurityVulnerabilitiesPage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.security.identity,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/security/SecurityIdentityPage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.security.secrets,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/security/SecuritySecretsPage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.security.policies,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/security/SecurityPoliciesPage"
+            )
+          ).default,
+        }),
       },
 
       /* -----------------------------------------------------
@@ -520,12 +641,32 @@ export const router = createBrowserRouter([
 
       {
         path: ROUTES.sources.root,
-        element: (
-          <RoutePlaceholder
-            title="Data Sources"
-            description="Collectors, integrations, and telemetry sources."
-          />
-        ),
+        element: <DataSourcesPage />,
+      },
+
+      {
+        path: ROUTES.sources.cloud,
+        element: <CloudSourcesPage />,
+      },
+
+      {
+        path: ROUTES.sources.kubernetes,
+        element: <KubernetesSourcesPage />,
+      },
+
+      {
+        path: ROUTES.sources.observability,
+        element: <ObservabilitySourcesPage />,
+      },
+
+      {
+        path: ROUTES.sources.databases,
+        element: <DatabaseSourcesPage />,
+      },
+
+      {
+        path: ROUTES.sources.integrations,
+        element: <IntegrationsSourcesPage />,
       },
 
       {
@@ -544,12 +685,68 @@ export const router = createBrowserRouter([
 
       {
         path: ROUTES.audit.root,
-        element: (
-          <RoutePlaceholder
-            title="Audit"
-            description="Operational and administrative audit history."
-          />
-        ),
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/audit/AuditPage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.audit.events,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/audit/AuditEventsPage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.audit.access,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/audit/AuditAccessPage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.audit.decisions,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/audit/AuditDecisionsPage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.audit.exports,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/audit/AuditExportsPage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.audit.retention,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/audit/AuditRetentionPage"
+            )
+          ).default,
+        }),
       },
 
       /* -----------------------------------------------------
@@ -558,12 +755,79 @@ export const router = createBrowserRouter([
 
       {
         path: ROUTES.settings.root,
-        element: (
-          <RoutePlaceholder
-            title="Settings"
-            description="OSHA Console configuration and preferences."
-          />
-        ),
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/settings/SettingsPage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.settings.organization,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/settings/SettingsOrganizationPage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.settings.integrations,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/settings/SettingsIntegrationsPage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.settings.notifications,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/settings/SettingsNotificationsPage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.settings.data,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/settings/SettingsDataPage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.settings.api,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/settings/SettingsApiPage"
+            )
+          ).default,
+        }),
+      },
+
+      {
+        path: ROUTES.settings.advanced,
+        lazy: async () => ({
+          Component: (
+            await import(
+              "@/pages/settings/SettingsAdvancedPage"
+            )
+          ).default,
+        }),
       },
 
       /* -----------------------------------------------------

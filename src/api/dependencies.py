@@ -690,9 +690,14 @@ def _register_default_api_services(
     dependencies: APIDependencies,
 ) -> None:
     from src.api.persistence import (
+        SQLAlchemyAutomationRuleRepository,
         SQLAlchemyDecisionRepository,
         SQLAlchemyIncidentRepository,
         SQLAlchemyRemediationRepository,
+    )
+    from src.api.services.automation import (
+        AUTOMATION_SERVICE_NAME,
+        AutomationRuleService,
     )
     from src.api.services.accelerators import (
         register_accelerator_service,
@@ -702,6 +707,9 @@ def _register_default_api_services(
     )
     from src.api.services.incidents import (
         register_incident_service,
+    )
+    from src.api.services.kubernetes_topology import (
+        register_kubernetes_topology_service,
     )
     from src.api.services.inference import (
         register_inference_service,
@@ -728,6 +736,7 @@ def _register_default_api_services(
         dependencies,
         repository=SQLAlchemyIncidentRepository(),
     )
+    register_kubernetes_topology_service(dependencies)
     register_decision_service(
         dependencies,
         repository=SQLAlchemyDecisionRepository(),
@@ -735,6 +744,10 @@ def _register_default_api_services(
     register_remediation_service(
         dependencies,
         repository=SQLAlchemyRemediationRepository(),
+    )
+    dependencies.register_service(
+        AUTOMATION_SERVICE_NAME,
+        AutomationRuleService(SQLAlchemyAutomationRuleRepository()),
     )
 
 

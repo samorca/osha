@@ -173,7 +173,8 @@ def security_context(
     request_id: str | None = None,
     correlation_id: str | None = None,
     privileged: bool = False,
-) -> Iterator"""
+) -> Iterator[DatabaseSecurityContext]:
+    """
     Establish a scoped OSHA database security context.
 
     Example:

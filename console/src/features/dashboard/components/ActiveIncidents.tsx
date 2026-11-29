@@ -63,6 +63,10 @@ export interface DashboardIncident {
 export interface ActiveIncidentsProps {
   incidents?: DashboardIncident[];
 
+  totalCount?: number;
+
+  error?: string;
+
   loading?: boolean;
 
   maxItems?: number;
@@ -233,6 +237,8 @@ function IncidentSkeleton() {
 
 export function ActiveIncidents({
   incidents = [],
+  totalCount = incidents.length,
+  error,
   loading = false,
   maxItems = 5,
   className,
@@ -297,6 +303,13 @@ export function ActiveIncidents({
               />
             ))}
           </div>
+        ) : error ? (
+          <EmptyState
+            title="Incident data unavailable"
+            description={error}
+            icon={<Siren size={24} />}
+            compact
+          />
         ) : visibleIncidents.length > 0 ? (
           <div className="active-incidents__list">
             {visibleIncidents.map(
@@ -311,7 +324,7 @@ export function ActiveIncidents({
         ) : (
           <EmptyState
             title="No active incidents"
-            description="Active incident records will appear here when incident data is available."
+            description="The incidents API currently reports no open, investigating, or mitigated incidents."
             icon={
               <Siren
                 size={24}
@@ -323,10 +336,10 @@ export function ActiveIncidents({
       </CardContent>
 
       {!loading &&
-        incidents.length > visibleIncidents.length && (
+        totalCount > visibleIncidents.length && (
           <div className="active-incidents__more">
             +{
-              incidents.length -
+              totalCount -
               visibleIncidents.length
             } more active incidents
           </div>

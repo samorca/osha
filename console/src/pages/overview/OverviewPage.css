@@ -1,42 +1,465 @@
 /* =========================================================
    OSHA Console
-   Overview Page
+   Production Operations Overview
    ========================================================= */
+
+.overview-page {
+  width: 100%;
+  min-width: 0;
+}
 
 
 /* ---------------------------------------------------------
-   Intelligence Grid
+   Header Status
    --------------------------------------------------------- */
 
-.overview-intelligence-grid {
+.overview-page__header-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2);
+}
+
+
+.overview-page__header-status > span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* ---------------------------------------------------------
+   Shared Header Link
+   --------------------------------------------------------- */
+
+.overview-page__header-link {
+  display: inline-flex;
+  align-items: center;
+
+  gap:
+    var(--space-1);
+
+  color:
+    var(--color-brand-300);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+.overview-page__header-link:hover {
+  color:
+    var(--color-brand-200);
+}
+
+
+/* =========================================================
+   Resource Summary
+   ========================================================= */
+
+.overview-page
+.resource-summary__header {
+  display: none;
+}
+
+
+.overview-page
+.resource-summary__grid {
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+}
+
+
+.overview-page
+.resource-summary__card {
+  border-color:
+    var(--color-border);
+}
+
+
+.overview-page
+.resource-summary__card
+.ui-card__header {
+  padding-bottom:
+    var(--space-2);
+}
+
+
+.overview-page
+.resource-summary__card
+.ui-card__content {
+  min-height: 8rem;
+
+  padding-top:
+    var(--space-2);
+}
+
+
+/* ---------------------------------------------------------
+   Resource Gauge Presentation
+   --------------------------------------------------------- */
+
+.overview-page
+.resource-summary__card
+.gauge-chart {
+  width: 100%;
+}
+
+
+.overview-page
+.resource-summary__card
+.gauge-chart__visual {
+  margin:
+    0
+    auto;
+}
+
+
+.overview-page
+.resource-summary__card
+.gauge-chart__value {
+  font-size:
+    var(--font-size-xl);
+}
+
+
+/* =========================================================
+   Resource Status
+   ========================================================= */
+
+.overview-page__resource-status {
+  min-height: 22rem;
+}
+
+
+.overview-page__resource-status
+.ui-card__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 17rem;
+}
+
+
+/* =========================================================
+   Operational Summary
+   ========================================================= */
+
+.overview-page__operational-summary {
   display: grid;
 
   grid-template-columns:
-    repeat(3, minmax(0, 1fr));
+    repeat(2, minmax(0, 1fr));
+
+  align-content: stretch;
 
   gap:
     var(--space-3);
 }
 
 
-.overview-intelligence-grid
+.overview-page__operational-summary
 .dashboard-status-card {
-  min-height: 9rem;
+  min-height: 10.5rem;
 }
 
 
-.overview-intelligence-grid
-.ui-card__header-icon {
-  display: none;
+/* =========================================================
+   Intelligence Signals
+   ========================================================= */
+
+.overview-page__signal-card {
+  min-height: 13rem;
 }
 
 
-/* ---------------------------------------------------------
+.overview-page__signal-value {
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-3xl);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+
+  line-height:
+    var(--line-height-tight);
+
+  letter-spacing:
+    -0.035em;
+}
+
+
+.overview-page__signal-label {
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.overview-page__signal-link {
+  display: inline-flex;
+  align-items: center;
+
+  gap:
+    var(--space-1);
+
+  margin-top:
+    var(--space-4);
+
+  color:
+    var(--color-brand-300);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+.overview-page__signal-link:hover {
+  color:
+    var(--color-brand-200);
+}
+
+
+/* =========================================================
+   Remediation
+   ========================================================= */
+
+.overview-page__remediation {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+}
+
+
+.overview-page__remediation-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap:
+    var(--space-3);
+
+  min-height: 2.65rem;
+
+  padding:
+    var(--space-2)
+    0;
+
+  border-bottom:
+    1px solid
+    var(--color-border-subtle);
+}
+
+
+.overview-page__remediation-item:first-child {
+  padding-top: 0;
+}
+
+
+.overview-page__remediation-item:last-child {
+  padding-bottom: 0;
+
+  border-bottom: 0;
+}
+
+
+.overview-page__remediation-item span {
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.overview-page__remediation-item strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+/* =========================================================
+   Platform State
+   ========================================================= */
+
+.overview-page__platform-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(6, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.overview-page__platform-item {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 5.5rem;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+
+  box-shadow:
+    var(--shadow-xs);
+}
+
+
+.overview-page__platform-item > span {
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.overview-page__platform-item > strong {
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-lg);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+.overview-page__platform-item
+.ui-status-badge {
+  width: fit-content;
+
+  margin-top:
+    var(--space-2);
+}
+
+
+.overview-page__platform-icon {
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-muted);
+}
+
+
+/* =========================================================
+   Empty States Within Operational Cards
+   ========================================================= */
+
+.overview-page
+.ui-card
+.ui-empty-state--compact {
+  padding:
+    var(--space-5)
+    var(--space-3);
+}
+
+
+/* =========================================================
    Responsive
-   --------------------------------------------------------- */
+   ========================================================= */
 
 @media (max-width: 1200px) {
-  .overview-intelligence-grid {
+  .overview-page
+  .resource-summary__grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .overview-page__platform-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 900px) {
+  .overview-page__operational-summary {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+
+@media (max-width: 650px) {
+  .overview-page
+  .resource-summary__grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .overview-page__platform-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .overview-page__resource-status {
+    min-height: 0;
+  }
+}
+
+
+@media (max-width: 430px) {
+  .overview-page__platform-grid {
     grid-template-columns:
       minmax(0, 1fr);
   }

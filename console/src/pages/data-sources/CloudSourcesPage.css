@@ -1,0 +1,760 @@
+.cloud-sources-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.cloud-sources-page__header-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2);
+}
+
+
+.cloud-sources-page__header-status > span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* =========================================================
+   Scope
+   ========================================================= */
+
+.cloud-sources-page__scope {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(9rem, 0.5fr)
+    )
+    minmax(10rem, auto);
+
+  align-items: flex-end;
+
+  gap:
+    var(--space-3);
+
+  width: 100%;
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.cloud-sources-page__scope
+.ui-select {
+  width: 100%;
+}
+
+
+.cloud-sources-page__scope-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.cloud-sources-page__scope-count svg {
+  color:
+    var(--color-brand-400);
+}
+
+
+.cloud-sources-page__scope-count strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Shared Statistics
+   ========================================================= */
+
+.cloud-sources-page__providers,
+.cloud-sources-page__regions {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.cloud-sources-page__providers > div,
+.cloud-sources-page__regions > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.cloud-sources-page__providers span,
+.cloud-sources-page__regions span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.cloud-sources-page__providers strong,
+.cloud-sources-page__regions strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Resources / Permissions
+   ========================================================= */
+
+.cloud-sources-page__resources {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.cloud-sources-page__permissions,
+.cloud-sources-page__inventory,
+.cloud-sources-page__collection,
+.cloud-sources-page__connection {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.cloud-sources-page__resources > div,
+.cloud-sources-page__permissions > div,
+.cloud-sources-page__inventory > div,
+.cloud-sources-page__collection > div,
+.cloud-sources-page__connection > div {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1)
+    var(--space-2);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.cloud-sources-page__resources svg,
+.cloud-sources-page__permissions svg,
+.cloud-sources-page__inventory svg,
+.cloud-sources-page__collection svg,
+.cloud-sources-page__connection svg {
+  grid-row:
+    1 / 3;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+.cloud-sources-page__resources span,
+.cloud-sources-page__permissions span,
+.cloud-sources-page__inventory span,
+.cloud-sources-page__collection span,
+.cloud-sources-page__connection span {
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.cloud-sources-page__resources strong,
+.cloud-sources-page__permissions strong,
+.cloud-sources-page__inventory strong,
+.cloud-sources-page__collection strong,
+.cloud-sources-page__connection strong {
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Detail
+   ========================================================= */
+
+.cloud-sources-page__detail {
+  width: 100%;
+  min-width: 0;
+}
+
+
+.cloud-sources-page__detail-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-5);
+}
+
+
+.cloud-sources-page__detail-summary > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.cloud-sources-page__detail-summary span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.cloud-sources-page__detail-summary strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Account
+   ========================================================= */
+
+.cloud-sources-page__account {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.cloud-sources-page__account-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.75rem;
+  height: 2.75rem;
+
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.08);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.cloud-sources-page__account span,
+.cloud-sources-page__account strong,
+.cloud-sources-page__account small {
+  display: block;
+}
+
+
+.cloud-sources-page__account span {
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.cloud-sources-page__account strong {
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.cloud-sources-page__account small {
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+}
+
+
+/* =========================================================
+   Regions
+   ========================================================= */
+
+.cloud-sources-page__region-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.cloud-sources-page__region-summary > div {
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.cloud-sources-page__region-summary span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.cloud-sources-page__region-summary strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+}
+
+
+.cloud-sources-page__region-list {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-3);
+}
+
+
+.cloud-sources-page__region-list span {
+  display: inline-flex;
+  align-items: center;
+
+  gap:
+    var(--space-1);
+
+  padding:
+    0.2rem
+    0.5rem;
+
+  color:
+    var(--color-text-secondary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-sm);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.cloud-sources-page__region-list svg {
+  color:
+    var(--color-brand-400);
+}
+
+
+.cloud-sources-page__unknown {
+  display: block;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+/* =========================================================
+   Error / Security
+   ========================================================= */
+
+.cloud-sources-page__error,
+.cloud-sources-page__security {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.cloud-sources-page__error {
+  background:
+    var(--color-critical-soft);
+
+  border:
+    1px solid
+    var(--color-critical-border);
+}
+
+
+.cloud-sources-page__security {
+  background:
+    var(--color-warning-soft);
+
+  border:
+    1px solid
+    var(--color-warning-border);
+}
+
+
+.cloud-sources-page__error > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-critical);
+}
+
+
+.cloud-sources-page__security > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-warning);
+}
+
+
+.cloud-sources-page__error strong,
+.cloud-sources-page__security strong {
+  display: block;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.cloud-sources-page__error span,
+.cloud-sources-page__security span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1200px) {
+  .cloud-sources-page__scope {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .cloud-sources-page__resources {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 850px) {
+  .cloud-sources-page__scope {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 550px) {
+  .cloud-sources-page__scope,
+  .cloud-sources-page__providers,
+  .cloud-sources-page__regions,
+  .cloud-sources-page__resources,
+  .cloud-sources-page__permissions,
+  .cloud-sources-page__inventory,
+  .cloud-sources-page__collection,
+  .cloud-sources-page__connection,
+  .cloud-sources-page__detail-summary,
+  .cloud-sources-page__region-summary {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .cloud-sources-page__scope {
+    padding:
+      var(--space-3);
+  }
+
+  .cloud-sources-page__account {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr);
+  }
+
+  .cloud-sources-page__account
+  .ui-status-badge {
+    grid-column: 2;
+  }
+}

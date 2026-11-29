@@ -1,0 +1,180 @@
+/* =========================================================
+   OSHA Console
+   Observability Navigation
+   ========================================================= */
+
+.observability-navigation {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+
+  gap:
+    var(--space-1);
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-1);
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+
+  scrollbar-width: none;
+}
+
+
+.observability-navigation::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* ---------------------------------------------------------
+   Link
+   --------------------------------------------------------- */
+
+.observability-navigation__link {
+  display: inline-flex;
+  align-items: center;
+
+  flex: 0 0 auto;
+
+  min-height: 2rem;
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    transparent;
+
+  border:
+    1px solid
+    transparent;
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-medium);
+
+  white-space:
+    nowrap;
+
+  transition:
+    color
+      var(--duration-fast)
+      var(--ease-standard),
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.observability-navigation__link:hover {
+  color:
+    var(--color-text-primary);
+
+  background:
+    var(--color-surface-hover);
+}
+
+
+/* ---------------------------------------------------------
+   Active
+   --------------------------------------------------------- */
+
+.observability-navigation__link--active {
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.09);
+
+  border-color:
+    rgba(6, 182, 212, 0.14);
+}
+
+
+.observability-navigation__link--active
+svg {
+  color:
+    var(--color-brand-400);
+}
+
+
+/* ---------------------------------------------------------
+   Pending
+   --------------------------------------------------------- */
+
+.observability-navigation__link--pending {
+  opacity: 0.6;
+}
+
+
+/* ---------------------------------------------------------
+   Compact
+   --------------------------------------------------------- */
+
+.observability-navigation--compact {
+  margin-bottom:
+    var(--space-3);
+}
+
+
+.observability-navigation--compact
+.observability-navigation__link {
+  min-height: 1.8rem;
+
+  padding:
+    0
+    var(--space-2);
+}
+
+
+/* ---------------------------------------------------------
+   Mobile
+   --------------------------------------------------------- */
+
+@media (max-width: 500px) {
+  .observability-navigation__link {
+    padding:
+      0
+      var(--space-3);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Reduced Motion
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .observability-navigation__link {
+    transition: none;
+  }
+}

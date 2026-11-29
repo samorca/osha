@@ -16,6 +16,7 @@ from src.api.services.inference import (
     InferenceService,
 )
 from src.api.persistence import (
+    SQLAlchemyAutomationRuleRepository,
     SQLAlchemyDecisionRepository,
     SQLAlchemyIncidentRepository,
     SQLAlchemyRemediationRepository,
@@ -29,11 +30,13 @@ def test_create_api_dependencies_registers_route_services() -> None:
 
     assert set(dependencies.services) == {
         "accelerators",
+        "automation",
         "capacity_forecasting",
         "decisions",
         "frameworks",
         "incidents",
         "inference",
+        "kubernetes_topology",
         "models",
         "remediation",
     }
@@ -50,6 +53,15 @@ def test_create_api_dependencies_registers_route_services() -> None:
         dependencies.services["remediation"].repository,
         SQLAlchemyRemediationRepository,
     )
+    assert isinstance(
+        dependencies.services["automation"].repository,
+        SQLAlchemyAutomationRuleRepository,
+    )
+    assert dependencies.config.features.decision_evaluation_enabled
+    assert dependencies.config.features.remediation_plan_creation_enabled
+    assert dependencies.config.features.remediation_approval_enabled
+    assert dependencies.config.features.remediation_execution_enabled
+    assert not dependencies.config.features.remediation_live_execution_enabled
 
 
 def test_create_api_dependencies_preserves_shared_empty_model_registry() -> None:

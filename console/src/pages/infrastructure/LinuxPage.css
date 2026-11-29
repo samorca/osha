@@ -1,0 +1,208 @@
+/* =========================================================
+   OSHA Console
+   Linux Page
+   ========================================================= */
+
+.linux-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Filters
+   --------------------------------------------------------- */
+
+.linux-page__filters {
+  display: flex;
+  align-items: flex-end;
+
+  width: 100%;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.linux-page__search {
+  flex: 1;
+
+  min-width: 15rem;
+
+  max-width: 32rem;
+}
+
+
+.linux-page__filters
+.ui-select {
+  min-width: 10rem;
+}
+
+
+/* ---------------------------------------------------------
+   Host Count
+   --------------------------------------------------------- */
+
+.linux-page__filter-status {
+  display: inline-flex;
+  align-items: center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  margin-left: auto;
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.linux-page__filter-status svg {
+  color:
+    var(--color-resource-linux);
+}
+
+
+.linux-page__filter-status strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+/* ---------------------------------------------------------
+   Linux Tabs
+   --------------------------------------------------------- */
+
+.linux-page
+.ui-tabs__list {
+  margin-bottom:
+    var(--space-1);
+}
+
+
+.linux-page
+.ui-tabs__trigger--active
+.ui-tabs__icon {
+  color:
+    var(--color-resource-linux);
+}
+
+
+/* ---------------------------------------------------------
+   Linux Empty Workspaces
+   --------------------------------------------------------- */
+
+.linux-page
+.ui-empty-state--bordered {
+  min-height: 18rem;
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .linux-page__filters {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      repeat(2, minmax(9rem, 0.4fr));
+  }
+
+  .linux-page__search {
+    max-width: none;
+  }
+
+  .linux-page__filter-status {
+    grid-column:
+      1 / -1;
+
+    width: fit-content;
+
+    margin-left: 0;
+  }
+}
+
+
+@media (max-width: 700px) {
+  .linux-page__filters {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+  }
+
+  .linux-page__search {
+    grid-column:
+      1 / -1;
+  }
+
+  .linux-page__filters
+  .ui-select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .linux-page__filters {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    padding:
+      var(--space-3);
+  }
+
+  .linux-page__search,
+  .linux-page__filter-status {
+    grid-column:
+      auto;
+  }
+}

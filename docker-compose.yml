@@ -89,6 +89,11 @@ services:
       OSHA_API_GRACEFUL_TIMEOUT: "30"
       OSHA_API_LIMIT_CONCURRENCY: "500"
       OSHA_API_LIMIT_MAX_REQUESTS: "10000"
+      OSHA_KUBERNETES_DISCOVERY_ENABLED: ${OSHA_KUBERNETES_DISCOVERY_ENABLED:-true}
+      OSHA_KUBERNETES_CONFIG_MODE: ${OSHA_KUBERNETES_CONFIG_MODE:-kubeconfig}
+      OSHA_KUBERNETES_TARGET_ID: ${OSHA_KUBERNETES_TARGET_ID:-kubernetes}
+      OSHA_KUBERNETES_COLLECTOR_URL: ${OSHA_KUBERNETES_COLLECTOR_URL:-}
+      OSHA_KUBERNETES_COLLECTOR_TIMEOUT_SECONDS: ${OSHA_KUBERNETES_COLLECTOR_TIMEOUT_SECONDS:-10}
       OSHA_FORWARDED_ALLOW_IPS: "127.0.0.1"
       OSHA_ARTIFACTS_DIR: "/app/artifacts"
       OSHA_CHECKPOINTS_DIR: "/app/checkpoints"
@@ -129,6 +134,36 @@ services:
       - osha-models:/app/models:ro
       - osha-logs:/app/logs
       - osha-data:/app/data
+
+  console:
+    image: osha:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+      network: host
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    user: "10001:10001"
+    working_dir: /app
+    command:
+      - python
+      - /app/scripts/console/serve.py
+    environment:
+      OSHA_CONSOLE_HOST: "0.0.0.0"
+      OSHA_CONSOLE_PORT: "5723"
+      OSHA_API_PROXY_TARGET: "http://api:8088"
+    ports:
+      - "5723:5723"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl --fail --silent --show-error http://127.0.0.1:5723/
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
 
   runtime:
     image: osha:latest
@@ -243,7 +278,7 @@ services:
       resources:
         limits:
           cpus: "2"
-          memory: "2G"
+          memory: "4G"
     command:
       - /bin/bash
       - /app/scripts/runtime/worker.sh

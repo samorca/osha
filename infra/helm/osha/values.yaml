@@ -137,6 +137,9 @@ forecasting:
 api:
   enabled: true
 
+  kubernetesDiscovery:
+    enabled: true
+
   replicaCount: 1
 
   workers: 1
@@ -206,6 +209,80 @@ api:
     timeoutSeconds: 3
 
     failureThreshold: 3
+
+
+# ----------------------------------------------------------------
+# Console
+# ----------------------------------------------------------------
+
+console:
+  enabled: true
+
+  replicaCount: 1
+
+  host: "0.0.0.0"
+
+  port: 5723
+
+  apiProxyTarget: ""
+
+  image:
+    repository: ""
+
+    tag: ""
+
+    pullPolicy: ""
+
+  service:
+    type: ClusterIP
+
+    port: 5723
+
+  ingress:
+    enabled: false
+
+    className: traefik
+
+    host: ""
+
+    path: /
+
+    pathType: Prefix
+
+    annotations: {}
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+
+# ----------------------------------------------------------------
+# Kubernetes inventory collector
+# ----------------------------------------------------------------
+
+kubernetesCollector:
+  enabled: true
+
+  replicaCount: 1
+
+  port: 8090
+
+  targetId: kubernetes
+
+  intervalSeconds: 30
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
 
 
 # ----------------------------------------------------------------
@@ -409,6 +486,14 @@ serviceAccount:
     name: osha-api
 
     automountServiceAccountToken: false
+
+
+  kubernetesCollector:
+    create: true
+
+    name: osha-kubernetes-collector
+
+    automountServiceAccountToken: true
 
 
   runtime:

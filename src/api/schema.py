@@ -437,6 +437,64 @@ class APIResponseMetadata(APIOutputModel):
     )
 
 
+class KubernetesTopologyNodeResponse(APIOutputModel):
+    id: str
+
+    label: str
+
+    resource_type: str
+
+    status: str
+
+    namespace: Optional[str] = None
+
+    subtitle: Optional[str] = None
+
+    metadata: Optional[str] = None
+
+
+class KubernetesTopologyEdgeResponse(APIOutputModel):
+    id: str
+
+    source: str
+
+    target: str
+
+    label: str
+
+    relationship: str
+
+
+class KubernetesTopologySummaryResponse(APIOutputModel):
+    namespaces: int = Field(ge=0)
+
+    nodes: int = Field(ge=0)
+
+    pods: int = Field(ge=0)
+
+    deployments: int = Field(ge=0)
+
+    services: int = Field(ge=0)
+
+    ingresses: int = Field(ge=0)
+
+
+class KubernetesTopologyResponse(APIOutputModel):
+    cluster_name: str
+
+    available_namespaces: List[str] = Field(default_factory=list)
+
+    nodes: List[KubernetesTopologyNodeResponse] = Field(default_factory=list)
+
+    edges: List[KubernetesTopologyEdgeResponse] = Field(default_factory=list)
+
+    summary: KubernetesTopologySummaryResponse
+
+    truncated: bool = False
+
+    metadata: APIResponseMetadata = Field(default_factory=APIResponseMetadata)
+
+
 # ------------------------------------------------------------------
 # Error contracts
 # ------------------------------------------------------------------
@@ -2234,6 +2292,98 @@ class RemediationPlanResponse(APIOutputModel):
 
 
 # ------------------------------------------------------------------
+# Automation rules
+# ------------------------------------------------------------------
+
+
+class AutomationMetricAPI(str, Enum):
+    CPU = "cpu"
+    MEMORY = "memory"
+
+
+class AutomationOperatorAPI(str, Enum):
+    GREATER_THAN = "gt"
+    GREATER_THAN_OR_EQUAL = "gte"
+
+
+class AutomationRuleCreateRequest(APIInputModel):
+    name: str = Field(min_length=1, max_length=MAX_NAME_LENGTH)
+    description: Optional[str] = Field(default=None, max_length=MAX_MESSAGE_LENGTH)
+    device_id: str = Field(min_length=1, max_length=MAX_NAME_LENGTH)
+    metric: AutomationMetricAPI
+    operator: AutomationOperatorAPI
+    threshold: float = Field(ge=0.0, le=100.0, allow_inf_nan=False)
+    incident_id: str = Field(min_length=1, max_length=MAX_NAME_LENGTH)
+    candidate_action: str = Field(min_length=1, max_length=MAX_NAME_LENGTH)
+    target: Dict[str, Any] = Field(default_factory=dict)
+    context: Dict[str, Any] = Field(default_factory=dict)
+    plan_title: str = Field(min_length=1, max_length=MAX_NAME_LENGTH)
+    plan_description: Optional[str] = Field(default=None, max_length=MAX_MESSAGE_LENGTH)
+    risk: RemediationRiskAPI = RemediationRiskAPI.HIGH
+    steps: List[RemediationStepRequest] = Field(min_length=1, max_length=MAX_REMEDIATION_STEP_COUNT)
+    enabled: bool = True
+
+    @model_validator(mode="after")
+    def require_approval_risk(self) -> "AutomationRuleCreateRequest":
+        if self.risk not in {
+            RemediationRiskAPI.HIGH,
+            RemediationRiskAPI.CRITICAL,
+        }:
+            raise ValueError(
+                "automation rules must create high- or critical-risk plans "
+                "so human approval is required"
+            )
+        return self
+
+
+class AutomationRulePatchRequest(APIInputModel):
+    expected_version: int = Field(ge=1)
+    enabled: bool
+
+
+class AutomationRuleResponse(APIOutputModel):
+    rule_id: str
+    version: int = Field(ge=1)
+    name: str
+    description: Optional[str] = None
+    device_id: str
+    metric: AutomationMetricAPI
+    operator: AutomationOperatorAPI
+    threshold: float
+    incident_id: str
+    candidate_action: str
+    target: Dict[str, Any] = Field(default_factory=dict)
+    context: Dict[str, Any] = Field(default_factory=dict)
+    plan_title: str
+    plan_description: Optional[str] = None
+    risk: RemediationRiskAPI
+    steps: List[RemediationStepRequest] = Field(default_factory=list)
+    enabled: bool
+    created_at: datetime
+    updated_at: datetime
+    last_evaluated_at: Optional[datetime] = None
+    last_evaluated_value: Optional[float] = None
+    last_triggered_at: Optional[datetime] = None
+    last_plan_id: Optional[str] = None
+
+
+class AutomationRuleListResponse(APIOutputModel):
+    rules: List[AutomationRuleResponse] = Field(default_factory=list)
+    pagination: PaginationMetadata
+    metadata: APIResponseMetadata = Field(default_factory=APIResponseMetadata)
+
+
+class AutomationEvaluationResponse(APIOutputModel):
+    rule: AutomationRuleResponse
+    triggered: bool
+    value: float
+    sampled_at: datetime
+    plan: Optional[RemediationPlanResponse] = None
+    message: Optional[str] = None
+    metadata: APIResponseMetadata = Field(default_factory=APIResponseMetadata)
+
+
+# ------------------------------------------------------------------
 # Public API
 # ------------------------------------------------------------------
 
@@ -2315,4 +2465,11 @@ __all__ = [
     "RemediationExecutionRequest",
     "RemediationStepResponse",
     "RemediationPlanResponse",
+    "AutomationMetricAPI",
+    "AutomationOperatorAPI",
+    "AutomationRuleCreateRequest",
+    "AutomationRulePatchRequest",
+    "AutomationRuleResponse",
+    "AutomationRuleListResponse",
+    "AutomationEvaluationResponse",
 ]

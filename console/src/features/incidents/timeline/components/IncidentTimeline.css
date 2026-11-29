@@ -1,0 +1,929 @@
+/* =========================================================
+   OSHA Console
+   Incident Timeline
+   ========================================================= */
+
+.incident-timeline {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Controls
+   ========================================================= */
+
+.incident-timeline__controls {
+  display: grid;
+
+  grid-template-columns:
+    minmax(18rem, 1fr)
+    repeat(
+      3,
+      minmax(9rem, auto)
+    )
+    auto;
+
+  align-items: flex-end;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.incident-timeline__search {
+  min-width: 0;
+}
+
+
+.incident-timeline__controls
+.ui-select {
+  width: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   Context
+   --------------------------------------------------------- */
+
+.incident-timeline__context {
+  display: inline-flex;
+  align-items: center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    var(--font-size-xs);
+
+  white-space:
+    nowrap;
+}
+
+
+.incident-timeline__context > svg {
+  color:
+    var(--color-brand-400);
+}
+
+
+.incident-timeline__incident-id {
+  max-width: 8rem;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+}
+
+
+.incident-timeline__context strong {
+  padding-left:
+    var(--space-2);
+
+  color:
+    var(--color-text-primary);
+
+  border-left:
+    1px solid
+    var(--color-border);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+/* =========================================================
+   Surface
+   ========================================================= */
+
+.incident-timeline__surface {
+  width: 100%;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+
+  box-shadow:
+    var(--shadow-xs);
+}
+
+
+/* =========================================================
+   Groups
+   ========================================================= */
+
+.incident-timeline__groups {
+  display: flex;
+  flex-direction: column;
+}
+
+
+.incident-timeline__group {
+  min-width: 0;
+}
+
+
+.incident-timeline__group +
+.incident-timeline__group {
+  border-top:
+    1px solid
+    var(--color-border);
+}
+
+
+/* ---------------------------------------------------------
+   Date Header
+   --------------------------------------------------------- */
+
+.incident-timeline__date {
+  position: sticky;
+
+  top: 0;
+
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-2)
+    var(--space-4);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border-bottom:
+    1px solid
+    var(--color-border-subtle);
+}
+
+
+.incident-timeline__date span {
+  font-size:
+    0.6875rem;
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    0.045em;
+}
+
+
+.incident-timeline__date strong {
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+/* =========================================================
+   Entries
+   ========================================================= */
+
+.incident-timeline__entries {
+  display: flex;
+  flex-direction: column;
+}
+
+
+.incident-timeline__entry {
+  display: grid;
+
+  grid-template-columns:
+    6.5rem
+    2.5rem
+    minmax(0, 1fr)
+    2rem;
+
+  align-items: stretch;
+
+  width: 100%;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    0
+    var(--space-4);
+
+  color:
+    inherit;
+
+  text-align: left;
+
+  background:
+    transparent;
+
+  border: 0;
+
+  border-bottom:
+    1px solid
+    var(--color-border-subtle);
+
+  cursor: pointer;
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.incident-timeline__entry:last-child {
+  border-bottom: 0;
+}
+
+
+.incident-timeline__entry:hover {
+  background:
+    var(--color-surface-hover);
+}
+
+
+.incident-timeline__entry:focus {
+  outline: none;
+}
+
+
+.incident-timeline__entry:focus-visible {
+  position: relative;
+
+  z-index: 1;
+
+  box-shadow:
+    inset
+    0
+    0
+    0
+    var(--focus-ring-width)
+    var(--focus-ring-color);
+}
+
+
+/* =========================================================
+   Time
+   ========================================================= */
+
+.incident-timeline__time {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+
+  min-width: 0;
+
+  padding:
+    var(--space-4)
+    0;
+}
+
+
+.incident-timeline__time strong {
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-medium);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+.incident-timeline__time span {
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+}
+
+
+/* =========================================================
+   Timeline Rail
+   ========================================================= */
+
+.incident-timeline__rail {
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+}
+
+
+.incident-timeline__rail::before {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  left: 50%;
+
+  width: 1px;
+
+  content: "";
+
+  background:
+    var(--color-border-subtle);
+
+  transform:
+    translateX(-50%);
+}
+
+
+.incident-timeline__marker {
+  position: relative;
+
+  z-index: 1;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2rem;
+  height: 2rem;
+
+  margin-top:
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-full);
+
+  box-shadow:
+    0
+    0
+    0
+    3px
+    var(--color-surface);
+}
+
+
+.incident-timeline__marker--info {
+  color:
+    var(--color-info);
+
+  border-color:
+    var(--color-info-border);
+}
+
+
+.incident-timeline__marker--warning {
+  color:
+    var(--color-warning);
+
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.incident-timeline__marker--critical {
+  color:
+    var(--color-critical);
+
+  border-color:
+    var(--color-critical-border);
+}
+
+
+.incident-timeline__marker--success {
+  color:
+    var(--color-success);
+
+  border-color:
+    var(--color-success-border);
+}
+
+
+/* =========================================================
+   Entry Content
+   ========================================================= */
+
+.incident-timeline__content {
+  min-width: 0;
+
+  padding:
+    var(--space-3)
+    0;
+}
+
+
+.incident-timeline__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+}
+
+
+.incident-timeline__title-wrap {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+
+.incident-timeline__type {
+  flex: 0 0 auto;
+
+  padding:
+    0.1rem
+    0.35rem;
+
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.06);
+
+  border:
+    1px solid
+    rgba(6, 182, 212, 0.12);
+
+  border-radius:
+    var(--radius-sm);
+
+  font-size:
+    0.6rem;
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    0.035em;
+}
+
+
+.incident-timeline__title-wrap strong {
+  min-width: 0;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.incident-timeline__description {
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Metadata
+   ========================================================= */
+
+.incident-timeline__metadata {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2)
+    var(--space-3);
+
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+.incident-timeline__metadata span {
+  display: inline-flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1);
+}
+
+
+.incident-timeline__metadata svg {
+  flex: 0 0 auto;
+}
+
+
+.incident-timeline__related-id {
+  max-width: 16rem;
+
+  overflow: hidden;
+
+  font-family:
+    var(--font-family-mono);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Chevron
+   ========================================================= */
+
+.incident-timeline__chevron {
+  align-self: center;
+
+  color:
+    var(--color-text-muted);
+
+  transition:
+    color
+      var(--duration-fast)
+      var(--ease-standard),
+    transform
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.incident-timeline__entry:hover
+.incident-timeline__chevron {
+  color:
+    var(--color-brand-400);
+
+  transform:
+    translateX(2px);
+}
+
+
+/* =========================================================
+   Loading
+   ========================================================= */
+
+.incident-timeline__loading {
+  display: flex;
+  flex-direction: column;
+}
+
+
+.incident-timeline__entry--loading {
+  min-height:
+    5.5rem;
+
+  cursor: default;
+}
+
+
+.incident-timeline__skeleton-time,
+.incident-timeline__skeleton-marker,
+.incident-timeline__skeleton {
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.incident-timeline__skeleton-time {
+  align-self: center;
+
+  width: 4rem;
+  height: 0.7rem;
+}
+
+
+.incident-timeline__skeleton-marker {
+  align-self: center;
+
+  width: 2rem;
+  height: 2rem;
+
+  border-radius:
+    var(--radius-full);
+}
+
+
+.incident-timeline__skeleton-content {
+  display: flex;
+  align-self: center;
+  flex-direction: column;
+
+  width: 100%;
+
+  gap:
+    var(--space-2);
+}
+
+
+.incident-timeline__skeleton--title {
+  width: 42%;
+  height: 0.7rem;
+}
+
+
+.incident-timeline__skeleton--description {
+  width: 72%;
+  height: 0.6rem;
+}
+
+
+.incident-timeline__skeleton--metadata {
+  width: 32%;
+  height: 0.5rem;
+}
+
+
+.incident-timeline__skeleton-time::after,
+.incident-timeline__skeleton-marker::after,
+.incident-timeline__skeleton::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    incident-timeline-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes incident-timeline-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .incident-timeline__controls {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .incident-timeline__search {
+    grid-column:
+      1 / -1;
+  }
+}
+
+
+@media (max-width: 750px) {
+  .incident-timeline__controls {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .incident-timeline__entry {
+    grid-template-columns:
+      4.75rem
+      2.25rem
+      minmax(0, 1fr);
+
+    padding:
+      0
+      var(--space-3);
+  }
+
+  .incident-timeline__chevron {
+    display: none;
+  }
+
+  .incident-timeline__heading {
+    flex-direction: column;
+
+    gap:
+      var(--space-2);
+  }
+}
+
+
+@media (max-width: 520px) {
+  .incident-timeline__controls {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .incident-timeline__search {
+    grid-column:
+      auto;
+  }
+
+  .incident-timeline__entry {
+    grid-template-columns:
+      2.25rem
+      minmax(0, 1fr);
+
+    gap:
+      var(--space-2);
+  }
+
+  .incident-timeline__time {
+    grid-column:
+      1 / -1;
+
+    align-items: center;
+    flex-direction: row;
+
+    gap:
+      var(--space-2);
+
+    padding:
+      var(--space-2)
+      0
+      0;
+  }
+
+  .incident-timeline__rail {
+    grid-column: 1;
+  }
+
+  .incident-timeline__content {
+    grid-column: 2;
+  }
+
+  .incident-timeline__time span {
+    margin-top: 0;
+  }
+
+  .incident-timeline__title-wrap {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .incident-timeline__entry,
+  .incident-timeline__chevron {
+    transition: none;
+  }
+
+  .incident-timeline__entry:hover
+  .incident-timeline__chevron {
+    transform: none;
+  }
+
+  .incident-timeline__skeleton-time::after,
+  .incident-timeline__skeleton-marker::after,
+  .incident-timeline__skeleton::after {
+    animation: none;
+  }
+}

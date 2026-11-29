@@ -4,7 +4,6 @@ import importlib
 import importlib.util
 import inspect
 import pkgutil
-
 from pathlib import Path
 
 import pytest
@@ -12,7 +11,6 @@ import pytest
 import src.database as database_package
 from src.database.config import DatabaseConfig, load_database_config
 from src.database.pipeline import DatabasePipeline
-
 
 # -------------------------------------------------------------------
 # Paths
@@ -48,6 +46,7 @@ def test_database_config_accepts_compose_environment_names(
     monkeypatch.setenv("OSHA_DATABASE_NAME", "osha_test")
     monkeypatch.setenv("OSHA_DATABASE_USERNAME", "osha_test_user")
     monkeypatch.setenv("OSHA_DATABASE_PASSWORD", "test-password")
+    monkeypatch.setenv("OSHA_DATABASE_MIGRATIONS_TARGET_VERSION", "7")
 
     config = load_database_config()
 
@@ -56,6 +55,9 @@ def test_database_config_accepts_compose_environment_names(
     assert config.database == "osha_test"
     assert config.username == "osha_test_user"
     assert config.password == "test-password"
+    assert config.credential is not None
+    assert config.credential.key == "OSHA_DATABASE_PASSWORD"
+    assert config.migrations.target_version == 7
 
 
 # -------------------------------------------------------------------
@@ -1111,7 +1113,9 @@ def test_database_modules_are_not_test_modules() -> None:
 
 def test_telemetry_repository_stores_idempotent_batches() -> None:
     pipeline = DatabasePipeline(config=DatabaseConfig())
-    pipeline.start()
+    startup = pipeline.start()
+    assert startup["health"]["status"] == "healthy"
+    assert pipeline.ready
     repository = pipeline.telemetry_repository()
     repository.ensure_schema()
     record = {

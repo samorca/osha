@@ -1,0 +1,853 @@
+.kubernetes-sources-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.kubernetes-sources-page__header-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2);
+}
+
+
+.kubernetes-sources-page__header-status > span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* =========================================================
+   Scope
+   ========================================================= */
+
+.kubernetes-sources-page__scope {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(9rem, 0.5fr)
+    )
+    minmax(9rem, auto);
+
+  align-items: flex-end;
+
+  gap:
+    var(--space-3);
+
+  width: 100%;
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.kubernetes-sources-page__scope
+.ui-select {
+  width: 100%;
+}
+
+
+.kubernetes-sources-page__scope-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.kubernetes-sources-page__scope-count svg {
+  color:
+    var(--color-brand-400);
+}
+
+
+.kubernetes-sources-page__scope-count strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Provider Distribution
+   ========================================================= */
+
+.kubernetes-sources-page__providers {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.kubernetes-sources-page__providers > div,
+.kubernetes-sources-page__workloads > div,
+.kubernetes-sources-page__detail-telemetry > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.kubernetes-sources-page__providers span,
+.kubernetes-sources-page__workloads span,
+.kubernetes-sources-page__detail-telemetry span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.kubernetes-sources-page__providers strong,
+.kubernetes-sources-page__workloads strong,
+.kubernetes-sources-page__detail-telemetry strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Operational Grids
+   ========================================================= */
+
+.kubernetes-sources-page__inventory-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.kubernetes-sources-page__access,
+.kubernetes-sources-page__telemetry,
+.kubernetes-sources-page__connection,
+.kubernetes-sources-page__inventory,
+.kubernetes-sources-page__collection {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.kubernetes-sources-page__inventory-summary > div,
+.kubernetes-sources-page__access > div,
+.kubernetes-sources-page__connection > div,
+.kubernetes-sources-page__inventory > div,
+.kubernetes-sources-page__collection > div {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1)
+    var(--space-2);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.kubernetes-sources-page__inventory-summary svg,
+.kubernetes-sources-page__access svg,
+.kubernetes-sources-page__connection svg,
+.kubernetes-sources-page__inventory svg,
+.kubernetes-sources-page__collection svg {
+  grid-row:
+    1 / 3;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+.kubernetes-sources-page__inventory-summary span,
+.kubernetes-sources-page__access span,
+.kubernetes-sources-page__connection span,
+.kubernetes-sources-page__inventory span,
+.kubernetes-sources-page__collection span {
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.kubernetes-sources-page__inventory-summary strong,
+.kubernetes-sources-page__access strong,
+.kubernetes-sources-page__connection strong,
+.kubernetes-sources-page__inventory strong,
+.kubernetes-sources-page__collection strong {
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Telemetry Status
+   ========================================================= */
+
+.kubernetes-sources-page__telemetry > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.kubernetes-sources-page__telemetry span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.kubernetes-sources-page__telemetry
+.ui-status-badge {
+  width: fit-content;
+
+  margin-top:
+    var(--space-2);
+}
+
+
+/* =========================================================
+   Detail
+   ========================================================= */
+
+.kubernetes-sources-page__detail {
+  width: 100%;
+  min-width: 0;
+}
+
+
+.kubernetes-sources-page__detail-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-5);
+}
+
+
+.kubernetes-sources-page__detail-summary > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.kubernetes-sources-page__detail-summary span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.kubernetes-sources-page__detail-summary strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Cluster
+   ========================================================= */
+
+.kubernetes-sources-page__cluster {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.kubernetes-sources-page__cluster-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.75rem;
+  height: 2.75rem;
+
+  color:
+    var(--color-info);
+
+  background:
+    var(--color-info-soft);
+
+  border:
+    1px solid
+    var(--color-info-border);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.kubernetes-sources-page__cluster span,
+.kubernetes-sources-page__cluster strong,
+.kubernetes-sources-page__cluster small {
+  display: block;
+}
+
+
+.kubernetes-sources-page__cluster span {
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.kubernetes-sources-page__cluster strong {
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.kubernetes-sources-page__cluster small {
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+}
+
+
+/* =========================================================
+   Endpoint
+   ========================================================= */
+
+.kubernetes-sources-page__endpoint {
+  margin-top:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.kubernetes-sources-page__endpoint span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.kubernetes-sources-page__endpoint strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow-wrap:
+    anywhere;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+/* =========================================================
+   Workloads and Telemetry
+   ========================================================= */
+
+.kubernetes-sources-page__workloads,
+.kubernetes-sources-page__detail-telemetry {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+/* =========================================================
+   Namespaces
+   ========================================================= */
+
+.kubernetes-sources-page__namespace-list {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2);
+}
+
+
+.kubernetes-sources-page__namespace-list span {
+  padding:
+    0.2rem
+    0.5rem;
+
+  color:
+    var(--color-info);
+
+  background:
+    var(--color-info-soft);
+
+  border:
+    1px solid
+    var(--color-info-border);
+
+  border-radius:
+    var(--radius-sm);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.kubernetes-sources-page__namespace-list--excluded span {
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-warning-soft);
+
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.kubernetes-sources-page__subheading {
+  display: block;
+
+  margin-top:
+    var(--space-4);
+
+  margin-bottom:
+    var(--space-2);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.kubernetes-sources-page__unknown {
+  display: block;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+/* =========================================================
+   Error / Security
+   ========================================================= */
+
+.kubernetes-sources-page__error,
+.kubernetes-sources-page__security {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.kubernetes-sources-page__error {
+  background:
+    var(--color-critical-soft);
+
+  border:
+    1px solid
+    var(--color-critical-border);
+}
+
+
+.kubernetes-sources-page__security {
+  background:
+    var(--color-warning-soft);
+
+  border:
+    1px solid
+    var(--color-warning-border);
+}
+
+
+.kubernetes-sources-page__error > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-critical);
+}
+
+
+.kubernetes-sources-page__security > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-warning);
+}
+
+
+.kubernetes-sources-page__error strong,
+.kubernetes-sources-page__security strong {
+  display: block;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.kubernetes-sources-page__error span,
+.kubernetes-sources-page__security span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1200px) {
+  .kubernetes-sources-page__scope {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .kubernetes-sources-page__inventory-summary {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 850px) {
+  .kubernetes-sources-page__scope {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 550px) {
+  .kubernetes-sources-page__scope,
+  .kubernetes-sources-page__providers,
+  .kubernetes-sources-page__inventory-summary,
+  .kubernetes-sources-page__access,
+  .kubernetes-sources-page__telemetry,
+  .kubernetes-sources-page__connection,
+  .kubernetes-sources-page__inventory,
+  .kubernetes-sources-page__collection,
+  .kubernetes-sources-page__workloads,
+  .kubernetes-sources-page__detail-telemetry,
+  .kubernetes-sources-page__detail-summary {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .kubernetes-sources-page__scope {
+    padding:
+      var(--space-3);
+  }
+
+  .kubernetes-sources-page__cluster {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr);
+  }
+
+  .kubernetes-sources-page__cluster
+  .ui-status-badge {
+    grid-column: 2;
+  }
+}

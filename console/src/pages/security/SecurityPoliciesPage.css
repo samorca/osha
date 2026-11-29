@@ -1,0 +1,1231 @@
+/* =========================================================
+   OSHA Console
+   Security Policies Page
+   ========================================================= */
+
+.security-policies-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.security-policies-page__header-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.security-policies-page__header-status > span {
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+}
+
+
+/* =========================================================
+   Coverage
+   ========================================================= */
+
+.security-policies-page__coverage {
+  min-width: 0;
+  padding: var(--space-4);
+
+  background: var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius: var(--radius-lg);
+}
+
+.security-policies-page__coverage-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--space-3);
+}
+
+.security-policies-page__coverage-heading span {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.security-policies-page__coverage-heading strong {
+  color: var(--color-text-primary);
+
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.security-policies-page__coverage-track {
+  width: 100%;
+  height: 0.4rem;
+
+  margin-top: var(--space-3);
+
+  overflow: hidden;
+
+  background: var(--color-surface-tertiary);
+
+  border-radius: var(--radius-full);
+}
+
+.security-policies-page__coverage-value {
+  height: 100%;
+
+  background: var(--color-brand-500);
+
+  border-radius: inherit;
+
+  transition:
+    width
+      var(--duration-normal)
+      var(--ease-standard);
+}
+
+.security-policies-page__coverage-meta {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: var(--space-3);
+
+  margin-top: var(--space-4);
+}
+
+.security-policies-page__coverage-meta > div {
+  min-width: 0;
+
+  padding: var(--space-3);
+
+  background: var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius: var(--radius-md);
+}
+
+.security-policies-page__coverage-meta span {
+  display: block;
+
+  color: var(--color-text-tertiary);
+  font-size: 0.6875rem;
+}
+
+.security-policies-page__coverage-meta strong {
+  display: block;
+
+  margin-top: var(--space-2);
+
+  color: var(--color-text-primary);
+
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Enforcement
+   ========================================================= */
+
+.security-policies-page__enforcement {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: var(--space-3);
+}
+
+.security-policies-page__enforcement > div {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1)
+    var(--space-2);
+
+  padding: var(--space-3);
+
+  background: var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius: var(--radius-md);
+}
+
+.security-policies-page__enforcement svg {
+  grid-row: 1 / 3;
+
+  flex: 0 0 auto;
+
+  color: var(--color-brand-400);
+}
+
+.security-policies-page__enforcement
+> div:nth-child(1)
+svg,
+.security-policies-page__enforcement
+> div:nth-child(5)
+svg {
+  color: var(--color-success);
+}
+
+.security-policies-page__enforcement
+> div:nth-child(2)
+svg,
+.security-policies-page__enforcement
+> div:nth-child(3)
+svg {
+  color: var(--color-warning);
+}
+
+.security-policies-page__enforcement
+> div:nth-child(4)
+svg,
+.security-policies-page__enforcement
+> div:nth-child(6)
+svg {
+  color: var(--color-critical);
+}
+
+.security-policies-page__enforcement span {
+  overflow: hidden;
+
+  color: var(--color-text-tertiary);
+
+  font-size: 0.6875rem;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.security-policies-page__enforcement strong {
+  overflow: hidden;
+
+  color: var(--color-text-primary);
+
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   Control Families
+   ========================================================= */
+
+.security-policies-page__families {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: var(--space-3);
+}
+
+.security-policies-page__families > div {
+  min-width: 0;
+
+  padding: var(--space-3);
+
+  background: var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius: var(--radius-md);
+}
+
+.security-policies-page__families span {
+  display: block;
+
+  overflow: hidden;
+
+  color: var(--color-text-tertiary);
+
+  font-size: 0.6875rem;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.security-policies-page__families strong {
+  display: block;
+
+  margin-top: var(--space-2);
+
+  color: var(--color-text-primary);
+
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Evaluation / Violation Outcomes
+   ========================================================= */
+
+.security-policies-page__outcomes {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: var(--space-3);
+}
+
+.security-policies-page__outcomes > div {
+  min-width: 0;
+
+  padding: var(--space-3);
+
+  background: var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius: var(--radius-md);
+}
+
+.security-policies-page__outcomes span {
+  display: block;
+
+  color: var(--color-text-tertiary);
+
+  font-size: 0.6875rem;
+}
+
+.security-policies-page__outcomes strong {
+  display: block;
+
+  margin-top: var(--space-2);
+
+  overflow: hidden;
+
+  color: var(--color-text-primary);
+
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   Drawer Detail
+   ========================================================= */
+
+.security-policies-page__detail {
+  width: 100%;
+  min-width: 0;
+}
+
+.security-policies-page__detail-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: var(--space-3);
+
+  margin-bottom: var(--space-5);
+}
+
+.security-policies-page__detail-summary > div {
+  min-width: 0;
+
+  padding: var(--space-3);
+
+  background: var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius: var(--radius-md);
+}
+
+.security-policies-page__detail-summary span {
+  display: block;
+
+  color: var(--color-text-tertiary);
+
+  font-size: 0.6875rem;
+}
+
+.security-policies-page__detail-summary strong {
+  display: block;
+
+  margin-top: var(--space-2);
+
+  overflow: hidden;
+
+  color: var(--color-text-primary);
+
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   Policy Identity
+   ========================================================= */
+
+.security-policies-page__identity {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap: var(--space-3);
+
+  padding: var(--space-4);
+
+  background: var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius: var(--radius-lg);
+}
+
+.security-policies-page__identity-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.75rem;
+  height: 2.75rem;
+
+  flex: 0 0 auto;
+
+  color: var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.08);
+
+  border:
+    1px solid
+    rgba(6, 182, 212, 0.16);
+
+  border-radius: var(--radius-md);
+}
+
+.security-policies-page__identity
+> div:nth-child(2) {
+  min-width: 0;
+}
+
+.security-policies-page__identity span,
+.security-policies-page__identity strong,
+.security-policies-page__identity small {
+  display: block;
+}
+
+.security-policies-page__identity span {
+  color: var(--color-text-tertiary);
+
+  font-size: 0.6875rem;
+}
+
+.security-policies-page__identity strong {
+  margin-top: var(--space-1);
+
+  overflow: hidden;
+
+  color: var(--color-text-primary);
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.security-policies-page__identity small {
+  margin-top: var(--space-1);
+
+  overflow: hidden;
+
+  color: var(--color-text-muted);
+
+  font-family: var(--font-family-mono);
+  font-size: 0.625rem;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   Detail Posture
+   ========================================================= */
+
+.security-policies-page__detail-posture,
+.security-policies-page__timing {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: var(--space-3);
+}
+
+.security-policies-page__detail-posture > div,
+.security-policies-page__timing > div {
+  min-width: 0;
+
+  padding: var(--space-3);
+
+  background: var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius: var(--radius-md);
+}
+
+.security-policies-page__detail-posture span,
+.security-policies-page__timing span {
+  display: block;
+
+  color: var(--color-text-tertiary);
+
+  font-size: 0.6875rem;
+}
+
+.security-policies-page__detail-posture strong,
+.security-policies-page__timing strong {
+  display: block;
+
+  margin-top: var(--space-2);
+
+  overflow: hidden;
+
+  color: var(--color-text-primary);
+
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.security-policies-page__detail-posture
+.ui-status-badge {
+  width: fit-content;
+
+  margin-top: var(--space-2);
+}
+
+
+/* =========================================================
+   Policy Coverage in Drawer
+   ========================================================= */
+
+.security-policies-page__policy-coverage {
+  margin-bottom: var(--space-3);
+
+  padding: var(--space-3);
+
+  background: var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius: var(--radius-md);
+}
+
+
+/* =========================================================
+   Targets
+   ========================================================= */
+
+.security-policies-page__targets {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-2);
+}
+
+.security-policies-page__targets > div {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap: var(--space-3);
+
+  padding: var(--space-3);
+
+  background: var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius: var(--radius-md);
+}
+
+.security-policies-page__targets svg {
+  flex: 0 0 auto;
+
+  color: var(--color-success);
+}
+
+.security-policies-page__targets
+> div
+> div {
+  min-width: 0;
+}
+
+.security-policies-page__targets strong,
+.security-policies-page__targets span {
+  display: block;
+}
+
+.security-policies-page__targets strong {
+  overflow: hidden;
+
+  color: var(--color-text-primary);
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.security-policies-page__targets span {
+  margin-top: var(--space-1);
+
+  overflow: hidden;
+
+  color: var(--color-text-muted);
+
+  font-size: 0.625rem;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   Violation / Evaluation / Exception Heroes
+   ========================================================= */
+
+.security-policies-page__violation-hero,
+.security-policies-page__evaluation-hero,
+.security-policies-page__exception-hero {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap: var(--space-3);
+
+  margin-bottom: var(--space-5);
+
+  padding: var(--space-4);
+
+  background: var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius: var(--radius-lg);
+}
+
+.security-policies-page__violation-icon,
+.security-policies-page__evaluation-icon,
+.security-policies-page__exception-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.75rem;
+  height: 2.75rem;
+
+  flex: 0 0 auto;
+
+  border-radius: var(--radius-md);
+}
+
+.security-policies-page__violation-icon {
+  color: var(--color-critical);
+
+  background: var(--color-critical-soft);
+
+  border:
+    1px solid
+    var(--color-critical-border);
+}
+
+.security-policies-page__evaluation-icon {
+  color: var(--color-info);
+
+  background: var(--color-info-soft);
+
+  border:
+    1px solid
+    var(--color-info-border);
+}
+
+.security-policies-page__exception-icon {
+  color: var(--color-warning);
+
+  background: var(--color-warning-soft);
+
+  border:
+    1px solid
+    var(--color-warning-border);
+}
+
+.security-policies-page__violation-hero
+> div:nth-child(2),
+.security-policies-page__evaluation-hero
+> div:nth-child(2),
+.security-policies-page__exception-hero
+> div:nth-child(2) {
+  min-width: 0;
+}
+
+.security-policies-page__violation-hero span,
+.security-policies-page__violation-hero strong,
+.security-policies-page__violation-hero small,
+.security-policies-page__evaluation-hero span,
+.security-policies-page__evaluation-hero strong,
+.security-policies-page__evaluation-hero small,
+.security-policies-page__exception-hero span,
+.security-policies-page__exception-hero strong,
+.security-policies-page__exception-hero small {
+  display: block;
+}
+
+.security-policies-page__violation-hero span,
+.security-policies-page__evaluation-hero span,
+.security-policies-page__exception-hero span {
+  color: var(--color-text-tertiary);
+
+  font-size: 0.6875rem;
+}
+
+.security-policies-page__violation-hero strong,
+.security-policies-page__evaluation-hero strong,
+.security-policies-page__exception-hero strong {
+  margin-top: var(--space-1);
+
+  overflow: hidden;
+
+  color: var(--color-text-primary);
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.security-policies-page__violation-hero small,
+.security-policies-page__evaluation-hero small,
+.security-policies-page__exception-hero small {
+  margin-top: var(--space-1);
+
+  overflow: hidden;
+
+  color: var(--color-text-muted);
+
+  font-family: var(--font-family-mono);
+  font-size: 0.625rem;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   Expected / Observed
+   ========================================================= */
+
+.security-policies-page__comparison {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: var(--space-3);
+}
+
+.security-policies-page__comparison > div {
+  min-width: 0;
+
+  padding: var(--space-3);
+
+  background: var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius: var(--radius-md);
+}
+
+.security-policies-page__comparison span,
+.security-policies-page__comparison code {
+  display: block;
+}
+
+.security-policies-page__comparison span {
+  color: var(--color-text-muted);
+
+  font-size: 0.625rem;
+
+  font-weight: var(--font-weight-semibold);
+
+  text-transform: uppercase;
+}
+
+.security-policies-page__comparison code {
+  margin-top: var(--space-2);
+
+  overflow-wrap: anywhere;
+
+  color: var(--color-text-secondary);
+
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+
+  line-height: var(--line-height-relaxed);
+
+  white-space: normal;
+}
+
+.security-policies-page__comparison
+> div:nth-child(1) {
+  border-color:
+    var(--color-success-border);
+}
+
+.security-policies-page__comparison
+> div:nth-child(2) {
+  border-color:
+    var(--color-critical-border);
+}
+
+
+/* =========================================================
+   Recommendation / Compensating Control
+   ========================================================= */
+
+.security-policies-page__recommendation {
+  display: flex;
+  align-items: flex-start;
+
+  gap: var(--space-3);
+
+  margin-top: var(--space-5);
+
+  padding: var(--space-4);
+
+  background: var(--color-info-soft);
+
+  border:
+    1px solid
+    var(--color-info-border);
+
+  border-radius: var(--radius-lg);
+}
+
+.security-policies-page__recommendation > svg {
+  flex: 0 0 auto;
+
+  color: var(--color-info);
+}
+
+.security-policies-page__recommendation > div {
+  min-width: 0;
+}
+
+.security-policies-page__recommendation strong {
+  display: block;
+
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.security-policies-page__recommendation span {
+  display: block;
+
+  margin-top: var(--space-1);
+
+  overflow-wrap: anywhere;
+
+  color: var(--color-text-tertiary);
+
+  font-size: var(--font-size-xs);
+
+  line-height: var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Evidence
+   ========================================================= */
+
+.security-policies-page__evidence-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-2);
+}
+
+.security-policies-page__evidence-item {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap: var(--space-3);
+
+  padding: var(--space-3);
+
+  background: var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius: var(--radius-md);
+}
+
+.security-policies-page__evidence-item > svg {
+  flex: 0 0 auto;
+
+  color: var(--color-brand-400);
+}
+
+.security-policies-page__evidence-item
+> div {
+  min-width: 0;
+}
+
+.security-policies-page__evidence-item strong,
+.security-policies-page__evidence-item span,
+.security-policies-page__evidence-item small {
+  display: block;
+}
+
+.security-policies-page__evidence-item strong {
+  overflow: hidden;
+
+  color: var(--color-text-primary);
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.security-policies-page__evidence-item span {
+  margin-top: 0.15rem;
+
+  color: var(--color-text-tertiary);
+
+  font-size: 0.6875rem;
+
+  text-transform: capitalize;
+}
+
+.security-policies-page__evidence-item small {
+  margin-top: var(--space-1);
+
+  overflow: hidden;
+
+  color: var(--color-text-muted);
+
+  font-family: var(--font-family-mono);
+  font-size: 0.625rem;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   Unknown
+   ========================================================= */
+
+.security-policies-page__unknown {
+  display: block;
+
+  color: var(--color-text-muted);
+
+  font-size: var(--font-size-xs);
+
+  line-height: var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Enforcement Boundary
+   ========================================================= */
+
+.security-policies-page__notice {
+  display: flex;
+  align-items: flex-start;
+
+  gap: var(--space-3);
+
+  margin-top: var(--space-5);
+
+  padding: var(--space-4);
+
+  background: var(--color-warning-soft);
+
+  border:
+    1px solid
+    var(--color-warning-border);
+
+  border-radius: var(--radius-lg);
+}
+
+.security-policies-page__notice > svg {
+  flex: 0 0 auto;
+
+  color: var(--color-warning);
+}
+
+.security-policies-page__notice > div {
+  min-width: 0;
+}
+
+.security-policies-page__notice strong {
+  display: block;
+
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.security-policies-page__notice span {
+  display: block;
+
+  margin-top: var(--space-1);
+
+  overflow-wrap: anywhere;
+
+  color: var(--color-text-tertiary);
+
+  font-size: var(--font-size-xs);
+
+  line-height: var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Hover
+   ========================================================= */
+
+@media (hover: hover) {
+  .security-policies-page__coverage,
+  .security-policies-page__enforcement > div,
+  .security-policies-page__families > div,
+  .security-policies-page__outcomes > div,
+  .security-policies-page__detail-summary > div,
+  .security-policies-page__detail-posture > div,
+  .security-policies-page__timing > div,
+  .security-policies-page__targets > div,
+  .security-policies-page__comparison > div,
+  .security-policies-page__evidence-item {
+    transition:
+      background-color
+        var(--duration-fast)
+        var(--ease-standard),
+      border-color
+        var(--duration-fast)
+        var(--ease-standard);
+  }
+
+  .security-policies-page__coverage:hover,
+  .security-policies-page__enforcement > div:hover,
+  .security-policies-page__families > div:hover,
+  .security-policies-page__outcomes > div:hover,
+  .security-policies-page__detail-summary > div:hover,
+  .security-policies-page__detail-posture > div:hover,
+  .security-policies-page__timing > div:hover,
+  .security-policies-page__targets > div:hover,
+  .security-policies-page__comparison > div:hover,
+  .security-policies-page__evidence-item:hover {
+    background:
+      var(--color-surface-hover);
+
+    border-color:
+      var(--color-border);
+  }
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1200px) {
+  .security-policies-page__families {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .security-policies-page__enforcement {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 850px) {
+  .security-policies-page__detail-summary {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .security-policies-page__evidence-item {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr);
+  }
+
+  .security-policies-page__evidence-item
+  .ui-status-badge {
+    grid-column:
+      2;
+  }
+}
+
+
+@media (max-width: 550px) {
+  .security-policies-page__coverage-meta,
+  .security-policies-page__enforcement,
+  .security-policies-page__families,
+  .security-policies-page__outcomes,
+  .security-policies-page__detail-summary,
+  .security-policies-page__detail-posture,
+  .security-policies-page__timing,
+  .security-policies-page__comparison {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .security-policies-page__identity,
+  .security-policies-page__violation-hero,
+  .security-policies-page__evaluation-hero,
+  .security-policies-page__exception-hero {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr);
+  }
+
+  .security-policies-page__identity
+  .ui-status-badge,
+  .security-policies-page__violation-hero
+  .ui-status-badge,
+  .security-policies-page__evaluation-hero
+  .ui-status-badge,
+  .security-policies-page__exception-hero
+  .ui-status-badge {
+    grid-column:
+      2;
+  }
+
+  .security-policies-page__coverage-heading {
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+
+    gap:
+      var(--space-1);
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .security-policies-page__coverage,
+  .security-policies-page__enforcement > div,
+  .security-policies-page__families > div,
+  .security-policies-page__outcomes > div,
+  .security-policies-page__detail-summary > div,
+  .security-policies-page__detail-posture > div,
+  .security-policies-page__timing > div,
+  .security-policies-page__targets > div,
+  .security-policies-page__comparison > div,
+  .security-policies-page__evidence-item,
+  .security-policies-page__coverage-value {
+    transition: none;
+  }
+}

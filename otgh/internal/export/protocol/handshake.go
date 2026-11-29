@@ -15,21 +15,21 @@ import (
 type Capability string
 
 const (
-	CapabilityTelemetry             Capability = "telemetry"
-	CapabilityResourceState         Capability = "resource_state"
-	CapabilityResourceRelationships Capability = "resource_relationships"
-	CapabilityTopology              Capability = "topology"
-	CapabilitySecurity              Capability = "security"
-	CapabilityAnomalyDetection      Capability = "anomaly_detection"
-	CapabilityForecasting           Capability = "forecasting"
-	CapabilitySituations            Capability = "situations"
-	CapabilityBlastRadius           Capability = "blast_radius"
-	CapabilityDecisions             Capability = "decisions"
-	CapabilityRemediationResults    Capability = "remediation_results"
-	CapabilityAcknowledgements      Capability = "acknowledgements"
+	CapabilityTelemetry              Capability = "telemetry"
+	CapabilityResourceState          Capability = "resource_state"
+	CapabilityResourceRelationships  Capability = "resource_relationships"
+	CapabilityTopology               Capability = "topology"
+	CapabilitySecurity               Capability = "security"
+	CapabilityAnomalyDetection       Capability = "anomaly_detection"
+	CapabilityForecasting            Capability = "forecasting"
+	CapabilitySituations             Capability = "situations"
+	CapabilityBlastRadius            Capability = "blast_radius"
+	CapabilityDecisions              Capability = "decisions"
+	CapabilityRemediationResults     Capability = "remediation_results"
+	CapabilityAcknowledgements       Capability = "acknowledgements"
 	CapabilityPartialAcknowledgement Capability = "partial_acknowledgement"
-	CapabilitySequencing            Capability = "sequencing"
-	CapabilityBatching              Capability = "batching"
+	CapabilitySequencing             Capability = "sequencing"
+	CapabilityBatching               Capability = "batching"
 )
 
 // Valid reports whether the capability is recognised.
@@ -403,23 +403,23 @@ func (r HandshakeResult) AllowsMessage(
 
 // HandshakePolicy describes the local peer's protocol support and limits.
 type HandshakePolicy struct {
-	NodeID string
+	NodeID string `json:"node_id"`
 
-	Versions     []Version
-	Encodings    []Encoding
-	Compressions []Compression
-	Capabilities []Capability
+	Versions     []Version     `json:"versions"`
+	Encodings    []Encoding    `json:"encodings"`
+	Compressions []Compression `json:"compressions"`
+	Capabilities []Capability  `json:"capabilities"`
 
-	MaxFrameSize   uint64
-	MaxPayloadSize uint64
+	MaxFrameSize   uint64 `json:"max_frame_size"`
+	MaxPayloadSize uint64 `json:"max_payload_size"`
 
-	MaxBatchRecords uint32
+	MaxBatchRecords uint32 `json:"max_batch_records"`
 
 	// RequireCapabilities rejects peers that do not support all listed
 	// capabilities.
-	RequireCapabilities []Capability
+	RequireCapabilities []Capability `json:"require_capabilities"`
 
-	Metadata map[string]string
+	Metadata map[string]string `json:"metadata"`
 }
 
 // Validate verifies local handshake policy.

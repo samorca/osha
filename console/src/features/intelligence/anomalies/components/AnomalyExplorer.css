@@ -1,0 +1,776 @@
+/* =========================================================
+   OSHA Console
+   Anomaly Explorer
+   ========================================================= */
+
+.anomaly-explorer {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Controls
+   ========================================================= */
+
+.anomaly-explorer__controls {
+  display: grid;
+
+  grid-template-columns:
+    minmax(18rem, 1fr)
+    repeat(
+      4,
+      minmax(9rem, auto)
+    )
+    auto;
+
+  align-items: flex-end;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.anomaly-explorer__search {
+  min-width: 0;
+}
+
+
+.anomaly-explorer__controls
+.ui-select {
+  width: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   Result Context
+   --------------------------------------------------------- */
+
+.anomaly-explorer__context {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+/* =========================================================
+   Header and Item Grid
+   ========================================================= */
+
+.anomaly-explorer__header,
+.anomaly-explorer__item {
+  display: grid;
+
+  grid-template-columns:
+    minmax(16rem, 1.45fr)
+    minmax(10rem, 0.9fr)
+    7rem
+    7rem
+    4.5rem
+    6rem
+    10rem
+    2rem;
+
+  align-items: center;
+
+  min-width: 76rem;
+
+  gap:
+    var(--space-3);
+}
+
+
+/* ---------------------------------------------------------
+   Header
+   --------------------------------------------------------- */
+
+.anomaly-explorer__header {
+  padding:
+    var(--space-2)
+    var(--space-3);
+
+  color:
+    var(--color-text-muted);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md)
+    var(--radius-md)
+    0
+    0;
+
+  font-size:
+    0.625rem;
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    0.045em;
+}
+
+
+/* =========================================================
+   List
+   ========================================================= */
+
+.anomaly-explorer__list {
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+
+  background:
+    var(--color-surface);
+
+  border-right:
+    1px solid
+    var(--color-border);
+
+  border-bottom:
+    1px solid
+    var(--color-border);
+
+  border-left:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    0
+    0
+    var(--radius-lg)
+    var(--radius-lg);
+}
+
+
+/* ---------------------------------------------------------
+   Item
+   --------------------------------------------------------- */
+
+.anomaly-explorer__item {
+  width: 100%;
+  min-height: 3.75rem;
+
+  padding:
+    var(--space-3);
+
+  color:
+    inherit;
+
+  text-align: left;
+
+  background:
+    transparent;
+
+  border: 0;
+
+  border-bottom:
+    1px solid
+    var(--color-border-subtle);
+
+  cursor: pointer;
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.anomaly-explorer__item:last-child {
+  border-bottom: 0;
+}
+
+
+.anomaly-explorer__item:hover {
+  background:
+    var(--color-surface-hover);
+}
+
+
+/* =========================================================
+   Detection
+   ========================================================= */
+
+.anomaly-explorer__detection {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+
+.anomaly-explorer__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2rem;
+  height: 2rem;
+
+  flex: 0 0 auto;
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.anomaly-explorer__icon--info,
+.anomaly-explorer__icon--low {
+  color:
+    var(--color-info);
+
+  background:
+    var(--color-info-soft);
+
+  border-color:
+    var(--color-info-border);
+}
+
+
+.anomaly-explorer__icon--medium {
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-warning-soft);
+
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.anomaly-explorer__icon--high,
+.anomaly-explorer__icon--critical {
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+
+  border-color:
+    var(--color-critical-border);
+}
+
+
+.anomaly-explorer__detection-copy {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+
+.anomaly-explorer__title {
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.anomaly-explorer__metric {
+  margin-top:
+    0.15rem;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Resource
+   ========================================================= */
+
+.anomaly-explorer__resource {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+
+  color:
+    var(--color-text-secondary);
+}
+
+
+.anomaly-explorer__resource > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-text-muted);
+}
+
+
+.anomaly-explorer__resource > div {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+
+.anomaly-explorer__resource span {
+  overflow: hidden;
+
+  font-size:
+    var(--font-size-xs);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.anomaly-explorer__resource small {
+  margin-top:
+    0.15rem;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  text-transform:
+    capitalize;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   State
+   ========================================================= */
+
+.anomaly-explorer__state {
+  display: inline-flex;
+  align-items: center;
+
+  width: fit-content;
+
+  padding:
+    0.13rem
+    0.4rem;
+
+  color:
+    var(--color-text-secondary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-sm);
+
+  font-size:
+    0.625rem;
+
+  font-weight:
+    var(--font-weight-medium);
+
+  white-space: nowrap;
+}
+
+
+.anomaly-explorer__state--active {
+  color:
+    var(--color-critical);
+
+  border-color:
+    var(--color-critical-border);
+}
+
+
+.anomaly-explorer__state--investigating {
+  color:
+    var(--color-warning);
+
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.anomaly-explorer__state--acknowledged {
+  color:
+    var(--color-info);
+
+  border-color:
+    var(--color-info-border);
+}
+
+
+.anomaly-explorer__state--resolved {
+  color:
+    var(--color-success);
+
+  border-color:
+    var(--color-success-border);
+}
+
+
+.anomaly-explorer__state--suppressed {
+  color:
+    var(--color-text-muted);
+}
+
+
+/* =========================================================
+   Score and Confidence
+   ========================================================= */
+
+.anomaly-explorer__score,
+.anomaly-explorer__confidence {
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+.anomaly-explorer__score {
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Timestamp
+   ========================================================= */
+
+.anomaly-explorer__timestamp {
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Chevron
+   ========================================================= */
+
+.anomaly-explorer__chevron {
+  color:
+    var(--color-text-muted);
+
+  transition:
+    color
+      var(--duration-fast)
+      var(--ease-standard),
+    transform
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.anomaly-explorer__item:hover
+.anomaly-explorer__chevron {
+  color:
+    var(--color-brand-400);
+
+  transform:
+    translateX(2px);
+}
+
+
+/* =========================================================
+   Loading
+   ========================================================= */
+
+.anomaly-explorer__item--loading {
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    5rem;
+
+  min-width: 0;
+
+  cursor: default;
+}
+
+
+.anomaly-explorer__skeleton-icon {
+  position: relative;
+
+  width: 2rem;
+  height: 2rem;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.anomaly-explorer__skeleton-content {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+
+.anomaly-explorer__skeleton {
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.anomaly-explorer__skeleton--title {
+  width: 45%;
+  height: 0.7rem;
+}
+
+
+.anomaly-explorer__skeleton--description {
+  width: 70%;
+  height: 0.6rem;
+}
+
+
+.anomaly-explorer__skeleton--metadata {
+  width: 30%;
+  height: 0.5rem;
+}
+
+
+.anomaly-explorer__skeleton--score {
+  width: 3rem;
+  height: 0.7rem;
+}
+
+
+.anomaly-explorer__skeleton::after,
+.anomaly-explorer__skeleton-icon::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    anomaly-explorer-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes anomaly-explorer-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1350px) {
+  .anomaly-explorer__controls {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+  }
+
+  .anomaly-explorer__search {
+    grid-column:
+      1 / -1;
+  }
+}
+
+
+@media (max-width: 850px) {
+  .anomaly-explorer__controls {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 500px) {
+  .anomaly-explorer__controls {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .anomaly-explorer__search {
+    grid-column:
+      auto;
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .anomaly-explorer__item,
+  .anomaly-explorer__chevron {
+    transition: none;
+  }
+
+  .anomaly-explorer__item:hover
+  .anomaly-explorer__chevron {
+    transform: none;
+  }
+
+  .anomaly-explorer__skeleton::after,
+  .anomaly-explorer__skeleton-icon::after {
+    animation: none;
+  }
+}

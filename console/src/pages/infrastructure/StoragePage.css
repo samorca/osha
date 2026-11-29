@@ -1,0 +1,183 @@
+/* =========================================================
+   OSHA Console
+   Storage Page
+   ========================================================= */
+
+.storage-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Filters
+   --------------------------------------------------------- */
+
+.storage-page__filters {
+  display: grid;
+
+  grid-template-columns:
+    minmax(16rem, 1fr)
+    repeat(
+      3,
+      minmax(10rem, auto)
+    );
+
+  align-items: flex-end;
+
+  width: 100%;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+/* ---------------------------------------------------------
+   Search
+   --------------------------------------------------------- */
+
+.storage-page__search {
+  min-width: 0;
+}
+
+
+.storage-page__search
+.ui-search {
+  width: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   Selects
+   --------------------------------------------------------- */
+
+.storage-page__filters
+.ui-select {
+  width: 100%;
+
+  min-width: 10rem;
+}
+
+
+/* ---------------------------------------------------------
+   Tabs
+   --------------------------------------------------------- */
+
+.storage-page
+.ui-tabs__list {
+  margin-bottom:
+    var(--space-1);
+}
+
+
+.storage-page
+.ui-tabs__trigger--active
+.ui-tabs__icon {
+  color:
+    var(--color-brand-400);
+}
+
+
+/* ---------------------------------------------------------
+   Empty Workspaces
+   --------------------------------------------------------- */
+
+.storage-page
+.ui-empty-state--bordered {
+  min-height: 18rem;
+}
+
+
+/* ---------------------------------------------------------
+   Forecast
+   --------------------------------------------------------- */
+
+.storage-page__forecast {
+  width: 100%;
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 1150px) {
+  .storage-page__filters {
+    grid-template-columns:
+      repeat(
+        3,
+        minmax(0, 1fr)
+      );
+  }
+
+  .storage-page__search {
+    grid-column:
+      1 / -1;
+  }
+}
+
+
+@media (max-width: 750px) {
+  .storage-page__filters {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+  .storage-page__filters
+  .ui-select {
+    min-width: 0;
+  }
+}
+
+
+@media (max-width: 500px) {
+  .storage-page__filters {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    padding:
+      var(--space-3);
+  }
+
+  .storage-page__search {
+    grid-column:
+      auto;
+  }
+
+  .storage-page__forecast {
+    padding:
+      var(--space-3);
+  }
+}

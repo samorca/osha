@@ -1,0 +1,361 @@
+/* =========================================================
+   OSHA Console
+   Kubernetes Node Table
+   ========================================================= */
+
+.node-table {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Node Identity
+   --------------------------------------------------------- */
+
+.node-table__node {
+  display: inline-flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+
+.node-table__node-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 1.9rem;
+  height: 1.9rem;
+
+  color:
+    var(--color-resource-kubernetes);
+
+  background:
+    rgba(50, 108, 229, 0.08);
+
+  border:
+    1px solid
+    rgba(50, 108, 229, 0.14);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.node-table__node-copy {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+
+.node-table__node-name {
+  max-width: 14rem;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.node-table__node-id {
+  max-width: 14rem;
+
+  margin-top:
+    0.1rem;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* ---------------------------------------------------------
+   Roles
+   --------------------------------------------------------- */
+
+.node-table__roles {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-1);
+
+  max-width: 12rem;
+}
+
+
+.node-table__role {
+  display: inline-flex;
+  align-items: center;
+
+  padding:
+    0.1rem
+    0.35rem;
+
+  color:
+    var(--color-text-secondary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-sm);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+}
+
+
+.node-table__muted {
+  color:
+    var(--color-text-muted);
+}
+
+
+/* ---------------------------------------------------------
+   Metrics
+   --------------------------------------------------------- */
+
+.node-table__metric {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap:
+    var(--space-1);
+
+  min-width: 3.5rem;
+
+  color:
+    var(--color-text-secondary);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+.node-table__metric svg {
+  color:
+    var(--color-text-muted);
+}
+
+
+/* ---------------------------------------------------------
+   Open
+   --------------------------------------------------------- */
+
+.node-table__open-header,
+.node-table__open-cell {
+  width: 2.5rem;
+}
+
+
+.node-table__open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 1.9rem;
+  height: 1.9rem;
+
+  padding: 0;
+
+  color:
+    var(--color-text-muted);
+
+  background:
+    transparent;
+
+  border:
+    1px solid
+    transparent;
+
+  border-radius:
+    var(--radius-sm);
+
+  transition:
+    color
+      var(--duration-fast)
+      var(--ease-standard),
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    transform
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.node-table__open:hover {
+  color:
+    var(--color-resource-kubernetes);
+
+  background:
+    var(--color-surface-hover);
+
+  transform:
+    translateX(2px);
+}
+
+
+/* ---------------------------------------------------------
+   Row
+   --------------------------------------------------------- */
+
+.node-table__row {
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+/* ---------------------------------------------------------
+   Loading Skeleton
+   --------------------------------------------------------- */
+
+.node-table__skeleton {
+  position: relative;
+
+  overflow: hidden;
+
+  height: 0.7rem;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.node-table__skeleton--name {
+  width: 8rem;
+}
+
+
+.node-table__skeleton--cell {
+  width: 4rem;
+}
+
+
+.node-table__skeleton::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    node-table-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes node-table-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Mobile Empty
+   --------------------------------------------------------- */
+
+.node-table__mobile-empty {
+  display: none;
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .node-table
+  .ui-table__container {
+    overflow-x: auto;
+  }
+
+  .node-table
+  .ui-table {
+    min-width: 62rem;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Reduced Motion
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .node-table__open,
+  .node-table__row {
+    transition: none;
+  }
+
+  .node-table__open:hover {
+    transform: none;
+  }
+
+  .node-table__skeleton::after {
+    animation: none;
+  }
+}

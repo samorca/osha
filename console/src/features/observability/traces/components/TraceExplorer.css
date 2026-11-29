@@ -1,0 +1,549 @@
+/* =========================================================
+   OSHA Console
+   Trace Explorer
+   ========================================================= */
+
+.trace-explorer {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Controls
+   --------------------------------------------------------- */
+
+.trace-explorer__controls {
+  display: grid;
+
+  grid-template-columns:
+    minmax(18rem, 1fr)
+    repeat(
+      3,
+      minmax(9rem, auto)
+    )
+    auto;
+
+  align-items: flex-end;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.trace-explorer__search {
+  min-width: 0;
+}
+
+
+.trace-explorer__controls
+.ui-select {
+  width: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   Context
+   --------------------------------------------------------- */
+
+.trace-explorer__context {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+/* ---------------------------------------------------------
+   Header and Row
+   --------------------------------------------------------- */
+
+.trace-explorer__header,
+.trace-explorer__row {
+  display: grid;
+
+  grid-template-columns:
+    10rem
+    10rem
+    minmax(14rem, 1fr)
+    7rem
+    4rem
+    7rem
+    2rem;
+
+  align-items: center;
+
+  min-width: 62rem;
+
+  gap:
+    var(--space-3);
+}
+
+
+/* ---------------------------------------------------------
+   Header
+   --------------------------------------------------------- */
+
+.trace-explorer__header {
+  padding:
+    var(--space-2)
+    var(--space-3);
+
+  color:
+    var(--color-text-muted);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md)
+    var(--radius-md)
+    0
+    0;
+
+  font-size:
+    0.65rem;
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    0.045em;
+}
+
+
+/* ---------------------------------------------------------
+   List
+   --------------------------------------------------------- */
+
+.trace-explorer__list {
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+
+  background:
+    var(--color-surface);
+
+  border-right:
+    1px solid
+    var(--color-border);
+
+  border-bottom:
+    1px solid
+    var(--color-border);
+
+  border-left:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    0
+    0
+    var(--radius-lg)
+    var(--radius-lg);
+}
+
+
+/* ---------------------------------------------------------
+   Row
+   --------------------------------------------------------- */
+
+.trace-explorer__row {
+  width: 100%;
+  min-height: 2.9rem;
+
+  padding:
+    var(--space-2)
+    var(--space-3);
+
+  color:
+    inherit;
+
+  text-align: left;
+
+  background:
+    transparent;
+
+  border: 0;
+
+  border-bottom:
+    1px solid
+    var(--color-border-subtle);
+
+  cursor: pointer;
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.trace-explorer__row:last-child {
+  border-bottom: 0;
+}
+
+
+.trace-explorer__row:hover {
+  background:
+    var(--color-surface-hover);
+}
+
+
+/* ---------------------------------------------------------
+   Timestamp
+   --------------------------------------------------------- */
+
+.trace-explorer__timestamp {
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.65rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* ---------------------------------------------------------
+   Service
+   --------------------------------------------------------- */
+
+.trace-explorer__service {
+  display: inline-flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.trace-explorer__service svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+/* ---------------------------------------------------------
+   Operation
+   --------------------------------------------------------- */
+
+.trace-explorer__operation {
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.7rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* ---------------------------------------------------------
+   Duration
+   --------------------------------------------------------- */
+
+.trace-explorer__duration {
+  display: inline-flex;
+  align-items: center;
+
+  gap:
+    var(--space-1);
+
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.6875rem;
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+.trace-explorer__duration svg {
+  color:
+    var(--color-text-muted);
+}
+
+
+/* ---------------------------------------------------------
+   Spans
+   --------------------------------------------------------- */
+
+.trace-explorer__spans {
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.6875rem;
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+/* ---------------------------------------------------------
+   Chevron
+   --------------------------------------------------------- */
+
+.trace-explorer__chevron {
+  color:
+    var(--color-text-muted);
+
+  transition:
+    color
+      var(--duration-fast)
+      var(--ease-standard),
+    transform
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.trace-explorer__row:hover
+.trace-explorer__chevron {
+  color:
+    var(--color-brand-400);
+
+  transform:
+    translateX(2px);
+}
+
+
+/* ---------------------------------------------------------
+   Loading
+   --------------------------------------------------------- */
+
+.trace-explorer__row--loading {
+  cursor: default;
+}
+
+
+.trace-explorer__skeleton {
+  position: relative;
+
+  overflow: hidden;
+
+  height: 0.65rem;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.trace-explorer__skeleton--time {
+  width: 7rem;
+}
+
+
+.trace-explorer__skeleton--service {
+  width: 6rem;
+}
+
+
+.trace-explorer__skeleton--operation {
+  width: 70%;
+}
+
+
+.trace-explorer__skeleton--duration {
+  width: 4rem;
+}
+
+
+.trace-explorer__skeleton--status {
+  width: 4rem;
+}
+
+
+.trace-explorer__skeleton::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    trace-explorer-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes trace-explorer-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 1150px) {
+  .trace-explorer__controls {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .trace-explorer__search {
+    grid-column:
+      1 / -1;
+  }
+}
+
+
+@media (max-width: 700px) {
+  .trace-explorer__controls {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 500px) {
+  .trace-explorer__controls {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .trace-explorer__search {
+    grid-column:
+      auto;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Reduced Motion
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .trace-explorer__row,
+  .trace-explorer__chevron {
+    transition: none;
+  }
+
+  .trace-explorer__row:hover
+  .trace-explorer__chevron {
+    transform: none;
+  }
+
+  .trace-explorer__skeleton::after {
+    animation: none;
+  }
+}

@@ -34,6 +34,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from .config import get_database_config
 from .connection import (
+    DatabaseConnection,
     get_engine,
     get_pool_status,
 )
@@ -41,7 +42,7 @@ from .exceptions import (
     DatabaseHealthCheckError,
     DatabaseUnavailableError,
 )
-
+from .schema import DatabaseHealth
 
 logger = logging.getLogger(__name__)
 
@@ -399,6 +400,54 @@ class DatabaseHealthService:
             }
 
 
+class DatabaseHealthChecker:
+    """Check health of the database lifecycle connection."""
+
+    def __init__(
+        self,
+        *,
+        connection: DatabaseConnection,
+        degraded_latency_seconds: float = 1.0,
+    ) -> None:
+        if degraded_latency_seconds <= 0:
+            raise ValueError("degraded_latency_seconds must be > 0")
+        self.connection = connection
+        self.degraded_latency_seconds = degraded_latency_seconds
+        self._last_health: DatabaseHealth | None = None
+
+    def check(self) -> DatabaseHealth:
+        started = time.perf_counter()
+        reachable = self.connection.ping()
+        latency_seconds = time.perf_counter() - started
+
+        if not reachable:
+            status = "unhealthy"
+            message = "database connection is unavailable"
+        elif latency_seconds >= self.degraded_latency_seconds:
+            status = "degraded"
+            message = "database response exceeded the latency threshold"
+        else:
+            status = "healthy"
+            message = "database connection is available"
+
+        self._last_health = DatabaseHealth(
+            status=status,
+            connection_id=self.connection.status.connection_id,
+            latency_seconds=latency_seconds,
+            message=message,
+            attributes={"backend": self.connection.config.backend},
+        ).finalize()
+        return self._last_health
+
+    def summary(self) -> dict[str, Any]:
+        health = self._last_health
+        return {
+            "status": health.status if health else "unknown",
+            "last_check": health.to_dict() if health else None,
+            "degraded_latency_seconds": self.degraded_latency_seconds,
+        }
+
+
 # ---------------------------------------------------------------------------
 # Process-wide health service
 # ---------------------------------------------------------------------------
@@ -441,6 +490,7 @@ def database_health_diagnostics() -> dict[str, Any]:
 
 __all__ = [
     "DatabaseHealthResult",
+    "DatabaseHealthChecker",
     "DatabaseHealthService",
     "DatabaseHealthStatus",
     "check_database_health",

@@ -1,0 +1,775 @@
+/* =========================================================
+   OSHA Console
+   Database Overview
+   ========================================================= */
+
+.database-overview {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Summary
+   --------------------------------------------------------- */
+
+.database-overview__summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(6, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+/* ---------------------------------------------------------
+   Metric
+   --------------------------------------------------------- */
+
+.database-overview__metric {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.database-overview__metric-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 2rem;
+  height: 2rem;
+
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.07);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.database-overview__metric-content {
+  min-width: 0;
+}
+
+
+.database-overview__metric-value {
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-lg);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+
+  line-height: 1;
+}
+
+
+.database-overview__metric-label {
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* ---------------------------------------------------------
+   Metric Tones
+   --------------------------------------------------------- */
+
+.database-overview__metric--warning {
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.database-overview__metric--warning
+.database-overview__metric-icon {
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-warning-soft);
+}
+
+
+.database-overview__metric--critical {
+  border-color:
+    var(--color-critical-border);
+}
+
+
+.database-overview__metric--critical
+.database-overview__metric-icon {
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+}
+
+
+/* ---------------------------------------------------------
+   Gauges
+   --------------------------------------------------------- */
+
+.database-overview__gauges {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-4);
+}
+
+
+.database-overview__gauge {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  min-height: 11rem;
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.database-overview__gauge-heading {
+  position: absolute;
+
+  top:
+    var(--space-4);
+
+  left:
+    var(--space-4);
+
+  display: inline-flex;
+  align-items: center;
+
+  gap:
+    var(--space-2);
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.database-overview__gauge-heading svg {
+  color:
+    var(--color-brand-400);
+}
+
+
+.database-overview__gauge-detail {
+  display: flex;
+  align-items: baseline;
+
+  gap:
+    var(--space-1);
+
+  margin-top:
+    calc(var(--space-2) * -1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.database-overview__gauge-detail strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+/* ---------------------------------------------------------
+   Operational State
+   --------------------------------------------------------- */
+
+.database-overview__gauge--information {
+  justify-content: center;
+}
+
+
+.database-overview__operational-state {
+  max-width: 18rem;
+
+  text-align: center;
+}
+
+
+.database-overview__operational-state p {
+  margin-top:
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* ---------------------------------------------------------
+   Instances
+   --------------------------------------------------------- */
+
+.database-overview__instances {
+  margin-top:
+    var(--space-5);
+
+  padding-top:
+    var(--space-4);
+
+  border-top:
+    1px solid
+    var(--color-border-subtle);
+}
+
+
+.database-overview__section-header {
+  margin-bottom:
+    var(--space-3);
+}
+
+
+.database-overview__section-header h4 {
+  margin: 0;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    0.055em;
+}
+
+
+.database-overview__section-header span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* ---------------------------------------------------------
+   Instance List
+   --------------------------------------------------------- */
+
+.database-overview__instance-list {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+}
+
+
+.database-overview__instance {
+  display: grid;
+
+  grid-template-columns:
+    minmax(12rem, 1.3fr)
+    minmax(8rem, 0.8fr)
+    repeat(
+      3,
+      minmax(5rem, 0.5fr)
+    )
+    auto;
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  border-bottom:
+    1px solid
+    var(--color-border-subtle);
+}
+
+
+.database-overview__instance:last-child {
+  border-bottom: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Instance Identity
+   --------------------------------------------------------- */
+
+.database-overview__instance-identity {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+
+.database-overview__instance-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 2rem;
+  height: 2rem;
+
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.07);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.database-overview__instance-copy {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+
+.database-overview__instance-name {
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.database-overview__instance-engine {
+  margin-top:
+    0.15rem;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* ---------------------------------------------------------
+   Host
+   --------------------------------------------------------- */
+
+.database-overview__instance-host {
+  display: inline-flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.database-overview__instance-host svg {
+  flex: 0 0 auto;
+}
+
+
+.database-overview__instance-host span {
+  overflow: hidden;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* ---------------------------------------------------------
+   Instance Metric
+   --------------------------------------------------------- */
+
+.database-overview__instance-value {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+
+.database-overview__instance-value span {
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-medium);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+.database-overview__instance-value small {
+  margin-top:
+    0.15rem;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.6rem;
+}
+
+
+/* ---------------------------------------------------------
+   Empty Instances
+   --------------------------------------------------------- */
+
+.database-overview__instances-empty {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px dashed
+    var(--color-border);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.database-overview__instances-empty > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+.database-overview__instances-empty strong {
+  display: block;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.database-overview__instances-empty span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* ---------------------------------------------------------
+   Loading
+   --------------------------------------------------------- */
+
+.database-overview__metric-skeleton,
+.database-overview__gauge-skeleton {
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.database-overview__metric-skeleton {
+  width: 2.5rem;
+  height: 1rem;
+}
+
+
+.database-overview__gauge-skeleton {
+  width: 7.5rem;
+  height: 4rem;
+
+  border-radius:
+    5rem 5rem
+    var(--radius-md)
+    var(--radius-md);
+}
+
+
+.database-overview__metric-skeleton::after,
+.database-overview__gauge-skeleton::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    database-overview-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes database-overview-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 1200px) {
+  .database-overview__summary {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .database-overview__instance {
+    grid-template-columns:
+      minmax(12rem, 1.2fr)
+      minmax(8rem, 0.8fr)
+      repeat(
+        2,
+        minmax(5rem, 0.5fr)
+      )
+      auto;
+  }
+
+  .database-overview__instance-value:nth-of-type(4) {
+    display: none;
+  }
+}
+
+
+@media (max-width: 850px) {
+  .database-overview__gauges {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .database-overview__instance {
+    grid-template-columns:
+      minmax(12rem, 1fr)
+      minmax(6rem, 0.6fr)
+      auto;
+  }
+
+  .database-overview__instance-value {
+    display: none;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .database-overview__summary {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .database-overview__instance {
+    grid-template-columns:
+      minmax(0, 1fr)
+      auto;
+  }
+
+  .database-overview__instance-host {
+    display: none;
+  }
+}
+
+
+@media (max-width: 420px) {
+  .database-overview__summary {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Reduced Motion
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .database-overview__metric-skeleton::after,
+  .database-overview__gauge-skeleton::after {
+    animation: none;
+  }
+}

@@ -21,6 +21,18 @@ metadata:
       runtime, and worker workloads.
 
 data:
+  OSHA_KUBERNETES_DISCOVERY_ENABLED: "true"
+
+  OSHA_KUBERNETES_CONFIG_MODE: "in_cluster"
+
+  OSHA_KUBERNETES_TARGET_ID: "kubernetes"
+
+  OSHA_KUBERNETES_COLLECTOR_URL: "http://osha-kubernetes-collector:8090"
+
+  OSHA_KUBERNETES_COLLECTOR_CONNECTION_MODE: "in_cluster"
+
+  OSHA_KUBERNETES_COLLECTOR_INTERVAL_SECONDS: "30"
+
   # -----------------------------------------------------------------
   # Runtime identity
   # -----------------------------------------------------------------

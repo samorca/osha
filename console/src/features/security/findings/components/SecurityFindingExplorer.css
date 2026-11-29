@@ -1,0 +1,1156 @@
+/* =========================================================
+   OSHA Console
+   Security Finding Explorer
+   ========================================================= */
+
+.security-finding-explorer {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Screen Reader
+   ========================================================= */
+
+.security-finding-explorer__sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+
+  white-space: nowrap;
+
+  border: 0;
+}
+
+
+/* =========================================================
+   Controls
+   ========================================================= */
+
+.security-finding-explorer__controls {
+  display: grid;
+
+  grid-template-columns:
+    minmax(20rem, 1fr)
+    repeat(
+      6,
+      minmax(9rem, auto)
+    )
+    auto;
+
+  align-items: flex-end;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.security-finding-explorer__search {
+  min-width: 0;
+}
+
+
+.security-finding-explorer__controls
+.ui-select {
+  width: 100%;
+}
+
+
+.security-finding-explorer__context {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  white-space:
+    nowrap;
+}
+
+
+.security-finding-explorer__context svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+.security-finding-explorer__context strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Grid
+   ========================================================= */
+
+.security-finding-explorer__header,
+.security-finding-explorer__item {
+  display: grid;
+
+  grid-template-columns:
+    minmax(27rem, 1.7fr)
+    minmax(11rem, 0.75fr)
+    7rem
+    6rem
+    8.5rem
+    8.5rem
+    minmax(9rem, 0.65fr)
+    8.5rem
+    11rem
+    2rem;
+
+  align-items: center;
+
+  min-width:
+    124rem;
+
+  gap:
+    var(--space-3);
+}
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.security-finding-explorer__header {
+  padding:
+    var(--space-2)
+    var(--space-3);
+
+  color:
+    var(--color-text-muted);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md)
+    var(--radius-md)
+    0
+    0;
+
+  font-size:
+    0.625rem;
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  letter-spacing:
+    0.045em;
+
+  text-transform:
+    uppercase;
+}
+
+
+/* =========================================================
+   List
+   ========================================================= */
+
+.security-finding-explorer__list {
+  width: 100%;
+  min-width: 0;
+
+  overflow-x:
+    auto;
+
+  background:
+    var(--color-surface);
+
+  border-right:
+    1px solid
+    var(--color-border);
+
+  border-bottom:
+    1px solid
+    var(--color-border);
+
+  border-left:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    0
+    0
+    var(--radius-lg)
+    var(--radius-lg);
+
+  scrollbar-color:
+    var(--color-border)
+    transparent;
+}
+
+
+.security-finding-explorer__empty {
+  padding:
+    var(--space-5);
+}
+
+
+/* =========================================================
+   Finding Row
+   ========================================================= */
+
+.security-finding-explorer__item {
+  position: relative;
+
+  width: 100%;
+
+  min-height:
+    5rem;
+
+  padding:
+    var(--space-3);
+
+  color:
+    inherit;
+
+  text-align:
+    left;
+
+  background:
+    transparent;
+
+  border:
+    0;
+
+  border-bottom:
+    1px solid
+    var(--color-border-subtle);
+
+  cursor:
+    pointer;
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    box-shadow
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.security-finding-explorer__item:last-child {
+  border-bottom:
+    0;
+}
+
+
+.security-finding-explorer__item:focus {
+  outline:
+    none;
+}
+
+
+.security-finding-explorer__item:focus-visible {
+  z-index: 1;
+
+  box-shadow:
+    inset
+    0
+    0
+    0
+    var(--focus-ring-width)
+    var(--focus-ring-color);
+}
+
+
+/* =========================================================
+   Severity Rail
+   ========================================================= */
+
+.security-finding-explorer__item--critical {
+  box-shadow:
+    inset
+    0.2rem
+    0
+    0
+    var(--color-critical);
+}
+
+
+.security-finding-explorer__item--high {
+  box-shadow:
+    inset
+    0.2rem
+    0
+    0
+    var(--color-warning);
+}
+
+
+.security-finding-explorer__item--medium {
+  box-shadow:
+    inset
+    0.2rem
+    0
+    0
+    rgba(234, 179, 8, 0.7);
+}
+
+
+.security-finding-explorer__item--low {
+  box-shadow:
+    inset
+    0.2rem
+    0
+    0
+    var(--color-info);
+}
+
+
+/* =========================================================
+   Finding Identity
+   ========================================================= */
+
+.security-finding-explorer__identity {
+  display: flex;
+  align-items: flex-start;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+}
+
+
+.security-finding-explorer__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width:
+    2.35rem;
+
+  height:
+    2.35rem;
+
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.07);
+
+  border:
+    1px solid
+    rgba(6, 182, 212, 0.14);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+/* =========================================================
+   Category Icon Variants
+   ========================================================= */
+
+.security-finding-explorer__icon--vulnerability,
+.security-finding-explorer__icon--malware {
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+
+  border-color:
+    var(--color-critical-border);
+}
+
+
+.security-finding-explorer__icon--identity,
+.security-finding-explorer__icon--secret {
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-warning-soft);
+
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.security-finding-explorer__icon--network,
+.security-finding-explorer__icon--data-exposure {
+  color:
+    var(--color-info);
+
+  background:
+    var(--color-info-soft);
+
+  border-color:
+    var(--color-info-border);
+}
+
+
+.security-finding-explorer__icon--misconfiguration,
+.security-finding-explorer__icon--policy {
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-warning-soft);
+
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.security-finding-explorer__icon--container,
+.security-finding-explorer__icon--cloud,
+.security-finding-explorer__icon--application,
+.security-finding-explorer__icon--model {
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.07);
+
+  border-color:
+    rgba(6, 182, 212, 0.14);
+}
+
+
+/* =========================================================
+   Identity Copy
+   ========================================================= */
+
+.security-finding-explorer__identity-copy {
+  min-width: 0;
+}
+
+
+.security-finding-explorer__title-row {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+
+.security-finding-explorer__category {
+  flex:
+    0 0 auto;
+
+  padding:
+    0.1rem
+    0.35rem;
+
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.06);
+
+  border:
+    1px solid
+    rgba(6, 182, 212, 0.12);
+
+  border-radius:
+    var(--radius-sm);
+
+  font-size:
+    0.6rem;
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  line-height:
+    1.25;
+}
+
+
+.security-finding-explorer__title-row strong {
+  min-width: 0;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.security-finding-explorer__description {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Identity Metadata
+   ========================================================= */
+
+.security-finding-explorer__identity-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+.security-finding-explorer__identity-meta strong {
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+.security-finding-explorer__known-exploited {
+  display: inline-flex;
+  align-items: center;
+
+  padding:
+    0.1rem
+    0.35rem;
+
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+
+  border:
+    1px solid
+    var(--color-critical-border);
+
+  border-radius:
+    var(--radius-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Asset
+   ========================================================= */
+
+.security-finding-explorer__asset {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+
+.security-finding-explorer__asset > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-text-muted);
+}
+
+
+.security-finding-explorer__asset > div {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+
+.security-finding-explorer__asset span,
+.security-finding-explorer__asset small {
+  overflow:
+    hidden;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.security-finding-explorer__asset span {
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.security-finding-explorer__asset small {
+  margin-top:
+    0.15rem;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+/* =========================================================
+   Risk Score
+   ========================================================= */
+
+.security-finding-explorer__risk {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+
+.security-finding-explorer__risk strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.security-finding-explorer__risk span {
+  margin-top:
+    0.15rem;
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Owner
+   ========================================================= */
+
+.security-finding-explorer__owner {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+
+.security-finding-explorer__owner span,
+.security-finding-explorer__owner small {
+  overflow:
+    hidden;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.security-finding-explorer__owner span {
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.security-finding-explorer__owner small {
+  margin-top:
+    0.15rem;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+/* =========================================================
+   SLA
+   ========================================================= */
+
+.security-finding-explorer__sla {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1);
+}
+
+
+.security-finding-explorer__sla small {
+  max-width: 100%;
+
+  overflow:
+    hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Timestamp
+   ========================================================= */
+
+.security-finding-explorer__timestamp {
+  display: inline-flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1);
+
+  overflow:
+    hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.security-finding-explorer__timestamp svg {
+  flex:
+    0 0 auto;
+}
+
+
+/* =========================================================
+   Chevron
+   ========================================================= */
+
+.security-finding-explorer__chevron {
+  color:
+    var(--color-text-muted);
+
+  transition:
+    color
+      var(--duration-fast)
+      var(--ease-standard),
+    transform
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+/* =========================================================
+   Notice
+   ========================================================= */
+
+.security-finding-explorer__notice {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-warning-soft);
+
+  border:
+    1px solid
+    var(--color-warning-border);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    0.6875rem;
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+.security-finding-explorer__notice svg {
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-warning);
+}
+
+
+/* =========================================================
+   Loading
+   ========================================================= */
+
+.security-finding-explorer__item--loading {
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    5rem;
+
+  min-width: 0;
+
+  cursor: default;
+
+  box-shadow:
+    none;
+}
+
+
+.security-finding-explorer__skeleton-icon,
+.security-finding-explorer__skeleton {
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+}
+
+
+.security-finding-explorer__skeleton-icon {
+  width:
+    2.35rem;
+
+  height:
+    2.35rem;
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.security-finding-explorer__skeleton-copy {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+
+.security-finding-explorer__skeleton {
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.security-finding-explorer__skeleton--title {
+  width:
+    48%;
+
+  height:
+    0.7rem;
+}
+
+
+.security-finding-explorer__skeleton--description {
+  width:
+    76%;
+
+  height:
+    0.6rem;
+}
+
+
+.security-finding-explorer__skeleton--metadata {
+  width:
+    56%;
+
+  height:
+    0.5rem;
+}
+
+
+.security-finding-explorer__skeleton--value {
+  width:
+    3.5rem;
+
+  height:
+    0.7rem;
+}
+
+
+.security-finding-explorer__skeleton::after,
+.security-finding-explorer__skeleton-icon::after {
+  position: absolute;
+
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    security-finding-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes security-finding-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* =========================================================
+   Hover
+   ========================================================= */
+
+@media (hover: hover) {
+  .security-finding-explorer__item:hover {
+    background:
+      var(--color-surface-hover);
+  }
+
+  .security-finding-explorer__item:hover
+  .security-finding-explorer__chevron {
+    color:
+      var(--color-brand-400);
+
+    transform:
+      translateX(2px);
+  }
+}
+
+
+/* =========================================================
+   Responsive Controls
+   ========================================================= */
+
+@media (max-width: 1650px) {
+  .security-finding-explorer__controls {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+  }
+
+  .security-finding-explorer__search {
+    grid-column:
+      1 / -1;
+  }
+}
+
+
+@media (max-width: 900px) {
+  .security-finding-explorer__controls {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 520px) {
+  .security-finding-explorer__controls {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .security-finding-explorer__search {
+    grid-column:
+      auto;
+  }
+
+  .security-finding-explorer__controls {
+    padding:
+      var(--space-2);
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .security-finding-explorer__item,
+  .security-finding-explorer__chevron {
+    transition:
+      none;
+  }
+
+  .security-finding-explorer__item:hover
+  .security-finding-explorer__chevron {
+    transform:
+      none;
+  }
+
+  .security-finding-explorer__skeleton::after,
+  .security-finding-explorer__skeleton-icon::after {
+    animation:
+      none;
+  }
+}

@@ -47,6 +47,8 @@ export interface HealthScoreProps {
 
   breakdown?: HealthBreakdown;
 
+  totalLabel?: ReactNode;
+
   loading?: boolean;
 
   compact?: boolean;
@@ -163,8 +165,8 @@ export function HealthScore({
   score,
   status,
   label = "Infrastructure Health",
-  description = "Overall operational health across monitored resources.",
   breakdown,
+  totalLabel = "monitored resources",
   loading = false,
   compact = false,
   className,
@@ -218,11 +220,6 @@ export function HealthScore({
             {label}
           </h3>
 
-          {description && (
-            <p className="health-score__description">
-              {description}
-            </p>
-          )}
         </div>
 
         {!loading && (
@@ -288,7 +285,7 @@ export function HealthScore({
                 </div>
 
                 <div className="health-score__summary-description">
-                  OSHA health data has not been connected to this console.
+                  OSHA health data is currently unavailable.
                 </div>
               </>
             )}
@@ -323,7 +320,7 @@ export function HealthScore({
 
           {breakdown?.total !== undefined && (
             <div className="health-score__total">
-              {breakdown.total} monitored resources
+              {breakdown.total} {totalLabel}
             </div>
           )}
         </div>

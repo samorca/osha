@@ -1,0 +1,930 @@
+/* =========================================================
+   OSHA Console
+   Model Evaluation Page
+   ========================================================= */
+
+.model-evaluation-page {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.model-evaluation-page__header-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2);
+}
+
+
+.model-evaluation-page__header-status > span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* =========================================================
+   Scope
+   ========================================================= */
+
+.model-evaluation-page__scope {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(9rem, 0.5fr)
+    )
+    minmax(10rem, auto);
+
+  align-items: flex-end;
+
+  gap:
+    var(--space-3);
+
+  width: 100%;
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.model-evaluation-page__scope
+.ui-select {
+  width: 100%;
+}
+
+
+.model-evaluation-page__scope-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.model-evaluation-page__scope-count svg {
+  color:
+    var(--color-brand-400);
+}
+
+
+.model-evaluation-page__scope-count strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Type / State / Dataset Statistics
+   ========================================================= */
+
+.model-evaluation-page__types,
+.model-evaluation-page__datasets {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.model-evaluation-page__states,
+.model-evaluation-page__versions {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.model-evaluation-page__types > div,
+.model-evaluation-page__states > div,
+.model-evaluation-page__datasets > div,
+.model-evaluation-page__versions > div,
+.model-evaluation-page__timing > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.model-evaluation-page__types span,
+.model-evaluation-page__states span,
+.model-evaluation-page__datasets span,
+.model-evaluation-page__versions span,
+.model-evaluation-page__timing span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.model-evaluation-page__types strong,
+.model-evaluation-page__states strong,
+.model-evaluation-page__datasets strong,
+.model-evaluation-page__versions strong,
+.model-evaluation-page__timing strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Metric and Gate Outcomes
+   ========================================================= */
+
+.model-evaluation-page__outcomes {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+.model-evaluation-page__outcomes > div,
+.model-evaluation-page__dataset-detail > div {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1)
+    var(--space-2);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.model-evaluation-page__outcomes svg,
+.model-evaluation-page__dataset-detail svg {
+  grid-row:
+    1 / 3;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+.model-evaluation-page__outcomes span,
+.model-evaluation-page__dataset-detail span {
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.model-evaluation-page__outcomes strong,
+.model-evaluation-page__dataset-detail strong {
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Detail
+   ========================================================= */
+
+.model-evaluation-page__detail {
+  width: 100%;
+  min-width: 0;
+}
+
+
+.model-evaluation-page__detail-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-5);
+}
+
+
+.model-evaluation-page__detail-summary > div {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.model-evaluation-page__detail-summary span {
+  display: block;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.model-evaluation-page__detail-summary strong {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Identity
+   ========================================================= */
+
+.model-evaluation-page__identity {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.model-evaluation-page__identity-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.75rem;
+  height: 2.75rem;
+
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.08);
+
+  border:
+    1px solid
+    rgba(6, 182, 212, 0.16);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.model-evaluation-page__identity span,
+.model-evaluation-page__identity strong,
+.model-evaluation-page__identity small {
+  display: block;
+}
+
+
+.model-evaluation-page__identity span {
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.model-evaluation-page__identity strong {
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.model-evaluation-page__identity small {
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+}
+
+
+/* =========================================================
+   Dataset Detail
+   ========================================================= */
+
+.model-evaluation-page__dataset-detail {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+/* =========================================================
+   Metrics and Gates
+   ========================================================= */
+
+.model-evaluation-page__metric-list,
+.model-evaluation-page__gate-list {
+  display: flex;
+  flex-direction: column;
+
+  gap:
+    var(--space-3);
+}
+
+
+.model-evaluation-page__metric,
+.model-evaluation-page__gate {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.model-evaluation-page__metric--passed,
+.model-evaluation-page__gate--passed {
+  border-color:
+    var(--color-success-border);
+}
+
+
+.model-evaluation-page__metric--warning,
+.model-evaluation-page__gate--warning {
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.model-evaluation-page__metric--failed,
+.model-evaluation-page__gate--failed,
+.model-evaluation-page__gate--blocked {
+  border-color:
+    var(--color-critical-border);
+}
+
+
+.model-evaluation-page__metric-heading,
+.model-evaluation-page__gate-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap:
+    var(--space-3);
+}
+
+
+.model-evaluation-page__metric-heading strong,
+.model-evaluation-page__gate-heading strong {
+  display: block;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.model-evaluation-page__metric-heading span,
+.model-evaluation-page__gate-heading span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+.model-evaluation-page__metric-values {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-3);
+}
+
+
+.model-evaluation-page__metric-values > div {
+  min-width: 0;
+
+  padding:
+    var(--space-2);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.model-evaluation-page__metric-values span {
+  display: block;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+.model-evaluation-page__metric-values strong {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.model-evaluation-page__metric > p,
+.model-evaluation-page__gate > p {
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+.model-evaluation-page__evidence {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-3);
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.model-evaluation-page__evidence svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+.model-evaluation-page__gate small {
+  display: block;
+
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+.model-evaluation-page__unknown {
+  display: block;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+/* =========================================================
+   Timing
+   ========================================================= */
+
+.model-evaluation-page__timing {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+/* =========================================================
+   Error / Notice
+   ========================================================= */
+
+.model-evaluation-page__error,
+.model-evaluation-page__notice {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-5);
+
+  padding:
+    var(--space-4);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.model-evaluation-page__error {
+  background:
+    var(--color-critical-soft);
+
+  border:
+    1px solid
+    var(--color-critical-border);
+}
+
+
+.model-evaluation-page__notice {
+  background:
+    var(--color-warning-soft);
+
+  border:
+    1px solid
+    var(--color-warning-border);
+}
+
+
+.model-evaluation-page__error > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-critical);
+}
+
+
+.model-evaluation-page__notice > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-warning);
+}
+
+
+.model-evaluation-page__error strong,
+.model-evaluation-page__notice strong {
+  display: block;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.model-evaluation-page__error span,
+.model-evaluation-page__notice span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1200px) {
+  .model-evaluation-page__scope {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .model-evaluation-page__types,
+  .model-evaluation-page__datasets {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 850px) {
+  .model-evaluation-page__scope {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .model-evaluation-page__dataset-detail,
+  .model-evaluation-page__metric-values,
+  .model-evaluation-page__timing {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 550px) {
+  .model-evaluation-page__scope,
+  .model-evaluation-page__types,
+  .model-evaluation-page__states,
+  .model-evaluation-page__outcomes,
+  .model-evaluation-page__datasets,
+  .model-evaluation-page__versions,
+  .model-evaluation-page__detail-summary,
+  .model-evaluation-page__dataset-detail,
+  .model-evaluation-page__metric-values,
+  .model-evaluation-page__timing {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .model-evaluation-page__scope {
+    padding:
+      var(--space-3);
+  }
+
+  .model-evaluation-page__identity {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr);
+  }
+
+  .model-evaluation-page__identity
+  .ui-status-badge {
+    grid-column: 2;
+  }
+
+  .model-evaluation-page__metric-heading,
+  .model-evaluation-page__gate-heading {
+    flex-direction:
+      column;
+  }
+}

@@ -31,6 +31,9 @@ Model groups:
 
     AuditEvent
         Append-oriented operational and security audit records.
+
+    User / Organization
+        OSHA user accounts, email addresses, organizations, and memberships.
 """
 
 from __future__ import annotations
@@ -111,6 +114,17 @@ from .audit import (
     AuditSeverity,
 )
 
+# User accounts and organization membership
+from ..user import (
+    MembershipStatus,
+    OrganizationMembershipModel,
+    OrganizationModel,
+    OrganizationStatus,
+    UserEmailModel,
+    UserModel,
+    UserStatus,
+)
+
 
 __all__ = [
     # Source
@@ -172,4 +186,13 @@ __all__ = [
     "AuditEvent",
     "AuditOutcome",
     "AuditSeverity",
+
+    # User accounts and organizations
+    "MembershipStatus",
+    "OrganizationMembershipModel",
+    "OrganizationModel",
+    "OrganizationStatus",
+    "UserEmailModel",
+    "UserModel",
+    "UserStatus",
 ]

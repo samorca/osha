@@ -12,15 +12,15 @@ import (
 // EncoderConfig controls OTGH protocol encoding.
 type EncoderConfig struct {
 	// MaxFrameSize is the maximum encoded frame body size.
-	MaxFrameSize uint64
+	MaxFrameSize uint64 `json:"max_frame_size"`
 
 	// MaxPayloadSize limits the uncompressed application payload.
-	MaxPayloadSize uint64
+	MaxPayloadSize uint64 `json:"max_payload_size"`
 
 	// GZIPLevel controls gzip compression when an envelope requests it.
 	//
 	// Valid values are those accepted by compress/gzip.
-	GZIPLevel int
+	GZIPLevel int `json:"gzip_level"`
 }
 
 // DefaultEncoderConfig returns production-oriented defaults.

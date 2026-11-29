@@ -1,0 +1,418 @@
+/* =========================================================
+   OSHA Console
+   Kubernetes Pod Table
+   ========================================================= */
+
+.pod-table {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Pod Identity
+   --------------------------------------------------------- */
+
+.pod-table__pod {
+  display: inline-flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+
+.pod-table__pod-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 1.9rem;
+  height: 1.9rem;
+
+  color:
+    var(--color-resource-kubernetes);
+
+  background:
+    rgba(50, 108, 229, 0.08);
+
+  border:
+    1px solid
+    rgba(50, 108, 229, 0.14);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.pod-table__pod-copy {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+
+.pod-table__pod-name {
+  max-width: 18rem;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.pod-table__pod-id {
+  max-width: 18rem;
+
+  margin-top:
+    0.1rem;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* ---------------------------------------------------------
+   Namespace
+   --------------------------------------------------------- */
+
+.pod-table__namespace {
+  display: inline-flex;
+  align-items: center;
+
+  max-width: 10rem;
+
+  padding:
+    0.1rem
+    0.4rem;
+
+  overflow: hidden;
+
+  color:
+    var(--color-resource-kubernetes);
+
+  background:
+    rgba(50, 108, 229, 0.06);
+
+  border:
+    1px solid
+    rgba(50, 108, 229, 0.12);
+
+  border-radius:
+    var(--radius-sm);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.65rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.pod-table__muted {
+  color:
+    var(--color-text-muted);
+}
+
+
+/* ---------------------------------------------------------
+   Restart Count
+   --------------------------------------------------------- */
+
+.pod-table__restarts {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap:
+    var(--space-1);
+
+  min-width: 2rem;
+
+  color:
+    var(--color-text-secondary);
+}
+
+
+.pod-table__restarts--present {
+  color:
+    var(--color-warning);
+}
+
+
+/* ---------------------------------------------------------
+   Node
+   --------------------------------------------------------- */
+
+.pod-table__node {
+  display: inline-flex;
+  align-items: center;
+
+  max-width: 11rem;
+
+  gap:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-secondary);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.pod-table__node svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-text-muted);
+}
+
+
+/* ---------------------------------------------------------
+   Metrics
+   --------------------------------------------------------- */
+
+.pod-table__metric {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap:
+    var(--space-1);
+
+  min-width: 3.5rem;
+
+  color:
+    var(--color-text-secondary);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+.pod-table__metric svg {
+  color:
+    var(--color-text-muted);
+}
+
+
+/* ---------------------------------------------------------
+   Open
+   --------------------------------------------------------- */
+
+.pod-table__open-header,
+.pod-table__open-cell {
+  width: 2.5rem;
+}
+
+
+.pod-table__open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 1.9rem;
+  height: 1.9rem;
+
+  padding: 0;
+
+  color:
+    var(--color-text-muted);
+
+  background:
+    transparent;
+
+  border:
+    1px solid
+    transparent;
+
+  border-radius:
+    var(--radius-sm);
+
+  transition:
+    color
+      var(--duration-fast)
+      var(--ease-standard),
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    transform
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.pod-table__open:hover {
+  color:
+    var(--color-resource-kubernetes);
+
+  background:
+    var(--color-surface-hover);
+
+  transform:
+    translateX(2px);
+}
+
+
+/* ---------------------------------------------------------
+   Row
+   --------------------------------------------------------- */
+
+.pod-table__row {
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+/* ---------------------------------------------------------
+   Loading Skeleton
+   --------------------------------------------------------- */
+
+.pod-table__skeleton {
+  position: relative;
+
+  overflow: hidden;
+
+  height: 0.7rem;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.pod-table__skeleton--name {
+  width: 9rem;
+}
+
+
+.pod-table__skeleton--cell {
+  width: 4rem;
+}
+
+
+.pod-table__skeleton::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    pod-table-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes pod-table-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Mobile Empty
+   --------------------------------------------------------- */
+
+.pod-table__mobile-empty {
+  display: none;
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .pod-table
+  .ui-table__container {
+    overflow-x: auto;
+  }
+
+  .pod-table
+  .ui-table {
+    min-width: 68rem;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Reduced Motion
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .pod-table__open,
+  .pod-table__row {
+    transition: none;
+  }
+
+  .pod-table__open:hover {
+    transform: none;
+  }
+
+  .pod-table__skeleton::after {
+    animation: none;
+  }
+}

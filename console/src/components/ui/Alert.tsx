@@ -24,7 +24,7 @@ export type AlertVariant =
   | "critical";
 
 export interface AlertProps
-  extends HTMLAttributes<HTMLDivElement> {
+  extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   variant?: AlertVariant;
 
   title?: ReactNode;

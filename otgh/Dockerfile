@@ -31,7 +31,7 @@ WORKDIR /app
 
 COPY --from=build /out/otgh /usr/local/bin/otgh
 
-USER nonroot:nonroot
+USER 65532:65532
 
 VOLUME ["/var/lib/otgh"]
 

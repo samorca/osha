@@ -2,6 +2,8 @@ import {
   Activity,
   Bot,
   BrainCircuit,
+  ChevronLeft,
+  ChevronRight,
   Database,
   FileClock,
   Gauge,
@@ -39,6 +41,11 @@ interface NavigationSection {
   items: NavigationItem[];
 }
 
+interface SidebarProps {
+  collapsed: boolean;
+  onToggle: () => void;
+}
+
 
 /* =========================================================
    Navigation Structure
@@ -50,7 +57,7 @@ const navigationSections: NavigationSection[] = [
     items: [
       {
         label: "Overview",
-        path: ROUTES.overview,
+        path: ROUTES.app.root,
         icon: Gauge,
         end: true,
       },
@@ -141,6 +148,8 @@ function NavigationLink({
     <NavLink
       to={item.path}
       end={item.end}
+      aria-label={item.label}
+      title={item.label}
       className={({ isActive, isPending }) => {
         const classes = ["sidebar__link"];
 
@@ -174,7 +183,10 @@ function NavigationLink({
    Sidebar
    ========================================================= */
 
-export function Sidebar() {
+export function Sidebar({
+  collapsed,
+  onToggle,
+}: SidebarProps) {
   return (
     <div className="sidebar">
 
@@ -205,6 +217,36 @@ export function Sidebar() {
             </span>
           </div>
         </NavLink>
+
+        <button
+          type="button"
+          className="sidebar__collapse-button"
+          aria-label={
+            collapsed
+              ? "Expand navigation"
+              : "Minimize navigation"
+          }
+          aria-expanded={!collapsed}
+          aria-controls="sidebar-navigation"
+          title={
+            collapsed
+              ? "Expand navigation"
+              : "Minimize navigation"
+          }
+          onClick={onToggle}
+        >
+          {collapsed ? (
+            <ChevronRight
+              size={17}
+              aria-hidden="true"
+            />
+          ) : (
+            <ChevronLeft
+              size={17}
+              aria-hidden="true"
+            />
+          )}
+        </button>
       </div>
 
 
@@ -237,6 +279,7 @@ export function Sidebar() {
           --------------------------------------------------- */}
 
       <nav
+        id="sidebar-navigation"
         className="sidebar__navigation"
         aria-label="OSHA Console navigation"
       >
@@ -288,6 +331,8 @@ export function Sidebar() {
 
             return classes.join(" ");
           }}
+          aria-label="Settings"
+          title="Settings"
         >
           <Settings
             className="sidebar__icon"

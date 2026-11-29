@@ -7,6 +7,10 @@ import type {
   PropsWithChildren,
 } from "react";
 
+import {
+  ConsolePreviewProvider,
+} from "@/context/ConsolePreviewContext";
+
 
 /* =========================================================
    OSHA Console
@@ -56,7 +60,9 @@ export function AppProviders({
 }: PropsWithChildren) {
   return (
     <QueryClientProvider client={queryClient}>
-      {children}
+      <ConsolePreviewProvider>
+        {children}
+      </ConsolePreviewProvider>
     </QueryClientProvider>
   );
 }

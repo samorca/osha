@@ -1,0 +1,533 @@
+/* =========================================================
+   OSHA Console
+   Settings Field
+   ========================================================= */
+
+.settings-field {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Screen Reader
+   ========================================================= */
+
+.settings-field__sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+
+  white-space: nowrap;
+
+  border: 0;
+}
+
+
+/* =========================================================
+   Stacked Layout
+   ========================================================= */
+
+.settings-field--stacked {
+  display: flex;
+  flex-direction: column;
+
+  gap:
+    var(--space-2);
+}
+
+
+/* =========================================================
+   Inline Layout
+   ========================================================= */
+
+.settings-field--inline {
+  display: grid;
+
+  grid-template-columns:
+    minmax(12rem, 0.75fr)
+    minmax(0, 1fr);
+
+  align-items:
+    flex-start;
+
+  gap:
+    var(--space-5);
+}
+
+
+/* =========================================================
+   Heading
+   ========================================================= */
+
+.settings-field__heading {
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Label
+   ========================================================= */
+
+.settings-field__label {
+  display: inline-flex;
+  align-items: center;
+
+  max-width: 100%;
+
+  gap:
+    0.25rem;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  line-height:
+    var(--line-height-tight);
+}
+
+
+.settings-field__label > span:first-child {
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Required
+   ========================================================= */
+
+.settings-field__required {
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-critical);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Description
+   ========================================================= */
+
+.settings-field__description {
+  max-width:
+    46rem;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Read Only
+   ========================================================= */
+
+.settings-field__read-only {
+  display: inline-flex;
+  align-items: center;
+
+  width:
+    fit-content;
+
+  gap:
+    var(--space-1);
+
+  margin-top:
+    var(--space-2);
+
+  padding:
+    0.15rem
+    0.4rem;
+
+  color:
+    var(--color-text-muted);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-sm);
+
+  font-size:
+    0.625rem;
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+.settings-field__read-only svg {
+  flex:
+    0 0 auto;
+}
+
+
+/* =========================================================
+   Control
+   ========================================================= */
+
+.settings-field__control {
+  width: 100%;
+  min-width: 0;
+}
+
+
+.settings-field__control
+> input,
+.settings-field__control
+> select,
+.settings-field__control
+> textarea {
+  width: 100%;
+}
+
+
+/*
+ * Existing UI primitives may expose their own root classes.
+ * These selectors only establish Settings-level sizing and
+ * do not replace the component's own visual contract.
+ */
+.settings-field__control
+.ui-input,
+.settings-field__control
+.ui-select,
+.settings-field__control
+.ui-textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Hint
+   ========================================================= */
+
+.settings-field__hint {
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* =========================================================
+   Error
+   ========================================================= */
+
+.settings-field__error {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-critical);
+
+  font-size:
+    0.6875rem;
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+.settings-field__error svg {
+  flex:
+    0 0 auto;
+
+  margin-top:
+    0.1rem;
+}
+
+
+.settings-field__error span {
+  min-width: 0;
+
+  overflow-wrap:
+    anywhere;
+}
+
+
+/* =========================================================
+   Error Control Surface
+   ========================================================= */
+
+.settings-field--error
+.settings-field__control
+> input,
+.settings-field--error
+.settings-field__control
+> select,
+.settings-field--error
+.settings-field__control
+> textarea,
+.settings-field--error
+.settings-field__control
+.ui-input,
+.settings-field--error
+.settings-field__control
+.ui-select,
+.settings-field--error
+.settings-field__control
+.ui-textarea {
+  border-color:
+    var(--color-critical-border);
+}
+
+
+/* =========================================================
+   Read-Only Field
+   ========================================================= */
+
+.settings-field--read-only
+.settings-field__label {
+  color:
+    var(--color-text-tertiary);
+}
+
+
+.settings-field--read-only
+.settings-field__description {
+  color:
+    var(--color-text-muted);
+}
+
+
+/* =========================================================
+   Disabled
+   ========================================================= */
+
+.settings-field--disabled {
+  opacity:
+    0.6;
+}
+
+
+.settings-field--disabled
+.settings-field__control {
+  pointer-events:
+    none;
+
+  user-select:
+    none;
+}
+
+
+/*
+ * aria-disabled is not authorization.
+ * Mutation APIs still enforce access server-side.
+ */
+.settings-field--disabled
+.settings-field__label {
+  cursor:
+    not-allowed;
+}
+
+
+/* =========================================================
+   Inline Alignment
+   ========================================================= */
+
+.settings-field--inline
+.settings-field__heading {
+  padding-top:
+    0.35rem;
+}
+
+
+.settings-field--inline
+.settings-field__read-only {
+  margin-top:
+    var(--space-1);
+}
+
+
+/* =========================================================
+   Field Groups
+   ========================================================= */
+
+/*
+ * Settings pages can use this optional utility class when
+ * arranging multiple SettingsField instances.
+ */
+.settings-fields {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-4);
+}
+
+
+.settings-fields--single {
+  grid-template-columns:
+    minmax(0, 1fr);
+}
+
+
+.settings-fields--three {
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+}
+
+
+.settings-fields__full {
+  grid-column:
+    1 / -1;
+}
+
+
+/* =========================================================
+   Divided Fields
+   ========================================================= */
+
+.settings-fields--divided {
+  display: flex;
+  flex-direction: column;
+
+  gap:
+    0;
+}
+
+
+.settings-fields--divided
+.settings-field {
+  padding:
+    var(--space-4)
+    0;
+
+  border-bottom:
+    1px solid
+    var(--color-border-subtle);
+}
+
+
+.settings-fields--divided
+.settings-field:first-child {
+  padding-top:
+    0;
+}
+
+
+.settings-fields--divided
+.settings-field:last-child {
+  padding-bottom:
+    0;
+
+  border-bottom:
+    0;
+}
+
+
+/* =========================================================
+   Focus
+   ========================================================= */
+
+.settings-field:focus-within
+.settings-field__label {
+  color:
+    var(--color-text-primary);
+}
+
+
+.settings-field--error:focus-within
+.settings-field__label {
+  color:
+    var(--color-critical);
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .settings-fields--three {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 700px) {
+  .settings-field--inline {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap:
+      var(--space-2);
+  }
+
+
+  .settings-field--inline
+  .settings-field__heading {
+    padding-top:
+      0;
+  }
+
+
+  .settings-fields,
+  .settings-fields--three {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-field__control
+  > input,
+  .settings-field__control
+  > select,
+  .settings-field__control
+  > textarea {
+    transition:
+      none;
+  }
+}

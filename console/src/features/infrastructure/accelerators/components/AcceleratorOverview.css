@@ -1,0 +1,817 @@
+/* =========================================================
+   OSHA Console
+   Accelerator Overview
+   ========================================================= */
+
+.accelerator-overview {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Summary
+   --------------------------------------------------------- */
+
+.accelerator-overview__summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(6, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+/* ---------------------------------------------------------
+   Metric
+   --------------------------------------------------------- */
+
+.accelerator-overview__metric {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.accelerator-overview__metric-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 2rem;
+  height: 2rem;
+
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.07);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.accelerator-overview__metric-content {
+  min-width: 0;
+}
+
+
+.accelerator-overview__metric-value {
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-lg);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+
+  line-height: 1;
+}
+
+
+.accelerator-overview__metric-label {
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* ---------------------------------------------------------
+   Metric Tones
+   --------------------------------------------------------- */
+
+.accelerator-overview__metric--warning {
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.accelerator-overview__metric--warning
+.accelerator-overview__metric-icon {
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-warning-soft);
+}
+
+
+.accelerator-overview__metric--critical {
+  border-color:
+    var(--color-critical-border);
+}
+
+
+.accelerator-overview__metric--critical
+.accelerator-overview__metric-icon {
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+}
+
+
+/* ---------------------------------------------------------
+   Gauges
+   --------------------------------------------------------- */
+
+.accelerator-overview__gauges {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr)
+    minmax(14rem, 0.9fr);
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-4);
+}
+
+
+.accelerator-overview__gauge {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 11rem;
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.accelerator-overview__gauge-heading {
+  position: absolute;
+
+  top:
+    var(--space-4);
+
+  left:
+    var(--space-4);
+
+  display: inline-flex;
+  align-items: center;
+
+  gap:
+    var(--space-2);
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.accelerator-overview__gauge-heading svg {
+  color:
+    var(--color-brand-400);
+}
+
+
+/* ---------------------------------------------------------
+   Telemetry
+   --------------------------------------------------------- */
+
+.accelerator-overview__telemetry {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+
+  gap:
+    var(--space-3);
+
+  min-height: 11rem;
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.accelerator-overview__telemetry > div {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap:
+    var(--space-2);
+
+  padding-bottom:
+    var(--space-2);
+
+  border-bottom:
+    1px solid
+    var(--color-border-subtle);
+}
+
+
+.accelerator-overview__telemetry > div:last-child {
+  padding-bottom: 0;
+
+  border-bottom: 0;
+}
+
+
+.accelerator-overview__telemetry svg {
+  color:
+    var(--color-brand-400);
+}
+
+
+.accelerator-overview__telemetry span {
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.accelerator-overview__telemetry strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+/* ---------------------------------------------------------
+   Devices
+   --------------------------------------------------------- */
+
+.accelerator-overview__devices {
+  margin-top:
+    var(--space-5);
+
+  padding-top:
+    var(--space-4);
+
+  border-top:
+    1px solid
+    var(--color-border-subtle);
+}
+
+
+.accelerator-overview__section-header {
+  margin-bottom:
+    var(--space-3);
+}
+
+
+.accelerator-overview__section-header h4 {
+  margin: 0;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    0.055em;
+}
+
+
+.accelerator-overview__section-header span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* ---------------------------------------------------------
+   Device List
+   --------------------------------------------------------- */
+
+.accelerator-overview__device-list {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+}
+
+
+.accelerator-overview__device {
+  display: grid;
+
+  grid-template-columns:
+    minmax(13rem, 1.3fr)
+    minmax(8rem, 0.8fr)
+    repeat(
+      4,
+      minmax(5rem, 0.5fr)
+    )
+    auto;
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  border-bottom:
+    1px solid
+    var(--color-border-subtle);
+}
+
+
+.accelerator-overview__device:last-child {
+  border-bottom: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Device Identity
+   --------------------------------------------------------- */
+
+.accelerator-overview__device-identity {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+
+.accelerator-overview__device-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 2rem;
+  height: 2rem;
+
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.07);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.accelerator-overview__device-copy {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+
+.accelerator-overview__device-name {
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.accelerator-overview__device-model {
+  margin-top:
+    0.15rem;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* ---------------------------------------------------------
+   Device Host
+   --------------------------------------------------------- */
+
+.accelerator-overview__device-host {
+  display: inline-flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.accelerator-overview__device-host svg {
+  flex: 0 0 auto;
+}
+
+
+/* ---------------------------------------------------------
+   Device Metric
+   --------------------------------------------------------- */
+
+.accelerator-overview__device-value {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+
+.accelerator-overview__device-value span {
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-medium);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+.accelerator-overview__device-value small {
+  margin-top:
+    0.15rem;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.6rem;
+}
+
+
+/* ---------------------------------------------------------
+   Empty Devices
+   --------------------------------------------------------- */
+
+.accelerator-overview__devices-empty {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px dashed
+    var(--color-border);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.accelerator-overview__devices-empty > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-brand-400);
+}
+
+
+.accelerator-overview__devices-empty strong {
+  display: block;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.accelerator-overview__devices-empty span {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+/* ---------------------------------------------------------
+   Loading
+   --------------------------------------------------------- */
+
+.accelerator-overview__metric-skeleton,
+.accelerator-overview__gauge-skeleton {
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.accelerator-overview__metric-skeleton {
+  width: 2.5rem;
+  height: 1rem;
+}
+
+
+.accelerator-overview__gauge-skeleton {
+  width: 7.5rem;
+  height: 4rem;
+
+  border-radius:
+    5rem 5rem
+    var(--radius-md)
+    var(--radius-md);
+}
+
+
+.accelerator-overview__metric-skeleton::after,
+.accelerator-overview__gauge-skeleton::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    accelerator-overview-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes accelerator-overview-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 1200px) {
+  .accelerator-overview__summary {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .accelerator-overview__device {
+    grid-template-columns:
+      minmax(13rem, 1.2fr)
+      minmax(8rem, 0.8fr)
+      repeat(
+        2,
+        minmax(5rem, 0.5fr)
+      )
+      auto;
+  }
+
+  .accelerator-overview__device-value:nth-of-type(4),
+  .accelerator-overview__device-value:nth-of-type(5) {
+    display: none;
+  }
+}
+
+
+@media (max-width: 850px) {
+  .accelerator-overview__gauges {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .accelerator-overview__telemetry {
+    grid-column:
+      1 / -1;
+  }
+
+  .accelerator-overview__device {
+    grid-template-columns:
+      minmax(12rem, 1fr)
+      minmax(7rem, 0.7fr)
+      auto;
+  }
+
+  .accelerator-overview__device-value {
+    display: none;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .accelerator-overview__summary {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .accelerator-overview__gauges {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .accelerator-overview__telemetry {
+    grid-column:
+      auto;
+  }
+
+  .accelerator-overview__device {
+    grid-template-columns:
+      minmax(0, 1fr)
+      auto;
+  }
+
+  .accelerator-overview__device-host {
+    display: none;
+  }
+}
+
+
+@media (max-width: 420px) {
+  .accelerator-overview__summary {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Reduced Motion
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .accelerator-overview__metric-skeleton::after,
+  .accelerator-overview__gauge-skeleton::after {
+    animation: none;
+  }
+}

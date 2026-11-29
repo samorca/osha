@@ -1,0 +1,922 @@
+/* =========================================================
+   OSHA Console
+   Remediation History
+   ========================================================= */
+
+.remediation-history {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Controls
+   ========================================================= */
+
+.remediation-history__controls {
+  display: grid;
+
+  grid-template-columns:
+    minmax(20rem, 1fr)
+    repeat(
+      6,
+      minmax(8.5rem, auto)
+    )
+    auto;
+
+  align-items: flex-end;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.remediation-history__search {
+  min-width: 0;
+}
+
+
+.remediation-history__controls
+.ui-select {
+  width: 100%;
+}
+
+
+.remediation-history__context {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.remediation-history__context svg {
+  color:
+    var(--color-brand-400);
+}
+
+
+.remediation-history__context strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Header / Item Grid
+   ========================================================= */
+
+.remediation-history__header,
+.remediation-history__item {
+  display: grid;
+
+  grid-template-columns:
+    minmax(22rem, 1.55fr)
+    minmax(10rem, 0.75fr)
+    7rem
+    8rem
+    8rem
+    8rem
+    10rem
+    6rem
+    10rem
+    2rem;
+
+  align-items: center;
+
+  min-width: 112rem;
+
+  gap:
+    var(--space-3);
+}
+
+
+.remediation-history__header {
+  padding:
+    var(--space-2)
+    var(--space-3);
+
+  color:
+    var(--color-text-muted);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md)
+    var(--radius-md)
+    0
+    0;
+
+  font-size:
+    0.625rem;
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    0.045em;
+}
+
+
+/* =========================================================
+   List
+   ========================================================= */
+
+.remediation-history__list {
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+
+  background:
+    var(--color-surface);
+
+  border-right:
+    1px solid
+    var(--color-border);
+
+  border-bottom:
+    1px solid
+    var(--color-border);
+
+  border-left:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    0
+    0
+    var(--radius-lg)
+    var(--radius-lg);
+}
+
+
+/* =========================================================
+   Item
+   ========================================================= */
+
+.remediation-history__item {
+  width: 100%;
+  min-height: 4.75rem;
+
+  padding:
+    var(--space-3);
+
+  color:
+    inherit;
+
+  text-align: left;
+
+  background:
+    transparent;
+
+  border: 0;
+
+  border-bottom:
+    1px solid
+    var(--color-border-subtle);
+
+  cursor: pointer;
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.remediation-history__item:last-child {
+  border-bottom: 0;
+}
+
+
+.remediation-history__item:hover {
+  background:
+    var(--color-surface-hover);
+}
+
+
+.remediation-history__item:focus {
+  outline: none;
+}
+
+
+.remediation-history__item:focus-visible {
+  position: relative;
+
+  z-index: 1;
+
+  box-shadow:
+    inset
+    0
+    0
+    0
+    var(--focus-ring-width)
+    var(--focus-ring-color);
+}
+
+
+/* =========================================================
+   Identity
+   ========================================================= */
+
+.remediation-history__identity {
+  display: flex;
+  align-items: flex-start;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+}
+
+
+.remediation-history__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.25rem;
+  height: 2.25rem;
+
+  flex: 0 0 auto;
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.remediation-history__icon--succeeded {
+  color:
+    var(--color-success);
+
+  background:
+    var(--color-success-soft);
+
+  border-color:
+    var(--color-success-border);
+}
+
+
+.remediation-history__icon--failed,
+.remediation-history__icon--rejected {
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+
+  border-color:
+    var(--color-critical-border);
+}
+
+
+.remediation-history__icon--rolled-back {
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-warning-soft);
+
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.remediation-history__identity-copy {
+  min-width: 0;
+}
+
+
+.remediation-history__title-row {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+
+.remediation-history__id {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-brand-400);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.remediation-history__title-row strong {
+  min-width: 0;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.remediation-history__description {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.remediation-history__identity-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+.remediation-history__identity-meta span {
+  display: inline-flex;
+  align-items: center;
+
+  gap:
+    var(--space-1);
+}
+
+
+.remediation-history__identity-meta strong {
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+.remediation-history__rollback {
+  color:
+    var(--color-warning);
+}
+
+
+/* =========================================================
+   Resource / Actor
+   ========================================================= */
+
+.remediation-history__resource,
+.remediation-history__actor {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+
+.remediation-history__resource > svg,
+.remediation-history__actor > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-text-muted);
+}
+
+
+.remediation-history__resource > div,
+.remediation-history__actor > div {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+
+.remediation-history__resource span,
+.remediation-history__actor span {
+  overflow: hidden;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.remediation-history__resource small,
+.remediation-history__actor small {
+  margin-top:
+    0.15rem;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Outcome
+   ========================================================= */
+
+.remediation-history__outcome,
+.remediation-history__verification,
+.remediation-history__trigger {
+  display: inline-flex;
+  align-items: center;
+
+  width: fit-content;
+
+  gap:
+    var(--space-1);
+
+  padding:
+    0.13rem
+    0.4rem;
+
+  color:
+    var(--color-text-secondary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-sm);
+
+  font-size:
+    0.625rem;
+
+  font-weight:
+    var(--font-weight-medium);
+
+  white-space:
+    nowrap;
+}
+
+
+.remediation-history__outcome--succeeded {
+  color:
+    var(--color-success);
+
+  background:
+    var(--color-success-soft);
+
+  border-color:
+    var(--color-success-border);
+}
+
+
+.remediation-history__outcome--failed,
+.remediation-history__outcome--rejected {
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+
+  border-color:
+    var(--color-critical-border);
+}
+
+
+.remediation-history__outcome--rolled-back {
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-warning-soft);
+
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.remediation-history__outcome--cancelled,
+.remediation-history__outcome--expired {
+  color:
+    var(--color-text-muted);
+}
+
+
+/* =========================================================
+   Verification
+   ========================================================= */
+
+.remediation-history__verification--passed {
+  color:
+    var(--color-success);
+
+  border-color:
+    var(--color-success-border);
+}
+
+
+.remediation-history__verification--failed {
+  color:
+    var(--color-critical);
+
+  border-color:
+    var(--color-critical-border);
+}
+
+
+.remediation-history__verification--skipped {
+  color:
+    var(--color-text-muted);
+}
+
+
+/* =========================================================
+   Trigger
+   ========================================================= */
+
+.remediation-history__trigger {
+  color:
+    var(--color-text-tertiary);
+}
+
+
+/* =========================================================
+   Duration / Time
+   ========================================================= */
+
+.remediation-history__duration {
+  display: inline-flex;
+  align-items: center;
+
+  gap:
+    var(--space-1);
+
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  white-space:
+    nowrap;
+}
+
+
+.remediation-history__duration svg {
+  color:
+    var(--color-text-muted);
+}
+
+
+.remediation-history__timestamp {
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   Chevron
+   ========================================================= */
+
+.remediation-history__chevron {
+  color:
+    var(--color-text-muted);
+
+  transition:
+    color
+      var(--duration-fast)
+      var(--ease-standard),
+    transform
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.remediation-history__item:hover
+.remediation-history__chevron {
+  color:
+    var(--color-brand-400);
+
+  transform:
+    translateX(2px);
+}
+
+
+/* =========================================================
+   Loading
+   ========================================================= */
+
+.remediation-history__item--loading {
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    5rem;
+
+  min-width: 0;
+
+  cursor: default;
+}
+
+
+.remediation-history__skeleton-icon {
+  position: relative;
+
+  width: 2.25rem;
+  height: 2.25rem;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.remediation-history__skeleton-content {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+
+.remediation-history__skeleton {
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.remediation-history__skeleton--title {
+  width: 48%;
+  height: 0.7rem;
+}
+
+
+.remediation-history__skeleton--description {
+  width: 74%;
+  height: 0.6rem;
+}
+
+
+.remediation-history__skeleton--metadata {
+  width: 38%;
+  height: 0.5rem;
+}
+
+
+.remediation-history__skeleton--value {
+  width: 3.5rem;
+  height: 0.7rem;
+}
+
+
+.remediation-history__skeleton::after,
+.remediation-history__skeleton-icon::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    remediation-history-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes remediation-history-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1600px) {
+  .remediation-history__controls {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+  }
+
+  .remediation-history__search {
+    grid-column:
+      1 / -1;
+  }
+}
+
+
+@media (max-width: 900px) {
+  .remediation-history__controls {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 520px) {
+  .remediation-history__controls {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .remediation-history__search {
+    grid-column:
+      auto;
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .remediation-history__item,
+  .remediation-history__chevron {
+    transition: none;
+  }
+
+  .remediation-history__item:hover
+  .remediation-history__chevron {
+    transform: none;
+  }
+
+  .remediation-history__skeleton::after,
+  .remediation-history__skeleton-icon::after {
+    animation: none;
+  }
+}

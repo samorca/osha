@@ -1,0 +1,335 @@
+/* =========================================================
+   OSHA Console
+   Kubernetes Cluster Health
+   ========================================================= */
+
+.cluster-health {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Summary
+   --------------------------------------------------------- */
+
+.cluster-health__summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+/* ---------------------------------------------------------
+   Summary Item
+   --------------------------------------------------------- */
+
+.cluster-health__item {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.cluster-health__item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 2.25rem;
+  height: 2.25rem;
+
+  color:
+    var(--color-resource-kubernetes);
+
+  background:
+    rgba(50, 108, 229, 0.1);
+
+  border:
+    1px solid
+    rgba(50, 108, 229, 0.18);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.cluster-health__item-content {
+  min-width: 0;
+}
+
+
+.cluster-health__item-value {
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xl);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+
+  line-height: 1;
+}
+
+
+.cluster-health__item-label {
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+.cluster-health__item-description {
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* ---------------------------------------------------------
+   Utilization
+   --------------------------------------------------------- */
+
+.cluster-health__utilization {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-4);
+
+  margin-top:
+    var(--space-4);
+
+  padding-top:
+    var(--space-4);
+
+  border-top:
+    1px solid
+    var(--color-border-subtle);
+}
+
+
+.cluster-health__gauge {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 9rem;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.cluster-health__gauge-heading {
+  position: absolute;
+
+  top:
+    var(--space-3);
+
+  left:
+    var(--space-3);
+
+  display: inline-flex;
+  align-items: center;
+
+  gap:
+    var(--space-2);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+.cluster-health__gauge-heading svg {
+  color:
+    var(--color-resource-kubernetes);
+}
+
+
+/* ---------------------------------------------------------
+   Loading
+   --------------------------------------------------------- */
+
+.cluster-health__item-skeleton,
+.cluster-health__gauge-skeleton {
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.cluster-health__item-skeleton {
+  width: 3rem;
+  height: 1.25rem;
+}
+
+
+.cluster-health__gauge-skeleton {
+  width: 7.5rem;
+  height: 4rem;
+
+  border-radius:
+    5rem 5rem
+    var(--radius-md)
+    var(--radius-md);
+}
+
+
+.cluster-health__item-skeleton::after,
+.cluster-health__gauge-skeleton::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    cluster-health-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes cluster-health-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Compact
+   --------------------------------------------------------- */
+
+.cluster-health--compact
+.cluster-health__summary {
+  gap:
+    var(--space-2);
+}
+
+
+.cluster-health--compact
+.cluster-health__item {
+  padding:
+    var(--space-2)
+    var(--space-3);
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 850px) {
+  .cluster-health__summary {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+
+@media (max-width: 650px) {
+  .cluster-health__utilization {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Reduced Motion
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .cluster-health__item-skeleton::after,
+  .cluster-health__gauge-skeleton::after {
+    animation: none;
+  }
+}

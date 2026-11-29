@@ -1,0 +1,241 @@
+/* =========================================================
+   OSHA Console
+   Data Source Navigation
+   ========================================================= */
+
+.data-source-navigation {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+
+  gap:
+    var(--space-1);
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-1);
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+
+  scrollbar-width: none;
+}
+
+
+.data-source-navigation::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* =========================================================
+   Link
+   ========================================================= */
+
+.data-source-navigation__link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+
+  min-height: 2rem;
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  text-decoration:
+    none;
+
+  white-space:
+    nowrap;
+
+  background:
+    transparent;
+
+  border:
+    1px solid
+    transparent;
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-medium);
+
+  transition:
+    color
+      var(--duration-fast)
+      var(--ease-standard),
+    background-color
+      var(--duration-fast)
+      var(--ease-standard),
+    border-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+/* =========================================================
+   Hover
+   ========================================================= */
+
+.data-source-navigation__link:hover {
+  color:
+    var(--color-text-primary);
+
+  background:
+    var(--color-surface-hover);
+}
+
+
+/* =========================================================
+   Icon
+   ========================================================= */
+
+.data-source-navigation__link svg {
+  flex:
+    0 0 auto;
+
+  color:
+    var(--color-text-muted);
+
+  transition:
+    color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.data-source-navigation__link:hover svg {
+  color:
+    var(--color-text-secondary);
+}
+
+
+/* =========================================================
+   Active
+   ========================================================= */
+
+.data-source-navigation__link--active {
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.09);
+
+  border-color:
+    rgba(6, 182, 212, 0.14);
+}
+
+
+.data-source-navigation__link--active svg {
+  color:
+    var(--color-brand-400);
+}
+
+
+/* =========================================================
+   Pending
+   ========================================================= */
+
+.data-source-navigation__link--pending {
+  opacity:
+    0.6;
+}
+
+
+/* =========================================================
+   Focus
+   ========================================================= */
+
+.data-source-navigation__link:focus {
+  outline:
+    none;
+}
+
+
+.data-source-navigation__link:focus-visible {
+  outline:
+    var(--focus-ring-width)
+    solid
+    var(--focus-ring-color);
+
+  outline-offset:
+    var(--focus-ring-offset);
+}
+
+
+/* =========================================================
+   Compact
+   ========================================================= */
+
+.data-source-navigation--compact {
+  margin-bottom:
+    var(--space-3);
+}
+
+
+.data-source-navigation--compact
+.data-source-navigation__link {
+  min-height:
+    1.8rem;
+
+  padding:
+    0
+    var(--space-2);
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 720px) {
+  .data-source-navigation {
+    scroll-padding-inline:
+      var(--space-2);
+  }
+
+  .data-source-navigation__link {
+    padding:
+      0
+      var(--space-3);
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .data-source-navigation__link,
+  .data-source-navigation__link svg {
+    transition:
+      none;
+  }
+}

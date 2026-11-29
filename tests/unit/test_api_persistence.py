@@ -8,8 +8,12 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from src.api.errors import ResourceConflictError
+from src.api.errors import (
+    RemediationVersionConflictAPIError,
+    ResourceConflictError,
+)
 from src.api.persistence import (
+    SQLAlchemyAutomationRuleRepository,
     SQLAlchemyDecisionRepository,
     SQLAlchemyIncidentRepository,
     SQLAlchemyRemediationRepository,
@@ -209,3 +213,97 @@ def test_decision_repository_round_trips_policy_results_and_idempotency(sessions
     assert asyncio_run(
         repository.find_by_idempotency_key("decision-key-1")
     ) == loaded
+
+
+def test_automation_rule_repository_persists_versions_and_tombstones(sessions) -> None:
+    repository = SQLAlchemyAutomationRuleRepository(sessions)
+    tenant_id = "tenant-test"
+    now = datetime.now(timezone.utc).isoformat()
+    rule = {
+        "rule_id": "rule-test",
+        "version": 1,
+        "name": "High CPU",
+        "description": None,
+        "device_id": "cpu",
+        "metric": "cpu",
+        "operator": "gt",
+        "threshold": 80.0,
+        "incident_id": "inc-test",
+        "candidate_action": "restart",
+        "target": {},
+        "context": {},
+        "plan_title": "Review high CPU",
+        "plan_description": None,
+        "risk": "high",
+        "steps": [{
+            "step_id": "step-1",
+            "action": "restart",
+            "provider": "kubernetes",
+            "target": {},
+            "parameters": {},
+            "timeout_seconds": 300,
+            "reversible": False,
+            "rollback_action": None,
+        }],
+        "enabled": True,
+        "created_at": now,
+        "updated_at": now,
+        "last_evaluated_at": None,
+        "last_evaluated_value": None,
+        "last_triggered_at": None,
+        "last_plan_id": None,
+    }
+
+    asyncio.run(
+        repository.create(
+            rule,
+            tenant_id=tenant_id,
+            actor_id="operator",
+            request_id="request-1",
+            correlation_id=None,
+        )
+    )
+    assert asyncio.run(repository.get("rule-test", tenant_id=tenant_id)) == rule
+    assert len(asyncio.run(repository.list(tenant_id=tenant_id))) == 1
+    assert asyncio.run(repository.list(tenant_id="other-tenant")) == []
+
+    updated = {
+        **rule,
+        "version": 2,
+        "enabled": False,
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+    }
+    asyncio.run(
+        repository.update(
+            updated,
+            expected_version=1,
+            tenant_id=tenant_id,
+            actor_id="operator",
+            request_id="request-2",
+            correlation_id=None,
+        )
+    )
+    with pytest.raises(RemediationVersionConflictAPIError):
+        asyncio.run(
+            repository.update(
+                updated,
+                expected_version=1,
+                tenant_id=tenant_id,
+                actor_id="operator",
+                request_id="request-3",
+                correlation_id=None,
+            )
+        )
+
+    asyncio.run(
+        repository.delete(
+            "rule-test",
+            expected_version=2,
+            tenant_id=tenant_id,
+            actor_id="operator",
+            request_id="request-4",
+            correlation_id=None,
+        )
+    )
+    assert asyncio.run(repository.get("rule-test", tenant_id=tenant_id)) is None
+    assert asyncio.run(repository.list(tenant_id=tenant_id)) == []

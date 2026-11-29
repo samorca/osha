@@ -1,0 +1,541 @@
+/* =========================================================
+   OSHA Console
+   Kubernetes Workload Status
+   ========================================================= */
+
+.workload-status {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Summary
+   --------------------------------------------------------- */
+
+.workload-status__summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+/* ---------------------------------------------------------
+   Summary Metric
+   --------------------------------------------------------- */
+
+.workload-status__metric {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.workload-status__metric-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 2rem;
+  height: 2rem;
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-surface-secondary);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.workload-status__metric-content {
+  min-width: 0;
+}
+
+
+.workload-status__metric-value {
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-lg);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+
+  line-height: 1;
+}
+
+
+.workload-status__metric-label {
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+/* ---------------------------------------------------------
+   Summary Tones
+   --------------------------------------------------------- */
+
+.workload-status__metric--healthy
+.workload-status__metric-icon {
+  color:
+    var(--color-success);
+
+  background:
+    var(--color-success-soft);
+}
+
+
+.workload-status__metric--warning
+.workload-status__metric-icon {
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-warning-soft);
+}
+
+
+.workload-status__metric--critical
+.workload-status__metric-icon {
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+}
+
+
+.workload-status__metric--info
+.workload-status__metric-icon {
+  color:
+    var(--color-info);
+
+  background:
+    var(--color-info-soft);
+}
+
+
+/* ---------------------------------------------------------
+   Workload Types
+   --------------------------------------------------------- */
+
+.workload-status__types {
+  margin-top:
+    var(--space-5);
+
+  padding-top:
+    var(--space-4);
+
+  border-top:
+    1px solid
+    var(--color-border-subtle);
+}
+
+
+.workload-status__types-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-3);
+}
+
+
+.workload-status__types-header > svg {
+  color:
+    var(--color-text-muted);
+}
+
+
+.workload-status__types-title {
+  margin: 0;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    0.055em;
+}
+
+
+.workload-status__types-description {
+  margin-top:
+    var(--space-1);
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+}
+
+
+.workload-status__types-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    var(--space-3);
+}
+
+
+/* ---------------------------------------------------------
+   Workload Type Card
+   --------------------------------------------------------- */
+
+.workload-status__type {
+  min-width: 0;
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.workload-status__type-heading {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap:
+    var(--space-2);
+}
+
+
+.workload-status__type-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 1.75rem;
+  height: 1.75rem;
+
+  color:
+    var(--color-resource-kubernetes);
+
+  background:
+    rgba(50, 108, 229, 0.08);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.workload-status__type-label {
+  overflow: hidden;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-medium);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.workload-status__type-total {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+/* ---------------------------------------------------------
+   Workload Breakdown
+   --------------------------------------------------------- */
+
+.workload-status__type-breakdown {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-3);
+}
+
+
+.workload-status__type-state {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+.workload-status__type-state small {
+  margin-top:
+    0.15rem;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-sans);
+
+  font-size:
+    0.625rem;
+
+  font-weight:
+    var(--font-weight-normal);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.workload-status__type-state--healthy {
+  color:
+    var(--color-success);
+}
+
+
+.workload-status__type-state--warning {
+  color:
+    var(--color-warning);
+}
+
+
+.workload-status__type-state--critical {
+  color:
+    var(--color-critical);
+}
+
+
+/* ---------------------------------------------------------
+   Loading
+   --------------------------------------------------------- */
+
+.workload-status__metric-skeleton,
+.workload-status__type-total-skeleton {
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.workload-status__metric-skeleton {
+  width: 2.5rem;
+  height: 1rem;
+}
+
+
+.workload-status__type-total-skeleton {
+  width: 2rem;
+  height: 0.7rem;
+}
+
+
+.workload-status__metric-skeleton::after,
+.workload-status__type-total-skeleton::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    workload-status-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes workload-status-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Compact
+   --------------------------------------------------------- */
+
+.workload-status--compact
+.workload-status__summary {
+  gap:
+    var(--space-2);
+}
+
+
+.workload-status--compact
+.workload-status__metric {
+  padding:
+    var(--space-2);
+}
+
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .workload-status__summary {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 750px) {
+  .workload-status__summary {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .workload-status__types-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+
+@media (max-width: 450px) {
+  .workload-status__summary {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .workload-status__type-breakdown {
+    gap:
+      var(--space-1);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Reduced Motion
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .workload-status__metric-skeleton::after,
+  .workload-status__type-total-skeleton::after {
+    animation: none;
+  }
+}

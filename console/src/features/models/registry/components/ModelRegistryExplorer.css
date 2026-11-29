@@ -1,0 +1,1062 @@
+/* =========================================================
+   OSHA Console
+   Model Registry Explorer
+   ========================================================= */
+
+.model-registry-explorer {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Screen Reader
+   ========================================================= */
+
+.model-registry-explorer__sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+
+  white-space: nowrap;
+
+  border: 0;
+}
+
+
+/* =========================================================
+   Controls
+   ========================================================= */
+
+.model-registry-explorer__controls {
+  display: grid;
+
+  grid-template-columns:
+    minmax(20rem, 1fr)
+    repeat(
+      5,
+      minmax(9rem, auto)
+    )
+    auto;
+
+  align-items: flex-end;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.model-registry-explorer__search {
+  min-width: 0;
+}
+
+
+.model-registry-explorer__controls
+.ui-select {
+  width: 100%;
+}
+
+
+.model-registry-explorer__context {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height:
+    var(--input-height-sm);
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-surface);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.model-registry-explorer__context svg {
+  color:
+    var(--color-brand-400);
+}
+
+
+.model-registry-explorer__context strong {
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* =========================================================
+   Grid
+   ========================================================= */
+
+.model-registry-explorer__header,
+.model-registry-explorer__item {
+  display: grid;
+
+  grid-template-columns:
+    minmax(22rem, 1.55fr)
+    minmax(10rem, 0.75fr)
+    8rem
+    7rem
+    10rem
+    7rem
+    9rem
+    10rem
+    2rem;
+
+  align-items: center;
+
+  min-width:
+    108rem;
+
+  gap:
+    var(--space-3);
+}
+
+
+.model-registry-explorer__header {
+  padding:
+    var(--space-2)
+    var(--space-3);
+
+  color:
+    var(--color-text-muted);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md)
+    var(--radius-md)
+    0
+    0;
+
+  font-size:
+    0.625rem;
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  letter-spacing:
+    0.045em;
+
+  text-transform:
+    uppercase;
+}
+
+
+/* =========================================================
+   List
+   ========================================================= */
+
+.model-registry-explorer__list {
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+
+  background:
+    var(--color-surface);
+
+  border-right:
+    1px solid
+    var(--color-border);
+
+  border-bottom:
+    1px solid
+    var(--color-border);
+
+  border-left:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    0
+    0
+    var(--radius-lg)
+    var(--radius-lg);
+}
+
+
+.model-registry-explorer__empty {
+  padding:
+    var(--space-5);
+}
+
+
+/* =========================================================
+   Model Row
+   ========================================================= */
+
+.model-registry-explorer__item {
+  width: 100%;
+
+  min-height:
+    4.75rem;
+
+  padding:
+    var(--space-3);
+
+  color:
+    inherit;
+
+  text-align:
+    left;
+
+  background:
+    transparent;
+
+  border:
+    0;
+
+  border-bottom:
+    1px solid
+    var(--color-border-subtle);
+
+  cursor:
+    pointer;
+
+  transition:
+    background-color
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.model-registry-explorer__item:last-child {
+  border-bottom: 0;
+}
+
+
+.model-registry-explorer__item:hover {
+  background:
+    var(--color-surface-hover);
+}
+
+
+.model-registry-explorer__item:focus {
+  outline: none;
+}
+
+
+.model-registry-explorer__item:focus-visible {
+  position: relative;
+
+  z-index: 1;
+
+  box-shadow:
+    inset
+    0
+    0
+    0
+    var(--focus-ring-width)
+    var(--focus-ring-color);
+}
+
+
+/* =========================================================
+   Identity
+   ========================================================= */
+
+.model-registry-explorer__identity {
+  display: flex;
+  align-items: flex-start;
+
+  min-width: 0;
+
+  gap:
+    var(--space-3);
+}
+
+
+.model-registry-explorer__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.25rem;
+  height: 2.25rem;
+
+  flex: 0 0 auto;
+
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.07);
+
+  border:
+    1px solid
+    rgba(6, 182, 212, 0.14);
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.model-registry-explorer__icon--anomaly-detection,
+.model-registry-explorer__icon--forecasting {
+  color:
+    var(--color-info);
+
+  background:
+    var(--color-info-soft);
+
+  border-color:
+    var(--color-info-border);
+}
+
+
+.model-registry-explorer__icon--root-cause,
+.model-registry-explorer__icon--large-language-model {
+  color:
+    var(--color-warning);
+
+  background:
+    var(--color-warning-soft);
+
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.model-registry-explorer__icon--embedding,
+.model-registry-explorer__icon--correlation {
+  color:
+    var(--color-success);
+
+  background:
+    var(--color-success-soft);
+
+  border-color:
+    var(--color-success-border);
+}
+
+
+.model-registry-explorer__identity-copy {
+  min-width: 0;
+}
+
+
+.model-registry-explorer__title-row {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+
+.model-registry-explorer__version {
+  flex: 0 0 auto;
+
+  padding:
+    0.1rem
+    0.35rem;
+
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.06);
+
+  border:
+    1px solid
+    rgba(6, 182, 212, 0.12);
+
+  border-radius:
+    var(--radius-sm);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.6rem;
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.model-registry-explorer__title-row strong {
+  min-width: 0;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.model-registry-explorer__description {
+  display: block;
+
+  margin-top:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-tertiary);
+
+  font-size:
+    0.6875rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.model-registry-explorer__identity-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-2);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+.model-registry-explorer__identity-meta strong {
+  color:
+    var(--color-text-secondary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+/* =========================================================
+   Framework
+   ========================================================= */
+
+.model-registry-explorer__framework {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+
+.model-registry-explorer__framework > svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-text-muted);
+}
+
+
+.model-registry-explorer__framework > div {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+
+.model-registry-explorer__framework span,
+.model-registry-explorer__framework small {
+  overflow: hidden;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.model-registry-explorer__framework span {
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.model-registry-explorer__framework small {
+  margin-top:
+    0.15rem;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+/* =========================================================
+   State
+   ========================================================= */
+
+.model-registry-explorer__state {
+  display: inline-flex;
+  align-items: center;
+
+  width: fit-content;
+
+  gap:
+    var(--space-1);
+
+  padding:
+    0.13rem
+    0.4rem;
+
+  color:
+    var(--color-text-secondary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-sm);
+
+  font-size:
+    0.625rem;
+
+  font-weight:
+    var(--font-weight-medium);
+
+  white-space:
+    nowrap;
+}
+
+
+.model-registry-explorer__state--validated,
+.model-registry-explorer__state--approved {
+  color:
+    var(--color-success);
+
+  border-color:
+    var(--color-success-border);
+}
+
+
+.model-registry-explorer__state--deployed {
+  color:
+    var(--color-brand-300);
+
+  background:
+    rgba(6, 182, 212, 0.07);
+
+  border-color:
+    rgba(6, 182, 212, 0.18);
+}
+
+
+.model-registry-explorer__state--draft,
+.model-registry-explorer__state--paused {
+  color:
+    var(--color-warning);
+
+  border-color:
+    var(--color-warning-border);
+}
+
+
+.model-registry-explorer__state--blocked {
+  color:
+    var(--color-critical);
+
+  background:
+    var(--color-critical-soft);
+
+  border-color:
+    var(--color-critical-border);
+}
+
+
+.model-registry-explorer__state--deprecated,
+.model-registry-explorer__state--archived {
+  color:
+    var(--color-text-muted);
+}
+
+
+/* =========================================================
+   Deployment Count
+   ========================================================= */
+
+.model-registry-explorer__deployments {
+  min-width: 0;
+}
+
+
+.model-registry-explorer__deployments strong {
+  display: block;
+
+  color:
+    var(--color-text-primary);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.model-registry-explorer__deployments span {
+  display: block;
+
+  margin-top:
+    0.15rem;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    0.625rem;
+}
+
+
+/* =========================================================
+   Evaluation
+   ========================================================= */
+
+.model-registry-explorer__evaluation {
+  width: 100%;
+  min-width: 0;
+}
+
+
+.model-registry-explorer__evaluation-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap:
+    var(--space-2);
+
+  margin-bottom:
+    0.3rem;
+}
+
+
+.model-registry-explorer__evaluation-heading span,
+.model-registry-explorer__evaluation-heading small {
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  white-space:
+    nowrap;
+}
+
+
+.model-registry-explorer__evaluation-heading span {
+  color:
+    var(--color-text-secondary);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.model-registry-explorer__evaluation-heading small {
+  color:
+    var(--color-text-muted);
+}
+
+
+.model-registry-explorer__evaluation-track {
+  width: 100%;
+  height: 0.3rem;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+
+  border-radius:
+    var(--radius-full);
+}
+
+
+.model-registry-explorer__evaluation-value {
+  height: 100%;
+
+  background:
+    var(--color-success);
+
+  border-radius:
+    inherit;
+
+  transition:
+    width
+      var(--duration-normal)
+      var(--ease-standard);
+}
+
+
+/* =========================================================
+   Timestamp / Chevron
+   ========================================================= */
+
+.model-registry-explorer__timestamp {
+  display: inline-flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap:
+    var(--space-1);
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-family:
+    var(--font-family-mono);
+
+  font-size:
+    0.625rem;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.model-registry-explorer__timestamp svg {
+  flex: 0 0 auto;
+}
+
+
+.model-registry-explorer__chevron {
+  color:
+    var(--color-text-muted);
+
+  transition:
+    color
+      var(--duration-fast)
+      var(--ease-standard),
+    transform
+      var(--duration-fast)
+      var(--ease-standard);
+}
+
+
+.model-registry-explorer__item:hover
+.model-registry-explorer__chevron {
+  color:
+    var(--color-brand-400);
+
+  transform:
+    translateX(2px);
+}
+
+
+/* =========================================================
+   Notice
+   ========================================================= */
+
+.model-registry-explorer__notice {
+  display: flex;
+  align-items: flex-start;
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-3);
+
+  padding:
+    var(--space-3);
+
+  color:
+    var(--color-text-tertiary);
+
+  background:
+    var(--color-warning-soft);
+
+  border:
+    1px solid
+    var(--color-warning-border);
+
+  border-radius:
+    var(--radius-md);
+
+  font-size:
+    0.6875rem;
+
+  line-height:
+    var(--line-height-relaxed);
+}
+
+
+.model-registry-explorer__notice svg {
+  flex: 0 0 auto;
+
+  color:
+    var(--color-warning);
+}
+
+
+/* =========================================================
+   Loading
+   ========================================================= */
+
+.model-registry-explorer__item--loading {
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    5rem;
+
+  min-width: 0;
+
+  cursor: default;
+}
+
+
+.model-registry-explorer__skeleton-icon,
+.model-registry-explorer__skeleton {
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface-tertiary);
+}
+
+
+.model-registry-explorer__skeleton-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+
+  border-radius:
+    var(--radius-md);
+}
+
+
+.model-registry-explorer__skeleton-copy {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap:
+    var(--space-2);
+}
+
+
+.model-registry-explorer__skeleton {
+  border-radius:
+    var(--radius-sm);
+}
+
+
+.model-registry-explorer__skeleton--title {
+  width: 48%;
+  height: 0.7rem;
+}
+
+
+.model-registry-explorer__skeleton--description {
+  width: 74%;
+  height: 0.6rem;
+}
+
+
+.model-registry-explorer__skeleton--metadata {
+  width: 42%;
+  height: 0.5rem;
+}
+
+
+.model-registry-explorer__skeleton--value {
+  width: 3.5rem;
+  height: 0.7rem;
+}
+
+
+.model-registry-explorer__skeleton::after,
+.model-registry-explorer__skeleton-icon::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+
+  transform:
+    translateX(-100%);
+
+  animation:
+    model-registry-shimmer
+    1.6s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes model-registry-shimmer {
+  to {
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1500px) {
+  .model-registry-explorer__controls {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+  }
+
+  .model-registry-explorer__search {
+    grid-column:
+      1 / -1;
+  }
+}
+
+
+@media (max-width: 900px) {
+  .model-registry-explorer__controls {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 520px) {
+  .model-registry-explorer__controls {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .model-registry-explorer__search {
+    grid-column:
+      auto;
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .model-registry-explorer__item,
+  .model-registry-explorer__chevron,
+  .model-registry-explorer__evaluation-value {
+    transition: none;
+  }
+
+  .model-registry-explorer__item:hover
+  .model-registry-explorer__chevron {
+    transform: none;
+  }
+
+  .model-registry-explorer__skeleton::after,
+  .model-registry-explorer__skeleton-icon::after {
+    animation: none;
+  }
+}

@@ -13,6 +13,13 @@
 export const ROUTES = {
   root: "/",
 
+  login: "/login",
+
+  app: {
+    root: "/app",
+    findings: "/app/findings",
+  },
+
   overview: "/overview",
 
   infrastructure: {
@@ -46,6 +53,8 @@ export const ROUTES = {
 
   incidents: {
     root: "/incidents",
+    active: "/incidents/active",
+    resolved: "/incidents/resolved",
   },
 
   remediation: {
@@ -58,26 +67,56 @@ export const ROUTES = {
 
   automation: {
     root: "/automation",
+    policies: "/automation/policies",
+    actions: "/automation/actions",
+    runs: "/automation/runs",
+    safety: "/automation/safety",
   },
 
   models: {
     root: "/models",
+    registry: "/models/registry",
+    deployments: "/models/deployments",
+    evaluation: "/models/evaluation",
+    inference: "/models/inference",
+    governance: "/models/governance",
   },
 
   security: {
     root: "/security",
+    findings: "/security/findings",
+    vulnerabilities: "/security/vulnerabilities",
+    identity: "/security/identity",
+    secrets: "/security/secrets",
+    policies: "/security/policies",
   },
 
   sources: {
     root: "/sources",
+    cloud: "/sources/cloud",
+    kubernetes: "/sources/kubernetes",
+    observability: "/sources/observability",
+    databases: "/sources/databases",
+    integrations: "/sources/integrations",
   },
 
   audit: {
     root: "/audit",
+    events: "/audit/events",
+    access: "/audit/access",
+    decisions: "/audit/decisions",
+    exports: "/audit/exports",
+    retention: "/audit/retention",
   },
 
   settings: {
     root: "/settings",
+    organization: "/settings/organization",
+    integrations: "/settings/integrations",
+    notifications: "/settings/notifications",
+    data: "/settings/data",
+    api: "/settings/api",
+    advanced: "/settings/advanced",
   },
 } as const;
 
@@ -130,6 +169,7 @@ export function sourceRoute(sourceId: string): string {
  * definitions rather than application links.
  */
 export const ROUTE_PATTERNS = {
+  appFinding: `${ROUTES.app.findings}/:findingId`,
   resource: `${ROUTES.infrastructure.resources}/:resourceId`,
   incident: `${ROUTES.incidents.root}/:incidentId`,
   anomaly: `${ROUTES.intelligence.anomalies}/:anomalyId`,

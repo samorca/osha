@@ -7,6 +7,7 @@ import {
   Position,
   ReactFlow,
   ReactFlowProvider,
+  useReactFlow,
 } from "@xyflow/react";
 
 import type {
@@ -18,6 +19,11 @@ import type {
 
 import type {
   ReactNode,
+} from "react";
+
+import {
+  useEffect,
+  useMemo,
 } from "react";
 
 import "@xyflow/react/dist/style.css";
@@ -39,11 +45,14 @@ export type TopologyStatus =
 export type TopologyResourceType =
   | "cloud"
   | "cluster"
+  | "namespace"
   | "node"
   | "host"
+  | "deployment"
   | "pod"
   | "container"
   | "service"
+  | "ingress"
   | "network"
   | "storage"
   | "database"
@@ -248,6 +257,34 @@ function TopologyGraphInner({
   onNodeClick,
   className,
 }: TopologyGraphProps) {
+  const reactFlow = useReactFlow();
+  const layoutKey = useMemo(
+    () =>
+      JSON.stringify(
+        nodes.map(({ id, position }) => [
+          id,
+          position.x,
+          position.y,
+        ]),
+      ),
+    [nodes],
+  );
+
+  useEffect(() => {
+    if (!fitView || nodes.length === 0) {
+      return;
+    }
+
+    const frame = requestAnimationFrame(() => {
+      void reactFlow.fitView({
+        padding: 0.02,
+        maxZoom: 1.25,
+      });
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [fitView, layoutKey, nodes.length, reactFlow]);
+
   if (nodes.length === 0) {
     return (
       <div
@@ -372,7 +409,7 @@ function TopologyGraphInner({
         nodeTypes={nodeTypes}
         fitView={fitView}
         fitViewOptions={{
-          padding: 0.2,
+          padding: 0.02,
           maxZoom: 1.25,
         }}
         minZoom={0.2}

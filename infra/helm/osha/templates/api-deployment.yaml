@@ -99,7 +99,7 @@ spec:
 
       serviceAccountName: {{ include "osha.api.serviceAccountName" . }}
 
-      automountServiceAccountToken: {{ .Values.serviceAccount.api.automountServiceAccountToken }}
+      automountServiceAccountToken: false
 
 
       # -------------------------------------------------------------
