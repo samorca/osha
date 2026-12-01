@@ -27,10 +27,12 @@ import {
   getKubernetesTopology,
   getModels,
   getRemediationPlans,
+  getTelemetryRecords,
 } from "@/services/api/endpoints";
 
 import type {
   AcceleratorMetricsResponse,
+  TelemetryRecord,
 } from "@/types/api";
 
 import {
@@ -118,6 +120,10 @@ function numericValue(value: unknown): number | null {
     : null;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
 function getMemoryUtilization(
   metrics?: AcceleratorMetricsResponse["metrics"],
 ): number | null {
@@ -140,6 +146,77 @@ function mean(values: Array<number | null>): number | null {
   );
   return reported.length > 0
     ? reported.reduce((sum, value) => sum + value, 0) / reported.length
+    : null;
+}
+
+function linuxMetricValues(
+  records: TelemetryRecord[],
+  metricName: string,
+): Map<string, { timestamp: number; values: number[] }> {
+  const latestByResource = new Map<
+    string,
+    { timestamp: number; values: number[] }
+  >();
+
+  for (const record of records) {
+    if (record.signal_type !== "metric") {
+      continue;
+    }
+
+    const payload = record.record["payload"];
+    if (!isRecord(payload)) {
+      continue;
+    }
+
+    if (payload["name"] !== metricName) {
+      continue;
+    }
+
+    const value = payload["value"];
+    const timestamp = new Date(record.collected_at).getTime();
+    if (
+      typeof value !== "number" ||
+      !Number.isFinite(value) ||
+      !Number.isFinite(timestamp)
+    ) {
+      continue;
+    }
+
+    const resourceId = record.record["host_id"];
+    const key = typeof resourceId === "string" ? resourceId : record.source;
+    const latest = latestByResource.get(key);
+    if (!latest || timestamp > latest.timestamp) {
+      latestByResource.set(key, { timestamp, values: [value] });
+    } else if (timestamp === latest.timestamp) {
+      latest.values.push(value);
+    }
+  }
+
+  return latestByResource;
+}
+
+function latestMetricAverage(
+  records: TelemetryRecord[],
+  metricName: string,
+): number | null {
+  const latest = linuxMetricValues(records, metricName);
+  return mean(
+    [...latest.values()].map(({ values }) =>
+      values.reduce((sum, value) => sum + value, 0) / values.length,
+    ),
+  );
+}
+
+function latestMetricSum(
+  records: TelemetryRecord[],
+  metricName: string,
+): number | null {
+  const latest = linuxMetricValues(records, metricName);
+  const totals = [...latest.values()].map(({ values }) =>
+    values.reduce((sum, value) => sum + value, 0),
+  );
+  return totals.length > 0
+    ? totals.reduce((sum, value) => sum + value, 0)
     : null;
 }
 
@@ -206,6 +283,26 @@ export function OverviewPage() {
     refetchInterval: REFRESH_INTERVAL,
     retry: 1,
   });
+  const linuxTelemetryQuery = useQuery({
+    queryKey: ["dashboard", "linux-telemetry-metrics"],
+    queryFn: () =>
+      getTelemetryRecords({
+        rangeMinutes: 60,
+        source: "linux",
+        signalTypes: ["metric"],
+        metricNames: [
+          "system.cpu.utilization",
+          "system.memory.utilization",
+          "system.filesystem.utilization",
+          "system.network.io.receive.rate",
+          "system.network.io.transmit.rate",
+          "system.network.speed",
+        ],
+        limit: 1000,
+      }),
+    refetchInterval: REFRESH_INTERVAL,
+    retry: 1,
+  });
 
   const metricDevices = (acceleratorQuery.data?.devices ?? []).filter(
     (device) =>
@@ -228,6 +325,7 @@ export function OverviewPage() {
     incidentsQuery,
     remediationQuery,
     modelsQuery,
+    linuxTelemetryQuery,
   ];
   const hasData = queries.some((query) => query.data !== undefined);
   const hasError =
@@ -271,6 +369,43 @@ export function OverviewPage() {
         { label: "Unknown", value: statusCounts.unknown, color: "var(--color-unknown)" },
       ]
     : [];
+
+  const linuxMetricRecords = linuxTelemetryQuery.data?.records ?? [];
+  const linuxCpuUtilization = latestMetricAverage(
+    linuxMetricRecords,
+    "system.cpu.utilization",
+  );
+  const linuxMemoryUtilization = latestMetricAverage(
+    linuxMetricRecords,
+    "system.memory.utilization",
+  );
+  const storageUtilization = latestMetricAverage(
+    linuxMetricRecords,
+    "system.filesystem.utilization",
+  );
+  const networkReceiveRate = latestMetricSum(
+    linuxMetricRecords,
+    "system.network.io.receive.rate",
+  );
+  const networkTransmitRate = latestMetricSum(
+    linuxMetricRecords,
+    "system.network.io.transmit.rate",
+  );
+  const networkSpeed = latestMetricSum(
+    linuxMetricRecords,
+    "system.network.speed",
+  );
+  const networkUtilization =
+    networkReceiveRate !== null &&
+    networkTransmitRate !== null &&
+    networkSpeed !== null &&
+    networkSpeed > 0
+      ? Math.min(
+          100,
+          ((networkReceiveRate + networkTransmitRate) * 8 / networkSpeed) *
+            100,
+        )
+      : null;
 
   const cpuUtilization = mean(
     metricQueries.map((query) =>
@@ -343,7 +478,8 @@ export function OverviewPage() {
       : undefined;
   const telemetryUnavailable =
     acceleratorQuery.isError ||
-    metricQueries.some((query) => query.isError);
+    metricQueries.some((query) => query.isError) ||
+    linuxTelemetryQuery.isError;
   const modelStatus: OperationalStatus = modelsQuery.data
     ? modelsQuery.isError
       ? "warning"
@@ -364,43 +500,64 @@ export function OverviewPage() {
       id: "cpu",
       type: "cpu" as const,
       label: "CPU",
-      value: cpuUtilization,
+      value: linuxCpuUtilization ?? cpuUtilization,
       unit: "%",
-      status: cpuUtilization === null ? "unknown" as const : "info" as const,
-      description: cpuUtilization === null
+      status:
+        linuxCpuUtilization === null && cpuUtilization === null
+          ? "unknown" as const
+          : "info" as const,
+      description: linuxCpuUtilization === null && cpuUtilization === null
         ? telemetryUnavailable
           ? "CPU telemetry unavailable"
           : "No CPU telemetry reported"
-        : "Mean utilization across reporting devices",
+        : linuxCpuUtilization === null
+          ? "Mean utilization across available devices"
+          : "Latest Linux host CPU utilization",
     },
     {
       id: "memory",
       type: "memory" as const,
       label: "Memory",
-      value: memoryUtilizationPercent,
+      value: linuxMemoryUtilization ?? memoryUtilizationPercent,
       unit: "%",
-      status: memoryUtilizationPercent === null ? "unknown" as const : "info" as const,
-      description: memoryUtilizationPercent === null
+      status:
+        linuxMemoryUtilization === null && memoryUtilizationPercent === null
+          ? "unknown" as const
+          : "info" as const,
+      description:
+        linuxMemoryUtilization === null && memoryUtilizationPercent === null
         ? telemetryUnavailable
           ? "Memory telemetry unavailable"
           : "No memory telemetry reported"
-        : "Mean utilization across reporting devices",
+        : linuxMemoryUtilization === null
+          ? "Mean utilization across available devices"
+          : "Latest Linux host memory utilization",
     },
     {
       id: "storage",
       type: "storage" as const,
       label: "Storage",
-      value: null,
-      status: "unknown" as const,
-      description: "Not reported by available APIs",
+      value: storageUtilization,
+      unit: "%",
+      status: storageUtilization === null ? "unknown" as const : "info" as const,
+      description: storageUtilization === null
+        ? telemetryUnavailable
+          ? "Storage telemetry unavailable"
+          : "No filesystem utilization reported"
+        : "Mean utilization across Linux filesystems",
     },
     {
       id: "network",
       type: "network" as const,
       label: "Network",
-      value: null,
-      status: "unknown" as const,
-      description: "Not reported by available APIs",
+      value: networkUtilization,
+      unit: "%",
+      status: networkUtilization === null ? "unknown" as const : "info" as const,
+      description: networkUtilization === null
+        ? telemetryUnavailable
+          ? "Network telemetry unavailable"
+          : "No network throughput or link speed reported"
+        : "Latest receive and transmit rate as a share of link speed",
     },
   ];
 
@@ -507,7 +664,8 @@ export function OverviewPage() {
           description=""
           loading={
             !acceleratorQuery.data ||
-            metricQueries.some((query) => query.isPending)
+            metricQueries.some((query) => query.isPending) ||
+            linuxTelemetryQuery.isPending
           }
         />
       </ContentSection>
@@ -737,11 +895,11 @@ export function OverviewPage() {
 
       <ContentSection
         title="Needs Attention"
-        description="Incidents and operational findings requiring investigation."
+        description="Active incidents reported by the incidents API."
       >
         <ContentGrid columns={12}>
 
-          <div className="content-span-7">
+          <div className="content-span-12">
             <ActiveIncidents
               incidents={activeIncidents}
               totalCount={activeIncidents.length}
@@ -754,50 +912,6 @@ export function OverviewPage() {
               maxItems={5}
             />
           </div>
-
-
-          <Card className="content-span-5">
-            <CardHeader
-              title="Operational Findings"
-              description="Anomalies, correlations, predictions, and root-cause findings."
-              icon={
-                <BrainCircuit
-                  size={16}
-                  strokeWidth={1.8}
-                />
-              }
-              action={
-                <Link
-                  to={
-                    ROUTES.intelligence.anomalies
-                  }
-                  className="overview-page__header-link"
-                >
-                  Intelligence
-
-                  <ChevronRight
-                    size={13}
-                    strokeWidth={1.8}
-                    aria-hidden="true"
-                  />
-                </Link>
-              }
-            />
-
-            <CardContent>
-              <EmptyState
-                title="No live findings feed"
-                description="The current API does not expose a live anomaly or root-cause findings list."
-                icon={
-                  <BrainCircuit
-                    size={24}
-                    strokeWidth={1.8}
-                  />
-                }
-                compact
-              />
-            </CardContent>
-          </Card>
 
         </ContentGrid>
       </ContentSection>
@@ -1224,14 +1338,6 @@ export function OverviewPage() {
               }
               size="sm"
             />
-          </div>
-
-          <div className="overview-page__platform-item">
-            <span>
-              Security
-            </span>
-
-            <strong>Not reported</strong>
           </div>
 
         </div>

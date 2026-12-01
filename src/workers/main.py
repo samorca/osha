@@ -18,6 +18,9 @@ from src.frameworks import FrameworkApplication
 
 
 SUPPORTED_SOURCES = ("linux", "kubernetes", "openstack")
+KUBERNETES_SERVICE_ACCOUNT_TOKEN = Path(
+    "/var/run/secrets/kubernetes.io/serviceaccount/token"
+)
 shutdown_requested = False
 
 
@@ -48,11 +51,21 @@ def default_sources() -> tuple[str, ...]:
     sources = ["linux"]
     kubeconfig = os.getenv("KUBECONFIG")
     default_kubeconfig = Path.home() / ".kube" / "config"
-    if (
-        os.getenv("KUBERNETES_SERVICE_HOST")
-        or kubeconfig
-        or default_kubeconfig.is_file()
-    ):
+    kubeconfig_paths = (
+        tuple(
+            Path(path.strip()).expanduser()
+            for path in kubeconfig.split(os.pathsep)
+            if path.strip()
+        )
+        if kubeconfig
+        else (default_kubeconfig,)
+    )
+    has_kubeconfig = any(path.is_file() for path in kubeconfig_paths)
+    has_in_cluster_credentials = (
+        bool(os.getenv("KUBERNETES_SERVICE_HOST"))
+        and KUBERNETES_SERVICE_ACCOUNT_TOKEN.is_file()
+    )
+    if has_in_cluster_credentials or has_kubeconfig:
         sources.append("kubernetes")
     if _environment_bool("OSHA_OPENSTACK_COLLECTOR_ENABLED", default=False):
         sources.append("openstack")
@@ -89,14 +102,24 @@ def build_command(
     output_directory: Path,
     worker_id: str,
     environment_id: str = "local-dev",
-    namespace: str,
-    tail_lines: int,
-    include_pod_logs: bool,
 ) -> list[str]:
     if source not in SUPPORTED_SOURCES:
         raise ValueError(f"unsupported collector source: {source}")
 
     output = output_directory / "live" / source / f"{_safe_component(worker_id)}.jsonl"
+    if source in {"linux", "kubernetes"}:
+        return [
+            sys.executable,
+            "-m",
+            "src.collectors.telemetry_cli",
+            "--source",
+            source,
+            "--output",
+            str(output),
+            "--environment-id",
+            environment_id,
+        ]
+
     command = [
         sys.executable,
         "-m",
@@ -104,14 +127,7 @@ def build_command(
         "--output",
         str(output),
     ]
-
-    if source == "kubernetes":
-        if namespace.lower() != "all":
-            command.extend(("--namespace", namespace))
-        command.extend(("--tail-lines", str(tail_lines)))
-        if not include_pod_logs:
-            command.append("--skip-logs")
-    elif source == "openstack":
+    if source == "openstack":
         command.extend(("--environment", environment_id))
 
     return command
@@ -150,9 +166,6 @@ def collect_cycle(
     *,
     output_directory: Path,
     worker_id: str,
-    namespace: str,
-    tail_lines: int,
-    include_pod_logs: bool,
     timeout_seconds: float,
     emit_output: bool = True,
     telemetry_repository: Any = None,
@@ -168,9 +181,6 @@ def collect_cycle(
             output_directory=output_directory,
             worker_id=worker_id,
             environment_id=environment_id,
-            namespace=namespace,
-            tail_lines=tail_lines,
-            include_pod_logs=include_pod_logs,
         )
         output_path = Path(command[command.index("--output") + 1])
         try:
@@ -364,31 +374,12 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
             or socket.gethostname()
         ),
     )
-    parser.add_argument(
-        "--namespace",
-        default=os.getenv("OSHA_KUBERNETES_NAMESPACE", "osha"),
-    )
-    parser.add_argument(
-        "--tail-lines",
-        type=int,
-        default=int(os.getenv("OSHA_KUBERNETES_TAIL_LINES", "200")),
-    )
-    parser.add_argument(
-        "--skip-pod-logs",
-        action="store_true",
-        default=not _environment_bool(
-            "OSHA_KUBERNETES_INCLUDE_POD_LOGS",
-            default=True,
-        ),
-    )
     parser.add_argument("--timeout", type=float, default=120.0)
     parser.add_argument("--json", action="store_true")
 
     arguments = parser.parse_args(argv)
     if arguments.interval < 0.001:
         parser.error("--interval must be >= 0.001")
-    if arguments.tail_lines < 1:
-        parser.error("--tail-lines must be >= 1")
     if arguments.timeout < 0.001:
         parser.error("--timeout must be >= 0.001")
 
@@ -401,8 +392,6 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     except ValueError as exc:
         parser.error(str(exc))
 
-    if not arguments.namespace.strip():
-        parser.error("--namespace cannot be empty; use 'all' for all namespaces")
     arguments.data_dir = Path(arguments.data_dir).expanduser().resolve()
     arguments.worker_id = _safe_component(arguments.worker_id)
     return arguments
@@ -462,9 +451,6 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 arguments.sources,
                 output_directory=arguments.data_dir,
                 worker_id=arguments.worker_id,
-                namespace=arguments.namespace,
-                tail_lines=arguments.tail_lines,
-                include_pod_logs=not arguments.skip_pod_logs,
                 timeout_seconds=arguments.timeout,
                 emit_output=not arguments.json,
                 telemetry_repository=telemetry_repository,

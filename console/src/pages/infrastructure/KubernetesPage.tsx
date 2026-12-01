@@ -1,6 +1,8 @@
 import {
+  Activity,
   Box,
   Boxes,
+  Clock3,
   RefreshCw,
   Server,
 } from "lucide-react";
@@ -27,6 +29,14 @@ import Alert from "@/components/ui/Alert";
 import Button from "@/components/ui/Button";
 import EmptyState from "@/components/ui/EmptyState";
 import Select from "@/components/ui/Select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeaderCell,
+  TableRow,
+} from "@/components/ui/Table";
 import StatusBadge, {
   normalizeOperationalStatus,
 } from "@/components/ui/StatusBadge";
@@ -62,11 +72,13 @@ import type {
 } from "@/features/infrastructure/kubernetes/components/WorkloadStatus";
 
 import {
+  getTelemetryRecords,
   getKubernetesTopology,
 } from "@/services/api/endpoints";
 
 import type {
   KubernetesTopologyNode,
+  TelemetryRecord,
 } from "@/types/api";
 
 import "./KubernetesPage.css";
@@ -154,6 +166,68 @@ function aggregateStatus(
 }
 
 
+function isRecord(
+  value: unknown,
+): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+
+function telemetryPayload(
+  record: TelemetryRecord,
+): Record<string, unknown> {
+  const payload = record.record["payload"];
+  return isRecord(payload) ? payload : {};
+}
+
+
+function latestMetricPercent(
+  records: TelemetryRecord[],
+  metricTerm: string,
+): number | null {
+  const candidates = records.flatMap((record) => {
+    if (record.signal_type !== "metric") {
+      return [];
+    }
+    const payload = telemetryPayload(record);
+    const name = typeof payload["name"] === "string"
+      ? payload["name"].toLowerCase()
+      : "";
+    const unit = typeof payload["unit"] === "string"
+      ? payload["unit"].toLowerCase()
+      : "";
+    const value = payload["value"];
+    const isPercent = unit.includes("%") || unit.includes("percent");
+    const isRatio = ["1", "ratio", "fraction"].includes(unit);
+    if (
+      !name.includes(metricTerm) ||
+      typeof value !== "number" ||
+      !Number.isFinite(value) ||
+      (!isPercent && !(isRatio &&
+        (name.includes("utilization") || name.includes("percentage"))))
+    ) {
+      return [];
+    }
+    const percent = isRatio ? value * 100 : value;
+    if (percent < 0 || percent > 100) {
+      return [];
+    }
+    return [{
+      timestamp: new Date(record.collected_at).getTime(),
+      value: percent,
+    }];
+  });
+  if (candidates.length === 0) {
+    return null;
+  }
+  const latestTimestamp = Math.max(...candidates.map((sample) => sample.timestamp));
+  const latestValues = candidates
+    .filter((sample) => sample.timestamp === latestTimestamp)
+    .map((sample) => sample.value);
+  return latestValues.reduce((sum, value) => sum + value, 0) / latestValues.length;
+}
+
+
 /* =========================================================
    KubernetesPage
    ========================================================= */
@@ -162,6 +236,18 @@ export function KubernetesPage() {
   const topologyQuery = useQuery({
     queryKey: ["kubernetes", "topology", "all"],
     queryFn: () => getKubernetesTopology(),
+    refetchInterval: 30_000,
+    retry: 1,
+  });
+  const telemetryQuery = useQuery({
+    queryKey: ["telemetry", "records", "kubernetes"],
+    queryFn: () =>
+      getTelemetryRecords({
+        source: "kubernetes",
+        signalTypes: ["metric", "event", "collector_status"],
+        rangeMinutes: 1_440,
+        limit: 1_000,
+      }),
     refetchInterval: 30_000,
     retry: 1,
   });
@@ -266,10 +352,22 @@ export function KubernetesPage() {
       healthyPods: complete
         ? countStatus(podResources, ["healthy"])
         : null,
-      cpuPercent: null,
-      memoryPercent: null,
+      cpuPercent: latestMetricPercent(
+        telemetryQuery.data?.records ?? [],
+        "cpu",
+      ),
+      memoryPercent: latestMetricPercent(
+        telemetryQuery.data?.records ?? [],
+        "memory",
+      ),
     };
-  }, [deploymentResources, inventory, nodeResources, podResources]);
+  }, [
+    deploymentResources,
+    inventory,
+    nodeResources,
+    podResources,
+    telemetryQuery.data,
+  ]);
 
   const workloadSummary = useMemo<KubernetesWorkloadSummary | undefined>(() => {
     if (!inventory) {
@@ -337,6 +435,7 @@ export function KubernetesPage() {
 
   const refresh = () => {
     void topologyQuery.refetch();
+    void telemetryQuery.refetch();
   };
 
 
@@ -612,17 +711,81 @@ export function KubernetesPage() {
         title="Cluster Activity"
         description="Kubernetes events and operational activity."
       >
-        <EmptyState
-          title="Kubernetes activity not connected"
-          description="Cluster events, scheduling activity, lifecycle changes, and operational findings will appear here when Kubernetes data is available."
-          icon={
-            <Boxes
-              size={25}
-              strokeWidth={1.8}
-            />
+        {telemetryQuery.isError && (
+          <Alert
+            variant="warning"
+            title="Kubernetes telemetry is unavailable"
+          >
+            Topology remains available through the inventory collector. Metric
+            and event records require Kubernetes telemetry collection to be
+            enabled with valid credentials and RBAC.
+          </Alert>
+        )}
+        {(() => {
+          const events = (telemetryQuery.data?.records ?? []).filter(
+            (record) => record.signal_type === "event",
+          );
+          if (telemetryQuery.isPending && events.length === 0) {
+            return (
+              <EmptyState
+                title="Loading cluster activity"
+                description="Reading persisted Kubernetes events."
+                icon={<Activity size={25} strokeWidth={1.8} />}
+                compact
+              />
+            );
           }
-          bordered
-        />
+          if (events.length === 0) {
+            return (
+              <EmptyState
+                title="No Kubernetes events are stored"
+                description="Topology discovery is separate from event telemetry. Enable Kubernetes collection only after configuring the intended credentials and RBAC."
+                icon={<Boxes size={25} strokeWidth={1.8} />}
+                bordered
+              />
+            );
+          }
+          return (
+            <Table density="compact" striped>
+              <TableHead>
+                <TableRow>
+                  <TableHeaderCell>Observed</TableHeaderCell>
+                  <TableHeaderCell>Type</TableHeaderCell>
+                  <TableHeaderCell>Reason</TableHeaderCell>
+                  <TableHeaderCell>Resource</TableHeaderCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {events.map((record) => {
+                  const payload = telemetryPayload(record);
+                  return (
+                    <TableRow key={record.record_id}>
+                      <TableCell muted>
+                        <Clock3 size={13} aria-hidden="true" />
+                        {" "}
+                        {new Date(record.collected_at).toLocaleString()}
+                      </TableCell>
+                      <TableCell>
+                        {String(payload["type"] ?? payload["event_type"] ?? "event")}
+                      </TableCell>
+                      <TableCell>
+                        {String(payload["reason"] ?? payload["action"] ?? "--")}
+                      </TableCell>
+                      <TableCell>
+                        {String(
+                          payload["resource_name"] ??
+                          payload["name"] ??
+                          payload["object"] ??
+                          "--",
+                        )}
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          );
+        })()}
       </ContentSection>
 
 

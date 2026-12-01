@@ -403,3 +403,49 @@ export interface KubernetesTopologyResponse {
   truncated: boolean;
   metadata: APIResponseMetadata;
 }
+
+export type TelemetrySource = "linux" | "kubernetes";
+
+export interface TelemetryRecord {
+  record_id: string;
+  environment_id: string;
+  source: TelemetrySource;
+  worker_id: string;
+  collected_at: string;
+  signal_type: string;
+  record: Record<string, unknown>;
+}
+
+export interface TelemetryRecordsResponse {
+  records: TelemetryRecord[];
+  pagination: PaginationMetadata;
+  metadata: APIResponseMetadata;
+}
+
+export interface TelemetryMetricDefinition {
+  name: string;
+  unit?: string | null;
+}
+
+export interface TelemetryMetricResource {
+  source: TelemetrySource;
+  resource_id: string;
+  resource_name?: string | null;
+}
+
+export interface TelemetryMetricSample {
+  timestamp: string;
+  value: number;
+  unit?: string | null;
+  source: TelemetrySource;
+  resource_id?: string | null;
+  resource_name?: string | null;
+}
+
+export interface TelemetryMetricsResponse {
+  environment_id: string;
+  metrics: TelemetryMetricDefinition[];
+  resources: TelemetryMetricResource[];
+  samples: TelemetryMetricSample[];
+  metadata: APIResponseMetadata;
+}

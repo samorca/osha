@@ -43,7 +43,7 @@ spec:
           command:
             - python
             - -m
-            - src.collectors.kubernetes.server
+            - src.collectors.kub.server
           workingDir: /app
           envFrom:
             - configMapRef:
@@ -55,6 +55,8 @@ spec:
               value: {{ .Values.kubernetesCollector.port | toString | quote }}
             - name: OSHA_KUBERNETES_COLLECTOR_CONNECTION_MODE
               value: "in_cluster"
+            - name: OSHA_KUBERNETES_COLLECTOR_URL
+              value: ""
           ports:
             - name: http
               containerPort: {{ .Values.kubernetesCollector.port }}

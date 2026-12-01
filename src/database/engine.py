@@ -84,6 +84,17 @@ class DatabaseEngineManager:
 
         return engine
 
+    def ensure_orm_schema(self) -> None:
+        """Create missing ORM tables without changing existing tables."""
+        if not self._started:
+            raise DatabaseConnectionError(
+                "The database engine must be started before ensuring ORM schema."
+            )
+
+        from src.database.models import Base
+
+        Base.metadata.create_all(self.engine)
+
     def stop(self) -> None:
         """
         Stop the database engine lifecycle and dispose pooled connections.

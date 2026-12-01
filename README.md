@@ -45,26 +45,33 @@ operational-intelligence platform.
 The Compose telemetry worker runs the Linux collector every
 `OSHA_COLLECTOR_INTERVAL_SECONDS` (30 seconds by default). It appends JSONL files
 under `OSHA_DATA_DIR/live/<source>/<worker-id>.jsonl`. Kubernetes collection is
-included when in-cluster credentials or a visible `KUBECONFIG` are available;
-set `OSHA_COLLECTOR_SOURCES=linux,kubernetes` to require both sources. The
-Kubernetes collector defaults to namespace `osha`, includes pod logs, and reads
-up to 200 lines per container per cycle.
+included when an in-cluster service-account token or an existing `KUBECONFIG`
+file is available; set `OSHA_COLLECTOR_SOURCES=linux,kubernetes` to require
+both sources. The worker runs the Linux (`src.collectors.lin`) and Kubernetes
+(`src.collectors.kub`) collectors and writes their resources, relationships,
+metrics, Linux logs, Kubernetes events, security observations, and collection
+issues to JSONL. New records are also stored in the configured telemetry
+database. The Linux adapter keeps all collection domains enabled, caps journal
+records at 5,000 per cycle, and drops intermediate domain results after
+normalization to keep worker memory bounded.
 
 Run one collection cycle locally with:
 
 ```bash
 OSHA_COLLECTOR_SOURCES=linux,kubernetes \
-OSHA_KUBERNETES_NAMESPACE=osha \
-python -m src.workers.main --once
+python3 -m src.workers.main --once
 ```
 
 In Docker Compose, view worker output with `docker compose logs -f worker`.
 The container's Linux collector sees the container environment, not the host.
 Collecting Linux telemetry from the host or every Kubernetes node requires
 running the worker in those host/node contexts with the appropriate
-read-only access. Kubernetes API collection requires permission to list pods
-and events and read pod logs in the selected namespace. Collected pod and
-journal logs may contain sensitive text; do not treat the JSONL output as
+read-only access. Kubernetes telemetry collection is cluster-wide and requires
+read access to the resource types enabled by the collector. The Kubernetes
+worker does not mount an administrator kubeconfig or grant itself API access;
+configure a dedicated read-only service account or a visible read-only
+`KUBECONFIG` when enabling this source. Linux journal logs may contain
+sensitive text; do not treat the JSONL output or telemetry database as
 sanitized training data.
 
 The Console topology is collected by a dedicated in-cluster
@@ -90,12 +97,23 @@ public NodePort.
 
 ## PostgreSQL telemetry persistence
 
-The API and runtime initialize the configured database during startup; the
-telemetry worker also initializes it and persists each newly appended collector
-batch to `osha_telemetry_records`. JSONL files remain available as a local
-collection archive. PostgreSQL is configured with `OSHA_DATABASE_*` variables;
-the password is resolved through the environment-backed secret provider and is
-not stored in the repository or emitted in application status.
+The API and runtime initialize the configured database during startup. The API
+creates missing ORM tables without changing existing tables; the telemetry
+worker initializes storage and persists each newly appended collector batch to
+`osha_telemetry_records`. JSONL files remain available as a local collection
+archive. PostgreSQL is configured with `OSHA_DATABASE_*` variables; the
+password is resolved through the environment-backed secret provider and is not
+stored in the repository or emitted in application status.
+
+The Console reads persisted data through `GET /api/v1/telemetry/metrics` and
+`GET /api/v1/telemetry/records`. Both endpoints are scoped to
+`OSHA_DATABASE_ENVIRONMENT_ID` and require a bounded time range; record queries
+allow at most 1,000 results, including optional metric-name filters for
+dashboard summaries, and metric queries at most 2,000 samples. Sensitive record
+fields are removed from API responses, and free-form log/event message content
+is omitted. Kubernetes topology discovery remains independent from Kubernetes
+telemetry: metric and event collection still requires an explicitly configured
+read-only credential and RBAC.
 
 ## Integrated telemetry frameworks
 
@@ -185,8 +203,10 @@ docker compose up --build -d api console
 ```
 
 Open `http://localhost:5723`; the Console forwards its `/api` requests to the
-internal API service. For Kubernetes, build the image into the cluster's image
-store, deploy the Kustomize base or Helm chart, and forward the Console service:
+internal API service by default. Set `OSHA_API_PROXY_TARGET` to another
+reachable API URL when the Console should display a different environment.
+For Kubernetes, build the image into the cluster's image store, deploy the
+Kustomize base or Helm chart, and forward the Console service:
 
 ```bash
 docker build -t osha:latest .

@@ -84,17 +84,17 @@ export default defineConfig(({ mode }) => {
       proxy: {
         "/health": {
           target: apiTarget,
-          changeOrigin: true,
+          changeOrigin: false,
         },
 
         "/api": {
           target: apiTarget,
-          changeOrigin: true,
+          changeOrigin: false,
         },
 
         "/ws": {
           target: apiTarget,
-          changeOrigin: true,
+          changeOrigin: false,
           ws: true,
         },
       },

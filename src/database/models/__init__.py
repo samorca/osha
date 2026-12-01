@@ -38,6 +38,8 @@ Model groups:
 
 from __future__ import annotations
 
+from ..base import Base
+
 # Infrastructure sources
 from .source import (
     Source,
@@ -127,6 +129,7 @@ from ..user import (
 
 
 __all__ = [
+    "Base",
     # Source
     "Source",
     "SourceStatus",

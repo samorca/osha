@@ -2119,7 +2119,8 @@ class KubernetesAPIClient:
         field_selector: str | None = None,
         resource_version: str | None = None,
         domain: KubernetesDomain = KubernetesDomain.API,
-    ) -> Iterator"""Yield sanitized Kubernetes list pages."""
+    ) -> Iterator[KubernetesPage]:
+        """Yield sanitized Kubernetes list pages."""
 
         if (
             gvr.namespaced is True

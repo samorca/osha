@@ -153,7 +153,7 @@ services:
     environment:
       OSHA_CONSOLE_HOST: "0.0.0.0"
       OSHA_CONSOLE_PORT: "5723"
-      OSHA_API_PROXY_TARGET: "http://api:8088"
+      OSHA_API_PROXY_TARGET: ${OSHA_API_PROXY_TARGET:-http://api:8088}
     ports:
       - "5723:5723"
     healthcheck:

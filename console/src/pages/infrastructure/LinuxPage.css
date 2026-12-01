@@ -144,6 +144,55 @@
 
 
 /* ---------------------------------------------------------
+   Record Details
+   --------------------------------------------------------- */
+
+.linux-page__record-details {
+  max-width: 32rem;
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.linux-page__record-details summary {
+  cursor: pointer;
+  color:
+    var(--color-resource-linux);
+}
+
+
+.linux-page__record-details pre {
+  max-height: 18rem;
+  overflow: auto;
+
+  margin:
+    var(--space-2)
+    0
+    0;
+
+  padding:
+    var(--space-3);
+
+  color:
+    var(--color-text-secondary);
+
+  background:
+    var(--color-background-secondary);
+
+  border:
+    1px solid
+    var(--color-border-subtle);
+
+  border-radius:
+    var(--radius-md);
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+
+/* ---------------------------------------------------------
    Responsive
    --------------------------------------------------------- */
 

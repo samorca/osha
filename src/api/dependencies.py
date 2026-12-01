@@ -339,6 +339,7 @@ class APIDependencies:
         try:
             if self.database_pipeline is not None:
                 self.database_pipeline.start()
+                self.database_pipeline.ensure_orm_schema()
                 telemetry_factory = getattr(
                     self.database_pipeline,
                     "telemetry_repository",
@@ -726,6 +727,9 @@ def _register_default_api_services(
     from src.api.services.remediation import (
         register_remediation_service,
     )
+    from src.api.services.telemetry import (
+        register_telemetry_service,
+    )
 
     register_accelerator_service(dependencies)
     register_model_service(dependencies)
@@ -737,6 +741,7 @@ def _register_default_api_services(
         repository=SQLAlchemyIncidentRepository(),
     )
     register_kubernetes_topology_service(dependencies)
+    register_telemetry_service(dependencies)
     register_decision_service(
         dependencies,
         repository=SQLAlchemyDecisionRepository(),

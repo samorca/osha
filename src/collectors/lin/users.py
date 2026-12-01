@@ -796,7 +796,7 @@ def collect_users(
     groups: Sequence[LinuxGroupAccount],
     login_defs: Mapping[str, str],
     valid_shells: frozenset[str],
-    shadow: Mapping[str, Mapping[
+    shadow: Mapping[str, Mapping[str, Any]],
 ) -> tuple[
     LinuxUserAccount,
     ...

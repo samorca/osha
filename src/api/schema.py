@@ -606,6 +606,70 @@ class PaginationMetadata(APIOutputModel):
     has_more: Optional[bool] = None
 
 
+class TelemetryRecordResponse(APIOutputModel):
+    record_id: str
+
+    environment_id: str
+
+    source: str
+
+    worker_id: str
+
+    collected_at: datetime
+
+    signal_type: str
+
+    record: Dict[str, Any]
+
+
+class TelemetryRecordsResponse(APIOutputModel):
+    records: List[TelemetryRecordResponse] = Field(default_factory=list)
+
+    pagination: PaginationMetadata
+
+    metadata: APIResponseMetadata = Field(default_factory=APIResponseMetadata)
+
+
+class TelemetryMetricDefinitionResponse(APIOutputModel):
+    name: str
+
+    unit: Optional[str] = None
+
+
+class TelemetryMetricResourceResponse(APIOutputModel):
+    source: str
+
+    resource_id: str
+
+    resource_name: Optional[str] = None
+
+
+class TelemetryMetricSampleResponse(APIOutputModel):
+    timestamp: datetime
+
+    value: float
+
+    unit: Optional[str] = None
+
+    source: str
+
+    resource_id: Optional[str] = None
+
+    resource_name: Optional[str] = None
+
+
+class TelemetryMetricsResponse(APIOutputModel):
+    environment_id: str
+
+    metrics: List[TelemetryMetricDefinitionResponse] = Field(default_factory=list)
+
+    resources: List[TelemetryMetricResourceResponse] = Field(default_factory=list)
+
+    samples: List[TelemetryMetricSampleResponse] = Field(default_factory=list)
+
+    metadata: APIResponseMetadata = Field(default_factory=APIResponseMetadata)
+
+
 # ------------------------------------------------------------------
 # Health contracts
 # ------------------------------------------------------------------

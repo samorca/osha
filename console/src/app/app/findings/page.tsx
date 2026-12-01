@@ -1,1271 +1,644 @@
 "use client";
 
 import {
-  Link,
-} from "react-router-dom";
+  useInfiniteQuery,
+} from "@tanstack/react-query";
+
+import {
+  ChevronLeft,
+  ChevronRight,
+  RefreshCw,
+  Search,
+  SlidersHorizontal,
+} from "lucide-react";
 
 import {
   useMemo,
   useState,
 } from "react";
 
+import {
+  getTelemetryRecords,
+} from "@/services/api/endpoints";
+
+import type {
+  TelemetryRecord,
+  TelemetryRecordsResponse,
+} from "@/types/api";
+
 import "./findings.css";
 
 
-type Severity =
-  | "Critical"
-  | "High"
-  | "Medium"
-  | "Low";
+const FINDING_RANGE_MINUTES = 43_200;
+const API_PAGE_SIZE = 1_000;
+const TABLE_PAGE_SIZE = 10;
 
+const SEVERITIES = [
+  "critical",
+  "high",
+  "medium",
+  "low",
+  "info",
+  "unknown",
+] as const;
 
-type FindingStatus =
-  | "Open"
-  | "Triaged"
-  | "In progress"
-  | "Resolved";
+type Severity = typeof SEVERITIES[number];
+type SeverityFilter = "all" | Severity;
+type FindingSort = "newest" | "oldest" | "severity";
 
-
-type Finding = {
+interface SecurityFinding {
+  key: string;
   id: string;
-  severity: Severity;
   title: string;
-  asset: string;
-  assetType: string;
+  description: string | null;
+  severity: Severity;
+  asset: string | null;
   environment: string;
-  status: FindingStatus;
-  owner: string;
-  risk: number;
-  age: string;
-  source: string;
-};
+  source: TelemetryRecord["source"];
+  observedAt: string;
+}
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
 
-type SeverityFilter =
-  | "All"
-  | Severity;
+function nonEmptyString(value: unknown): string | null {
+  return typeof value === "string" && value.trim().length > 0
+    ? value.trim()
+    : null;
+}
 
+function normalizeSeverity(value: unknown): Severity {
+  if (typeof value !== "string") {
+    return "unknown";
+  }
 
-const findings: Finding[] = [
-  {
-    id: "FIND-1042",
-    severity: "Critical",
-    title: "Production database exposed publicly",
-    asset: "prod-postgres-01",
-    assetType: "Database",
-    environment: "Production",
-    status: "Open",
-    owner: "Platform Security",
-    risk: 96,
-    age: "2h",
-    source: "Cloud posture",
-  },
-  {
-    id: "FIND-1038",
-    severity: "Critical",
-    title: "Administrative identity missing MFA",
-    asset: "admin@acme.com",
-    assetType: "Identity",
-    environment: "Production",
-    status: "Triaged",
-    owner: "Identity Team",
-    risk: 94,
-    age: "4h",
-    source: "Identity",
-  },
-  {
-    id: "FIND-1035",
-    severity: "Critical",
-    title: "Secret exposed in public repository",
-    asset: "payments-api",
-    assetType: "Repository",
-    environment: "Production",
-    status: "In progress",
-    owner: "Application Security",
-    risk: 92,
-    age: "6h",
-    source: "Source control",
-  },
-  {
-    id: "FIND-1029",
-    severity: "High",
-    title: "Critical vulnerability affects 18 hosts",
-    asset: "CVE-2025-4428",
-    assetType: "Vulnerability",
-    environment: "Production",
-    status: "Open",
-    owner: "Infrastructure",
-    risk: 89,
-    age: "8h",
-    source: "Vulnerability scanner",
-  },
-  {
-    id: "FIND-1024",
-    severity: "High",
-    title: "Container runs with privileged access",
-    asset: "billing-worker",
-    assetType: "Container",
-    environment: "Production",
-    status: "Triaged",
-    owner: "Platform Security",
-    risk: 87,
-    age: "12h",
-    source: "Container security",
-  },
-  {
-    id: "FIND-1017",
-    severity: "High",
-    title: "Cloud audit logging disabled",
-    asset: "aws-prod-security",
-    assetType: "Cloud account",
-    environment: "Production",
-    status: "Open",
-    owner: "Cloud Security",
-    risk: 86,
-    age: "1d",
-    source: "Cloud posture",
-  },
-  {
-    id: "FIND-1012",
-    severity: "High",
-    title: "API endpoint accepts outdated TLS configuration",
-    asset: "api.acme.com",
-    assetType: "Endpoint",
-    environment: "Production",
-    status: "In progress",
-    owner: "Application Security",
-    risk: 83,
-    age: "1d",
-    source: "External scan",
-  },
-  {
-    id: "FIND-1008",
-    severity: "Medium",
-    title: "Storage lifecycle policy is not configured",
-    asset: "audit-archive",
-    assetType: "Storage",
-    environment: "Production",
-    status: "Triaged",
-    owner: "Cloud Security",
-    risk: 62,
-    age: "2d",
-    source: "Cloud posture",
-  },
-  {
-    id: "FIND-1004",
-    severity: "Medium",
-    title: "Development service has broad outbound access",
-    asset: "dev-service-24",
-    assetType: "Service",
-    environment: "Development",
-    status: "Open",
-    owner: "Platform Engineering",
-    risk: 57,
-    age: "3d",
-    source: "Network posture",
-  },
-  {
-    id: "FIND-0998",
-    severity: "Low",
-    title: "Unused identity remains active",
-    asset: "legacy.build@acme.com",
-    assetType: "Identity",
-    environment: "Development",
-    status: "Open",
-    owner: "Identity Team",
-    risk: 31,
-    age: "7d",
-    source: "Identity",
-  },
-];
+  const severity = value.toLowerCase();
+  return SEVERITIES.includes(severity as Severity)
+    ? severity as Severity
+    : "unknown";
+}
 
+function mapSecurityObservation(record: TelemetryRecord): SecurityFinding | null {
+  if (record.signal_type !== "security_observation") {
+    return null;
+  }
 
-const tabs: Array<{
-  label: SeverityFilter;
-  count: number;
-}> = [
-  {
-    label: "All",
-    count: 1284,
-  },
-  {
-    label: "Critical",
-    count: 14,
-  },
-  {
-    label: "High",
-    count: 68,
-  },
-  {
-    label: "Medium",
-    count: 319,
-  },
-  {
-    label: "Low",
-    count: 883,
-  },
-];
+  const payload = record.record["payload"];
+  if (!isRecord(payload) || payload["compliant"] !== false) {
+    return null;
+  }
 
+  const title = nonEmptyString(payload["name"]);
+  if (!title) {
+    return null;
+  }
+
+  const id = nonEmptyString(payload["observation_id"]) ?? record.record_id;
+  const asset = nonEmptyString(payload["resource_id"]);
+  const observedAt =
+    nonEmptyString(payload["observed_at"]) ?? record.collected_at;
+
+  return {
+    key: `${record.source}:${id}:${asset ?? ""}`,
+    id,
+    title,
+    description: nonEmptyString(payload["description"]),
+    severity: normalizeSeverity(payload["severity"]),
+    asset,
+    environment: record.environment_id,
+    source: record.source,
+    observedAt,
+  };
+}
+
+function latestUniqueFindings(
+  records: TelemetryRecord[],
+): SecurityFinding[] {
+  const findings = new Map<string, SecurityFinding>();
+
+  for (const record of records) {
+    const finding = mapSecurityObservation(record);
+    if (finding && !findings.has(finding.key)) {
+      findings.set(finding.key, finding);
+    }
+  }
+
+  return [...findings.values()];
+}
+
+function formatSeverity(severity: Severity): string {
+  return severity === "unknown"
+    ? "Unknown"
+    : severity[0].toUpperCase() + severity.slice(1);
+}
+
+function formatTimestamp(timestamp: string): string {
+  const date = new Date(timestamp);
+  return Number.isNaN(date.getTime())
+    ? "—"
+    : date.toLocaleString();
+}
 
 export default function FindingsPage() {
-  const [
-    severity,
-    setSeverity,
-  ] = useState<SeverityFilter>(
-    "All"
-  );
+  const [severity, setSeverity] = useState<SeverityFilter>("all");
+  const [search, setSearch] = useState("");
+  const [environment, setEnvironment] = useState("all");
+  const [source, setSource] = useState("all");
+  const [sort, setSort] = useState<FindingSort>("newest");
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [page, setPage] = useState(1);
+  const [expandedFinding, setExpandedFinding] = useState<string | null>(null);
 
-  const [
-    search,
-    setSearch,
-  ] = useState("");
-
-  const [
-    environment,
-    setEnvironment,
-  ] = useState("All");
-
-  const [
-    status,
-    setStatus,
-  ] = useState("All");
-
-  const [
-    sort,
-    setSort,
-  ] = useState("risk-desc");
-
-  const [
-    selected,
-    setSelected,
-  ] = useState<Set<string>>(
-    new Set()
-  );
-
-  const [
-    filtersOpen,
-    setFiltersOpen,
-  ] = useState(false);
-
-
-  const visibleFindings = useMemo(
-    () => {
-      let result = findings.filter(
-        (finding) => {
-          const matchesSeverity = (
-            severity === "All"
-            || finding.severity === severity
-          );
-
-
-          const normalizedSearch = (
-            search
-              .trim()
-              .toLowerCase()
-          );
-
-
-          const matchesSearch = (
-            !normalizedSearch
-            || [
-              finding.id,
-              finding.title,
-              finding.asset,
-              finding.assetType,
-              finding.owner,
-              finding.source,
-            ]
-              .join(" ")
-              .toLowerCase()
-              .includes(
-                normalizedSearch
-              )
-          );
-
-
-          const matchesEnvironment = (
-            environment === "All"
-            || finding.environment === environment
-          );
-
-
-          const matchesStatus = (
-            status === "All"
-            || finding.status === status
-          );
-
-
-          return (
-            matchesSeverity
-            && matchesSearch
-            && matchesEnvironment
-            && matchesStatus
-          );
-        }
-      );
-
-
-      result = [
-        ...result,
-      ];
-
-
-      if (sort === "risk-desc") {
-        result.sort(
-          (a, b) =>
-            b.risk - a.risk
-        );
-      }
-
-
-      if (sort === "risk-asc") {
-        result.sort(
-          (a, b) =>
-            a.risk - b.risk
-        );
-      }
-
-
-      if (sort === "id-desc") {
-        result.sort(
-          (a, b) =>
-            b.id.localeCompare(
-              a.id
-            )
-        );
-      }
-
-
-      return result;
+  const findingsQuery = useInfiniteQuery<
+    TelemetryRecordsResponse,
+    Error,
+    { pages: TelemetryRecordsResponse[]; pageParams: number[] },
+    string[],
+    number
+  >({
+    queryKey: ["security-findings", String(FINDING_RANGE_MINUTES)],
+    initialPageParam: 0,
+    queryFn: ({ pageParam }) =>
+      getTelemetryRecords({
+        rangeMinutes: FINDING_RANGE_MINUTES,
+        signalTypes: ["security_observation"],
+        limit: API_PAGE_SIZE,
+        offset: pageParam,
+      }),
+    getNextPageParam: (lastPage) => {
+      const { has_more, offset, returned } = lastPage.pagination;
+      return has_more ? offset + returned : undefined;
     },
-    [
-      severity,
-      search,
-      environment,
-      status,
-      sort,
-    ]
+  });
+
+  const records = useMemo(
+    () => findingsQuery.data?.pages.flatMap((result) => result.records) ?? [],
+    [findingsQuery.data],
+  );
+  const findings = useMemo(
+    () => latestUniqueFindings(records),
+    [records],
   );
 
-
-  const allVisibleSelected = (
-    visibleFindings.length > 0
-    && visibleFindings.every(
-      (finding) =>
-        selected.has(
-          finding.id
-        )
-    )
+  const environmentOptions = useMemo(
+    () => [...new Set(findings.map((finding) => finding.environment))].sort(),
+    [findings],
+  );
+  const sourceOptions = useMemo(
+    () => [...new Set(findings.map((finding) => finding.source))].sort(),
+    [findings],
   );
 
+  const severityCounts = useMemo(() => {
+    const counts = new Map<SeverityFilter, number>([
+      ["all", findings.length],
+      ...SEVERITIES.map((value) => [value, 0] as [Severity, number]),
+    ]);
 
-  const activeFilterCount = [
-    severity !== "All",
-    environment !== "All",
-    status !== "All",
-  ].filter(Boolean).length;
+    for (const finding of findings) {
+      counts.set(finding.severity, (counts.get(finding.severity) ?? 0) + 1);
+    }
 
+    return counts;
+  }, [findings]);
 
-  function toggleFinding(
-    findingId: string
-  ) {
-    setSelected(
-      (current) => {
-        const next = new Set(
-          current
-        );
+  const filteredFindings = useMemo(() => {
+    const normalizedSearch = search.trim().toLowerCase();
+    const filtered = findings.filter((finding) => {
+      const matchesSeverity =
+        severity === "all" || finding.severity === severity;
+      const matchesEnvironment =
+        environment === "all" || finding.environment === environment;
+      const matchesSource = source === "all" || finding.source === source;
+      const matchesSearch =
+        !normalizedSearch ||
+        [
+          finding.id,
+          finding.title,
+          finding.description,
+          finding.asset,
+          finding.environment,
+          finding.source,
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase()
+          .includes(normalizedSearch);
 
+      return (
+        matchesSeverity &&
+        matchesEnvironment &&
+        matchesSource &&
+        matchesSearch
+      );
+    });
 
-        if (next.has(findingId)) {
-          next.delete(
-            findingId
-          );
-        } else {
-          next.add(
-            findingId
-          );
-        }
-
-
-        return next;
+    return filtered.sort((left, right) => {
+      if (sort === "severity") {
+        return SEVERITIES.indexOf(left.severity) -
+          SEVERITIES.indexOf(right.severity);
       }
-    );
-  }
 
+      const timestampDifference =
+        new Date(left.observedAt).getTime() -
+        new Date(right.observedAt).getTime();
+      return sort === "newest"
+        ? -timestampDifference
+        : timestampDifference;
+    });
+  }, [environment, findings, search, severity, sort, source]);
 
-  function toggleAllVisible() {
-    setSelected(
-      (current) => {
-        const next = new Set(
-          current
-        );
-
-
-        if (allVisibleSelected) {
-          visibleFindings.forEach(
-            (finding) => {
-              next.delete(
-                finding.id
-              );
-            }
-          );
-        } else {
-          visibleFindings.forEach(
-            (finding) => {
-              next.add(
-                finding.id
-              );
-            }
-          );
-        }
-
-
-        return next;
-      }
-    );
-  }
-
-
+  const pageCount = Math.max(
+    1,
+    Math.ceil(filteredFindings.length / TABLE_PAGE_SIZE),
+  );
+  const currentPage = Math.min(page, pageCount);
+  const startIndex = (currentPage - 1) * TABLE_PAGE_SIZE;
+  const visibleFindings = filteredFindings.slice(
+    startIndex,
+    startIndex + TABLE_PAGE_SIZE,
+  );
   function clearFilters() {
-    setSeverity(
-      "All"
-    );
-
+    setSeverity("all");
     setSearch("");
-
-    setEnvironment(
-      "All"
-    );
-
-    setStatus(
-      "All"
-    );
-
-    setSort(
-      "risk-desc"
-    );
+    setEnvironment("all");
+    setSource("all");
+    setSort("newest");
+    setPage(1);
   }
 
+  function selectSeverity(value: SeverityFilter) {
+    setSeverity(value);
+    setPage(1);
+  }
+
+  const isInitialLoading = findingsQuery.isPending;
+  const requestFailed = findingsQuery.isError && !findingsQuery.data;
 
   return (
     <div className="findings-page">
       <header className="findings-page-header">
         <div>
-          <span className="findings-eyebrow">
-            Security posture
-          </span>
-
-          <h1>
-            Findings
-          </h1>
-
+          <span className="findings-eyebrow">Security posture</span>
+          <h1>Findings</h1>
           <p>
-            Prioritize, investigate, assign, and remediate
-            security findings across your environment.
+            Current non-compliant security observations reported by connected
+            collectors.
           </p>
         </div>
 
-
         <div className="findings-header-actions">
           <button
-            className="findings-saved-views"
-            type="button"
-          >
-            <span aria-hidden="true">
-              ☆
-            </span>
-
-            Saved views
-          </button>
-
-
-          <button
             className="findings-create-filter"
-            onClick={() => {
-              setFiltersOpen(
-                true
-              );
-            }}
+            onClick={() => setFiltersOpen((open) => !open)}
             type="button"
           >
-            <span aria-hidden="true">
-              +
-            </span>
-
-            Create filter
+            <SlidersHorizontal aria-hidden="true" size={16} />
+            Filters
+          </button>
+          <button
+            aria-label="Refresh findings"
+            className="findings-filter-button"
+            disabled={findingsQuery.isFetching}
+            onClick={() => void findingsQuery.refetch()}
+            type="button"
+          >
+            <RefreshCw aria-hidden="true" size={16} />
+            Refresh
           </button>
         </div>
       </header>
 
-
-      <section
-        aria-label="Finding severity"
-        className="findings-severity-tabs"
-      >
-        {tabs.map(
-          (tab) => (
-            <button
-              aria-pressed={
-                severity === tab.label
-              }
-              className={
-                severity === tab.label
-                  ? "is-active"
-                  : ""
-              }
-              key={tab.label}
-              onClick={() => {
-                setSeverity(
-                  tab.label
-                );
-              }}
-              type="button"
-            >
-              <span>
-                {tab.label}
-              </span>
-
-              <strong>
-                {tab.count.toLocaleString()}
-              </strong>
-            </button>
-          )
-        )}
+      <section aria-label="Finding severity" className="findings-severity-tabs">
+        {(["all", ...SEVERITIES] as SeverityFilter[]).map((value) => (
+          <button
+            aria-pressed={severity === value}
+            className={severity === value ? "is-active" : ""}
+            key={value}
+            onClick={() => selectSeverity(value)}
+            type="button"
+          >
+            <span>{value === "all" ? "All" : formatSeverity(value)}</span>
+            <strong>
+              {isInitialLoading
+                ? "—"
+                : requestFailed
+                  ? "Unavailable"
+                  : (severityCounts.get(value) ?? 0).toLocaleString()}
+            </strong>
+          </button>
+        ))}
       </section>
 
-
       <section className="findings-toolbar">
-        <div className="findings-search">
-          <span aria-hidden="true">
-            ⌕
-          </span>
-
+        <label className="findings-search">
+          <Search aria-hidden="true" size={16} />
           <input
             aria-label="Search findings"
             onChange={(event) => {
-              setSearch(
-                event.target.value
-              );
+              setSearch(event.target.value);
+              setPage(1);
             }}
-            placeholder="Search findings, assets, owners, sources..."
+            placeholder="Search findings, assets, sources..."
             type="search"
             value={search}
           />
+        </label>
 
-          {search ? (
-            <button
-              aria-label="Clear search"
-              onClick={() => {
-                setSearch("");
-              }}
-              type="button"
-            >
-              ×
-            </button>
-          ) : null}
-        </div>
-
-
-        <div className="findings-toolbar-actions">
-          <button
-            className={
-              [
-                "findings-filter-button",
-                activeFilterCount > 0
-                  ? "has-filters"
-                  : "",
-              ]
-                .filter(Boolean)
-                .join(" ")
-            }
-            onClick={() => {
-              setFiltersOpen(
-                (current) =>
-                  !current
-              );
+        <label className="findings-sort">
+          <span>Sort</span>
+          <select
+            aria-label="Sort findings"
+            onChange={(event) => {
+              setSort(event.target.value as FindingSort);
+              setPage(1);
             }}
-            type="button"
+            value={sort}
           >
-            <span aria-hidden="true">
-              ≡
-            </span>
-
-            Filters
-
-            {activeFilterCount > 0 ? (
-              <strong>
-                {activeFilterCount}
-              </strong>
-            ) : null}
-          </button>
-
-
-          <label className="findings-sort">
-            <span>
-              Sort
-            </span>
-
-            <select
-              aria-label="Sort findings"
-              onChange={(event) => {
-                setSort(
-                  event.target.value
-                );
-              }}
-              value={sort}
-            >
-              <option value="risk-desc">
-                Highest risk
-              </option>
-
-              <option value="risk-asc">
-                Lowest risk
-              </option>
-
-              <option value="id-desc">
-                Newest
-              </option>
-            </select>
-          </label>
-
-
-          <button
-            aria-label="More finding actions"
-            className="findings-more"
-            type="button"
-          >
-            •••
-          </button>
-        </div>
+            <option value="newest">Newest observed</option>
+            <option value="oldest">Oldest observed</option>
+            <option value="severity">Severity</option>
+          </select>
+        </label>
       </section>
 
-
-      {filtersOpen ? (
-        <section
-          aria-label="Finding filters"
-          className="findings-filter-panel"
-        >
-          <div className="findings-filter-panel-header">
-            <div>
-              <strong>
-                Filters
-              </strong>
-
-              <span>
-                Refine the current findings view
-              </span>
-            </div>
-
-            <button
-              aria-label="Close filters"
-              onClick={() => {
-                setFiltersOpen(
-                  false
-                );
-              }}
-              type="button"
-            >
-              ×
-            </button>
-          </div>
-
-
+      {filtersOpen && (
+        <section aria-label="Finding filters" className="findings-filter-panel">
           <div className="findings-filter-grid">
             <label>
-              <span>
-                Environment
-              </span>
-
+              <span>Environment</span>
               <select
                 onChange={(event) => {
-                  setEnvironment(
-                    event.target.value
-                  );
+                  setEnvironment(event.target.value);
+                  setPage(1);
                 }}
                 value={environment}
               >
-                <option value="All">
-                  All environments
-                </option>
-
-                <option value="Production">
-                  Production
-                </option>
-
-                <option value="Staging">
-                  Staging
-                </option>
-
-                <option value="Development">
-                  Development
-                </option>
+                <option value="all">All environments</option>
+                {environmentOptions.map((value) => (
+                  <option key={value} value={value}>{value}</option>
+                ))}
               </select>
             </label>
 
-
             <label>
-              <span>
-                Status
-              </span>
-
+              <span>Source</span>
               <select
                 onChange={(event) => {
-                  setStatus(
-                    event.target.value
-                  );
+                  setSource(event.target.value);
+                  setPage(1);
                 }}
-                value={status}
+                value={source}
               >
-                <option value="All">
-                  All statuses
-                </option>
-
-                <option value="Open">
-                  Open
-                </option>
-
-                <option value="Triaged">
-                  Triaged
-                </option>
-
-                <option value="In progress">
-                  In progress
-                </option>
-
-                <option value="Resolved">
-                  Resolved
-                </option>
-              </select>
-            </label>
-
-
-            <label>
-              <span>
-                Source
-              </span>
-
-              <select disabled>
-                <option>
-                  All sources
-                </option>
-              </select>
-            </label>
-
-
-            <label>
-              <span>
-                Owner
-              </span>
-
-              <select disabled>
-                <option>
-                  All owners
-                </option>
+                <option value="all">All sources</option>
+                {sourceOptions.map((value) => (
+                  <option key={value} value={value}>{value}</option>
+                ))}
               </select>
             </label>
           </div>
-
 
           <div className="findings-filter-footer">
-            <button
-              onClick={
-                clearFilters
-              }
-              type="button"
-            >
-              Clear filters
-            </button>
-
+            <button onClick={clearFilters} type="button">Clear filters</button>
             <button
               className="findings-apply-filter"
-              onClick={() => {
-                setFiltersOpen(
-                  false
-                );
-              }}
+              onClick={() => setFiltersOpen(false)}
               type="button"
             >
-              Apply
+              Close
             </button>
           </div>
         </section>
-      ) : null}
-
-
-      {selected.size > 0 ? (
-        <section
-          aria-label="Bulk finding actions"
-          className="findings-bulk-bar"
-        >
-          <div>
-            <strong>
-              {selected.size}
-            </strong>
-
-            <span>
-              {selected.size === 1
-                ? "finding selected"
-                : "findings selected"}
-            </span>
-          </div>
-
-
-          <div className="findings-bulk-actions">
-            <button type="button">
-              Assign
-            </button>
-
-            <button type="button">
-              Change status
-            </button>
-
-            <button type="button">
-              Create incident
-            </button>
-
-            <button type="button">
-              Add tag
-            </button>
-
-            <button
-              className="findings-bulk-more"
-              type="button"
-            >
-              •••
-            </button>
-          </div>
-
-
-          <button
-            aria-label="Clear finding selection"
-            className="findings-clear-selection"
-            onClick={() => {
-              setSelected(
-                new Set()
-              );
-            }}
-            type="button"
-          >
-            ×
-          </button>
-        </section>
-      ) : null}
-
+      )}
 
       <section className="findings-table-panel">
         <div className="findings-table-meta">
           <div>
             <strong>
-              {visibleFindings.length}
+              {requestFailed
+                ? "Unavailable"
+                : findings.length.toLocaleString()}
             </strong>
-
-            <span>
-              preview findings shown
-            </span>
+            <span>unique non-compliant findings loaded</span>
           </div>
-
           <span>
-            Preview data
+            {requestFailed
+              ? "Security observations API unavailable"
+              : `${records.length.toLocaleString()} API observations · last 30 days`}
           </span>
         </div>
 
+        {findingsQuery.isError && findingsQuery.data && (
+          <p role="alert">
+            Could not refresh findings. Showing the most recent API results
+            already loaded.
+          </p>
+        )}
 
-        <div className="findings-table-scroll">
-          <table className="findings-table">
-            <thead>
-              <tr>
-                <th className="findings-checkbox-cell">
-                  <input
-                    aria-label="Select all visible findings"
-                    checked={allVisibleSelected}
-                    onChange={toggleAllVisible}
-                    type="checkbox"
-                  />
-                </th>
-
-                <th>
-                  Severity
-                </th>
-
-                <th>
-                  Finding
-                </th>
-
-                <th>
-                  Asset
-                </th>
-
-                <th>
-                  Environment
-                </th>
-
-                <th>
-                  Status
-                </th>
-
-                <th>
-                  Owner
-                </th>
-
-                <th>
-                  Risk
-                </th>
-
-                <th>
-                  Age
-                </th>
-
-                <th>
-                  <span className="findings-visually-hidden">
-                    Actions
-                  </span>
-                </th>
-              </tr>
-            </thead>
-
-
-            <tbody>
-              {visibleFindings.map(
-                (finding) => {
-                  const isSelected = (
-                    selected.has(
-                      finding.id
-                    )
-                  );
-
-
-                  return (
-                    <tr
-                      className={
-                        isSelected
-                          ? "is-selected"
-                          : ""
-                      }
-                      key={finding.id}
-                    >
-                      <td className="findings-checkbox-cell">
-                        <input
-                          aria-label={`Select ${finding.id}`}
-                          checked={isSelected}
-                          onChange={() => {
-                            toggleFinding(
-                              finding.id
-                            );
-                          }}
-                          type="checkbox"
-                        />
-                      </td>
-
-
-                      <td>
-                        <SeverityBadge
-                          severity={finding.severity}
-                        />
-                      </td>
-
-
-                      <td>
-                        <Link
-                          className="findings-title"
-                          to={`/app/findings/${finding.id}`}
-                        >
-                          <strong>
-                            {finding.title}
-                          </strong>
-
-                          <span>
-                            {finding.id}
-                            {" · "}
-                            {finding.source}
-                          </span>
-                        </Link>
-                      </td>
-
-
-                      <td>
-                        <div className="findings-asset">
-                          <span aria-hidden="true">
-                            ◇
-                          </span>
-
-                          <div>
-                            <strong>
-                              {finding.asset}
-                            </strong>
-
-                            <small>
-                              {finding.assetType}
-                            </small>
-                          </div>
-                        </div>
-                      </td>
-
-
-                      <td>
-                        <EnvironmentBadge
-                          environment={finding.environment}
-                        />
-                      </td>
-
-
-                      <td>
-                        <StatusBadge
-                          status={finding.status}
-                        />
-                      </td>
-
-
-                      <td>
-                        <span className="findings-owner">
-                          {finding.owner}
-                        </span>
-                      </td>
-
-
-                      <td>
-                        <RiskScore
-                          value={finding.risk}
-                        />
-                      </td>
-
-
-                      <td>
-                        <span className="findings-age">
-                          {finding.age}
-                        </span>
-                      </td>
-
-
-                      <td>
-                        <Link
-                          aria-label={`Open ${finding.id}`}
-                          className="findings-row-action"
-                          to={`/app/findings/${finding.id}`}
-                        >
-                          →
-                        </Link>
-                      </td>
-                    </tr>
-                  );
-                }
-              )}
-            </tbody>
-          </table>
-        </div>
-
-
-        {visibleFindings.length === 0 ? (
-          <div className="findings-empty">
-            <span aria-hidden="true">
-              ⌕
-            </span>
-
-            <h2>
-              No findings match this view
-            </h2>
-
-            <p>
-              Adjust the search or active filters to
-              broaden the results.
-            </p>
-
+        {isInitialLoading ? (
+          <div className="findings-empty" role="status">
+            Loading security observations from the API…
+          </div>
+        ) : requestFailed ? (
+          <div className="findings-empty" role="alert">
+            <h2>Findings unavailable</h2>
+            <p>The security observations API could not be reached.</p>
             <button
-              onClick={clearFilters}
+              onClick={() => void findingsQuery.refetch()}
               type="button"
             >
-              Clear filters
+              Retry
             </button>
           </div>
-        ) : null}
-
+        ) : filteredFindings.length === 0 ? (
+          <div className="findings-empty">
+            <h2>
+              {findings.length === 0
+                ? "No non-compliant observations"
+                : "No findings match these filters"}
+            </h2>
+            <p>
+              {findings.length === 0
+                ? "The API returned no security observations marked non-compliant in the selected time window."
+                : "Adjust the search or filters to broaden the results."}
+            </p>
+            {findings.length > 0 && (
+              <button onClick={clearFilters} type="button">
+                Clear filters
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="findings-table-scroll">
+            <table className="findings-table">
+              <thead>
+                <tr>
+                  <th>Severity</th>
+                  <th>Finding</th>
+                  <th>Asset</th>
+                  <th>Environment</th>
+                  <th>Source</th>
+                  <th>Compliance</th>
+                  <th>Observed</th>
+                  <th><span className="findings-visually-hidden">Details</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {visibleFindings.map((finding) => (
+                  <FragmentRow
+                    expanded={expandedFinding === finding.key}
+                    finding={finding}
+                    key={finding.key}
+                    onToggle={() => {
+                      setExpandedFinding((current) =>
+                        current === finding.key ? null : finding.key,
+                      );
+                    }}
+                  />
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
 
         <footer className="findings-pagination">
           <div>
-            <span>
-              Showing
-            </span>
-
+            Showing{" "}
             <strong>
-              {visibleFindings.length}
+              {filteredFindings.length === 0
+                ? 0
+                : startIndex + 1}
             </strong>
-
-            <span>
-              preview records
-            </span>
+            {"–"}
+            <strong>
+              {Math.min(startIndex + TABLE_PAGE_SIZE, filteredFindings.length)}
+            </strong>
+            {" of "}
+            <strong>{filteredFindings.length.toLocaleString()}</strong>
+            {" loaded findings"}
           </div>
-
 
           <div className="findings-pagination-controls">
             <button
-              disabled
+              aria-label="Previous page"
+              disabled={currentPage <= 1}
+              onClick={() => setPage((value) => Math.max(1, value - 1))}
               type="button"
             >
-              ←
+              <ChevronLeft aria-hidden="true" size={16} />
             </button>
-
+            <span>{currentPage} / {pageCount}</span>
             <button
-              className="is-current"
+              aria-label="Next page"
+              disabled={currentPage >= pageCount}
+              onClick={() => setPage((value) => Math.min(pageCount, value + 1))}
               type="button"
             >
-              1
-            </button>
-
-            <button type="button">
-              2
-            </button>
-
-            <button type="button">
-              3
-            </button>
-
-            <span>
-              …
-            </span>
-
-            <button type="button">
-              129
-            </button>
-
-            <button type="button">
-              →
+              <ChevronRight aria-hidden="true" size={16} />
             </button>
           </div>
+
+          {findingsQuery.hasNextPage && (
+            <button
+              className="findings-load-more"
+              disabled={findingsQuery.isFetchingNextPage}
+              onClick={() => void findingsQuery.fetchNextPage()}
+              type="button"
+            >
+              {findingsQuery.isFetchingNextPage
+                ? "Loading older observations…"
+                : "Load older observations"}
+            </button>
+          )}
         </footer>
       </section>
 
-
-      <aside className="findings-preview-notice">
-        <span aria-hidden="true">
-          i
-        </span>
-
-        <p>
-          Findings on this page are frontend preview data.
-          Production results must come from tenant-scoped APIs
-          with server-side permission checks, pagination,
-          filtering, and sorting.
-        </p>
+      <aside className="findings-api-notice">
+        Counts reflect unique non-compliant observations returned by the
+        environment-scoped telemetry API. Older records can be loaded on demand;
+        risk scores and ownership are not shown because the API does not provide
+        them.
       </aside>
     </div>
   );
 }
 
-
-type SeverityBadgeProps = {
-  severity: Severity;
-};
-
-
-function SeverityBadge({
-  severity,
-}: SeverityBadgeProps) {
+function FragmentRow({
+  expanded,
+  finding,
+  onToggle,
+}: {
+  expanded: boolean;
+  finding: SecurityFinding;
+  onToggle: () => void;
+}) {
   return (
-    <span
-      className={`findings-severity is-${severity.toLowerCase()}`}
-    >
+    <>
+      <tr>
+        <td>
+          <SeverityBadge severity={finding.severity} />
+        </td>
+        <td>
+          <div className="findings-title">
+            <strong>{finding.title}</strong>
+            <span>{finding.id}</span>
+          </div>
+        </td>
+        <td>
+          <span className="findings-asset">
+            {finding.asset ?? "—"}
+          </span>
+        </td>
+        <td>
+          <span className="findings-environment">
+            {finding.environment || "—"}
+          </span>
+        </td>
+        <td>{finding.source}</td>
+        <td>
+          <span className="findings-status is-noncompliant">Non-compliant</span>
+        </td>
+        <td>
+          <span className="findings-age">
+            {formatTimestamp(finding.observedAt)}
+          </span>
+        </td>
+        <td>
+          <button
+            aria-expanded={expanded}
+            aria-label={`${expanded ? "Hide" : "Show"} details for ${finding.id}`}
+            className="findings-row-action"
+            onClick={onToggle}
+            type="button"
+          >
+            {expanded ? "−" : "+"}
+          </button>
+        </td>
+      </tr>
+      {expanded && (
+        <tr>
+          <td colSpan={8}>
+            <div className="findings-detail">
+              <strong>Observation details</strong>
+              <p>{finding.description ?? "No description was returned by the API."}</p>
+              <span>
+                {finding.source} · {finding.environment} ·{" "}
+                {formatTimestamp(finding.observedAt)}
+              </span>
+            </div>
+          </td>
+        </tr>
+      )}
+    </>
+  );
+}
+
+function SeverityBadge({ severity }: { severity: Severity }) {
+  return (
+    <span className={`findings-severity is-${severity}`}>
       <span aria-hidden="true" />
-
-      {severity}
-    </span>
-  );
-}
-
-
-type EnvironmentBadgeProps = {
-  environment: string;
-};
-
-
-function EnvironmentBadge({
-  environment,
-}: EnvironmentBadgeProps) {
-  const normalized = (
-    environment
-      .toLowerCase()
-      .replace(
-        /\s+/g,
-        "-"
-      )
-  );
-
-
-  return (
-    <span
-      className={`findings-environment is-${normalized}`}
-    >
-      <span aria-hidden="true" />
-
-      {environment}
-    </span>
-  );
-}
-
-
-type StatusBadgeProps = {
-  status: FindingStatus;
-};
-
-
-function StatusBadge({
-  status,
-}: StatusBadgeProps) {
-  const normalized = (
-    status
-      .toLowerCase()
-      .replace(
-        /\s+/g,
-        "-"
-      )
-  );
-
-
-  return (
-    <span
-      className={`findings-status is-${normalized}`}
-    >
-      {status}
-    </span>
-  );
-}
-
-
-type RiskScoreProps = {
-  value: number;
-};
-
-
-function RiskScore({
-  value,
-}: RiskScoreProps) {
-  const tone = (
-    value >= 90
-      ? "critical"
-      : value >= 75
-        ? "high"
-        : value >= 50
-          ? "medium"
-          : "low"
-  );
-
-
-  return (
-    <span
-      className={`findings-risk is-${tone}`}
-    >
-      <strong>
-        {value}
-      </strong>
-
-      <span
-        aria-hidden="true"
-        className="findings-risk-bar"
-      >
-        <span
-          style={{
-            width: `${value}%`,
-          }}
-        />
-      </span>
+      {formatSeverity(severity)}
     </span>
   );
 }

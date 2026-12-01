@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "updated_at": "2026-11-25T22:39:40.627021+00:00",
+  "updated_at": "2026-12-01T03:06:06.781113+00:00",
   "memories": [
     {
       "memory_type": "baseline",
@@ -9,7 +9,7 @@
       "status": "active",
       "verification_status": "unverified",
       "created_at": "2026-11-25T22:31:23.745494+00:00",
-      "updated_at": "2026-11-25T22:39:40.626613+00:00",
+      "updated_at": "2026-12-01T03:06:06.780844+00:00",
       "last_accessed_at": null,
       "source_ids": [
         "4f081605e44aa0522cc152c2cfc6919e299a5a2eb6c83dc1995068ae754da3ab"
@@ -32,7 +32,7 @@
       "resource_id": "linux::test::host::cpu_usage",
       "signal_name": "metric",
       "metric_unit": "percent",
-      "sample_count": 12,
+      "sample_count": 20,
       "minimum": 92.0,
       "maximum": 92.0,
       "mean": 92.0,

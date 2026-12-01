@@ -39,6 +39,7 @@ def test_create_api_dependencies_registers_route_services() -> None:
         "kubernetes_topology",
         "models",
         "remediation",
+        "telemetry",
     }
 
     assert isinstance(
@@ -92,6 +93,9 @@ def test_api_lifecycle_initializes_and_closes_database() -> None:
         def start(self):
             self.ready = True
 
+        def ensure_orm_schema(self):
+            self.schema_ready = True
+
         def stop(self):
             self.ready = False
 
@@ -119,6 +123,7 @@ def test_api_lifecycle_initializes_and_closes_database() -> None:
 
     asyncio.run(dependencies.start())
     assert database.ready
+    assert database.schema_ready
     assert dependencies.ready
     assert framework_service.ready
 

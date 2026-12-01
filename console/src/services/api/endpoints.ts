@@ -30,6 +30,9 @@ import type {
   RemediationPlan,
   RemediationPlanCreateRequest,
   RemediationPlanListResponse,
+  TelemetryMetricsResponse,
+  TelemetryRecordsResponse,
+  TelemetrySource,
 } from "@/types/api";
 
 export function getHealth(): Promise<HealthResponse> {
@@ -260,5 +263,65 @@ export function getKubernetesTopology(
   const query = search.size > 0 ? `?${search.toString()}` : "";
   return apiGet<KubernetesTopologyResponse>(
     `/api/v1/kubernetes/topology${query}`,
+  );
+}
+
+export function getTelemetryRecords(
+  parameters: {
+    rangeMinutes?: number;
+    source?: TelemetrySource;
+    signalTypes?: string[];
+    resourceKinds?: string[];
+    metricNames?: string[];
+    limit?: number;
+    offset?: number;
+  } = {},
+): Promise<TelemetryRecordsResponse> {
+  const search = new URLSearchParams({
+    range_minutes: String(parameters.rangeMinutes ?? 1_440),
+    limit: String(parameters.limit ?? 500),
+    offset: String(parameters.offset ?? 0),
+  });
+  if (parameters.source) {
+    search.set("source", parameters.source);
+  }
+  parameters.signalTypes?.forEach((signalType) =>
+    search.append("signal_types", signalType),
+  );
+  parameters.resourceKinds?.forEach((resourceKind) =>
+    search.append("resource_kinds", resourceKind),
+  );
+  parameters.metricNames?.forEach((metricName) =>
+    search.append("metric_names", metricName),
+  );
+  return apiGet<TelemetryRecordsResponse>(
+    `/api/v1/telemetry/records?${search.toString()}`,
+  );
+}
+
+export function getTelemetryMetrics(
+  parameters: {
+    rangeMinutes?: number;
+    source?: TelemetrySource;
+    metricName?: string;
+    resourceId?: string;
+    limit?: number;
+  } = {},
+): Promise<TelemetryMetricsResponse> {
+  const search = new URLSearchParams({
+    range_minutes: String(parameters.rangeMinutes ?? 60),
+    limit: String(parameters.limit ?? 1_000),
+  });
+  if (parameters.source) {
+    search.set("source", parameters.source);
+  }
+  if (parameters.metricName) {
+    search.set("metric_name", parameters.metricName);
+  }
+  if (parameters.resourceId) {
+    search.set("resource_id", parameters.resourceId);
+  }
+  return apiGet<TelemetryMetricsResponse>(
+    `/api/v1/telemetry/metrics?${search.toString()}`,
   );
 }

@@ -7,9 +7,11 @@ import pkgutil
 from pathlib import Path
 
 import pytest
+from sqlalchemy import create_engine, inspect
 
 import src.database as database_package
 from src.database.config import DatabaseConfig, load_database_config
+from src.database.engine import DatabaseEngineManager
 from src.database.pipeline import DatabasePipeline
 
 # -------------------------------------------------------------------
@@ -964,6 +966,20 @@ def test_database_engine_imports_if_present() -> None:
         )
 
         assert module is not None
+
+
+def test_database_engine_manager_creates_missing_orm_tables(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    engine = create_engine("sqlite://")
+    manager = DatabaseEngineManager()
+    manager._started = True
+    monkeypatch.setattr("src.database.engine.get_engine", lambda: engine)
+
+    manager.ensure_orm_schema()
+
+    table_names = set(inspect(engine).get_table_names())
+    assert {"incidents", "remediations", "resources"} <= table_names
 
 
 # -------------------------------------------------------------------

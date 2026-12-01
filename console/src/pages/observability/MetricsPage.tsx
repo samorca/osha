@@ -1,18 +1,22 @@
 import {
   Activity,
-  Clock3,
   Cpu,
   Gauge,
   HardDrive,
   MemoryStick,
   Network,
   RefreshCw,
-  Server,
 } from "lucide-react";
 
 import {
+  useEffect,
+  useMemo,
   useState,
 } from "react";
+
+import {
+  useQuery,
+} from "@tanstack/react-query";
 
 import {
   ContentArea,
@@ -38,662 +42,345 @@ import ObservabilityNavigation from "@/features/observability/components/Observa
 
 import type {
   MetricDefinition,
+  MetricTimeRange,
 } from "@/features/observability/metrics/components/MetricExplorer";
 
 import type {
   TimeSeriesPoint,
 } from "@/components/charts/TimeSeriesChart";
 
+import {
+  getTelemetryMetrics,
+} from "@/services/api/endpoints";
+
 import "./MetricsPage.css";
 
 
-/* =========================================================
-   OSHA Console
-   Metrics Workspace
-   ========================================================= */
+const RANGE_MINUTES: Record<MetricTimeRange, number> = {
+  "15m": 15,
+  "1h": 60,
+  "6h": 360,
+  "24h": 1_440,
+  "7d": 10_080,
+  "30d": 43_200,
+};
 
-
-/*
- * Metric definitions establish the UI taxonomy only.
- *
- * Metric samples remain empty until OSHA's metrics query
- * layer is connected.
- */
-
-const METRICS: MetricDefinition[] = [
+const FAMILIES = [
   {
-    id: "cpu.utilization",
-
-    label: "CPU Utilization",
-
-    unit: "%",
-
-    description:
-      "CPU utilization across the selected infrastructure resource scope.",
-
-    yDomain: [
-      0,
-      100,
-    ],
-
-    series: [
-      {
-        key: "value",
-        name: "CPU",
-        unit: "%",
-        color:
-          "var(--chart-cpu)",
-      },
-    ],
+    id: "cpu",
+    label: "CPU",
+    search: "cpu",
+    description: "Utilization, load, saturation, and compute activity.",
+    className: "cpu",
+    icon: <Cpu size={19} strokeWidth={1.8} aria-hidden="true" />,
   },
-
   {
-    id: "memory.utilization",
-
-    label: "Memory Utilization",
-
-    unit: "%",
-
-    description:
-      "Memory utilization across the selected infrastructure resource scope.",
-
-    yDomain: [
-      0,
-      100,
-    ],
-
-    series: [
-      {
-        key: "value",
-        name: "Memory",
-        unit: "%",
-        color:
-          "var(--chart-memory)",
-      },
-    ],
+    id: "memory",
+    label: "Memory",
+    search: "memory",
+    description: "Utilization, available memory, cache, and pressure.",
+    className: "memory",
+    icon: <MemoryStick size={19} strokeWidth={1.8} aria-hidden="true" />,
   },
-
   {
-    id: "storage.utilization",
-
-    label: "Storage Utilization",
-
-    unit: "%",
-
-    description:
-      "Storage utilization across the selected filesystem, volume, or storage resource scope.",
-
-    yDomain: [
-      0,
-      100,
-    ],
-
-    series: [
-      {
-        key: "value",
-        name: "Storage",
-        unit: "%",
-        color:
-          "var(--chart-storage)",
-      },
-    ],
+    id: "storage",
+    label: "Storage",
+    search: "disk|storage|filesystem",
+    description: "Capacity, utilization, throughput, IOPS, and latency.",
+    className: "storage",
+    icon: <HardDrive size={19} strokeWidth={1.8} aria-hidden="true" />,
   },
-
   {
-    id: "network.throughput",
-
-    label: "Network Throughput",
-
-    unit: "MB/s",
-
-    description:
-      "Network receive and transmit throughput across the selected resource scope.",
-
-    series: [
-      {
-        key: "receive",
-        name: "Receive",
-        unit: "MB/s",
-        color:
-          "var(--chart-network)",
-      },
-
-      {
-        key: "transmit",
-        name: "Transmit",
-        unit: "MB/s",
-        color:
-          "var(--chart-secondary)",
-      },
-    ],
+    id: "network",
+    label: "Network",
+    search: "network|interface|packet",
+    description: "Receive, transmit, errors, drops, and throughput.",
+    className: "network",
+    icon: <Network size={19} strokeWidth={1.8} aria-hidden="true" />,
   },
 ];
 
 
-const METRIC_DATA: TimeSeriesPoint[] = [];
+function formatTime(value?: string): string {
+  if (!value) {
+    return "--";
+  }
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? "--"
+    : date.toLocaleString();
+}
 
-
-/* =========================================================
-   Scope Options
-   ========================================================= */
-
-const SOURCE_OPTIONS = [
-  {
-    value: "all",
-    label: "All sources",
-  },
-];
-
-
-const RESOURCE_OPTIONS = [
-  {
-    value: "all",
-    label: "All resources",
-  },
-];
-
-
-const ENVIRONMENT_OPTIONS = [
-  {
-    value: "all",
-    label: "All environments",
-  },
-];
-
-
-/* =========================================================
-   MetricsPage
-   ========================================================= */
 
 export function MetricsPage() {
-  const [query, setQuery] =
-    useState("");
+  const [query, setQuery] = useState("");
+  const [sourceFilter, setSourceFilter] = useState("all");
+  const [resourceFilter, setResourceFilter] = useState("all");
+  const [selectedMetric, setSelectedMetric] = useState("");
+  const [timeRange, setTimeRange] = useState<MetricTimeRange>("1h");
 
-  const [
-    sourceFilter,
-    setSourceFilter,
-  ] = useState("all");
+  const metricsQuery = useQuery({
+    queryKey: [
+      "telemetry",
+      "metrics",
+      sourceFilter,
+      resourceFilter,
+      selectedMetric,
+      timeRange,
+    ],
+    queryFn: () =>
+      getTelemetryMetrics({
+        rangeMinutes: RANGE_MINUTES[timeRange],
+        source:
+          sourceFilter === "linux" || sourceFilter === "kubernetes"
+            ? sourceFilter
+            : undefined,
+        resourceId: resourceFilter === "all" ? undefined : resourceFilter,
+        metricName: selectedMetric || undefined,
+      }),
+    refetchInterval: 30_000,
+    retry: 1,
+  });
 
-  const [
-    resourceFilter,
-    setResourceFilter,
-  ] = useState("all");
-
-  const [
-    environmentFilter,
-    setEnvironmentFilter,
-  ] = useState("all");
-
-  const [
-    selectedMetric,
-    setSelectedMetric,
-  ] = useState(
-    METRICS[0]?.id ??
-    "",
+  const catalog = metricsQuery.data?.metrics ?? [];
+  const availableMetrics = useMemo(
+    () =>
+      catalog.filter((metric) =>
+        metric.name.toLowerCase().includes(query.trim().toLowerCase()),
+      ),
+    [catalog, query],
   );
 
+  useEffect(() => {
+    if (!availableMetrics.some((metric) => metric.name === selectedMetric)) {
+      setSelectedMetric(availableMetrics[0]?.name ?? "");
+    }
+  }, [availableMetrics, selectedMetric]);
+
+  const metricDefinitions = useMemo<MetricDefinition[]>(
+    () =>
+      availableMetrics.map((metric) => ({
+        id: metric.name,
+        label: metric.name,
+        unit: metric.unit ?? undefined,
+        description: `Persisted ${metric.unit ?? "numeric"} samples from Linux and Kubernetes collectors.`,
+        series: [
+          {
+            key: "value",
+            name: metric.name,
+            unit: metric.unit ?? undefined,
+            color: "var(--chart-primary)",
+          },
+        ],
+      })),
+    [availableMetrics],
+  );
+
+  const chartData = useMemo<TimeSeriesPoint[]>(() => {
+    const grouped = new Map<string, { sum: number; count: number }>();
+    for (const sample of metricsQuery.data?.samples ?? []) {
+      const current = grouped.get(sample.timestamp) ?? { sum: 0, count: 0 };
+      current.sum += sample.value;
+      current.count += 1;
+      grouped.set(sample.timestamp, current);
+    }
+    return [...grouped.entries()]
+      .sort(([left], [right]) => left.localeCompare(right))
+      .map(([timestamp, value]) => ({
+        timestamp,
+        value: value.sum / value.count,
+      }));
+  }, [metricsQuery.data?.samples]);
+
+  const metricResources = (metricsQuery.data?.resources ?? []).filter(
+    (resource) => sourceFilter === "all" || resource.source === sourceFilter,
+  );
+  const sourceOptions = [
+    { value: "all", label: "All sources" },
+    ...[...new Set((metricsQuery.data?.resources ?? []).map((item) => item.source))]
+      .map((source) => ({ value: source, label: source })),
+  ];
+  const resourceOptions = [
+    { value: "all", label: "All resources" },
+    ...metricResources.map((resource) => ({
+      value: resource.resource_id,
+      label: resource.resource_name ?? resource.resource_id,
+    })),
+  ];
+  const sources = new Set(metricResources.map((resource) => resource.source));
+  const samples = metricsQuery.data?.samples ?? [];
+  const latestSample = samples.at(-1);
+  const sampleAgeMs = latestSample
+    ? Date.now() - new Date(latestSample.timestamp).getTime()
+    : Number.POSITIVE_INFINITY;
+  const sampleStatus = metricsQuery.isError
+    ? "critical"
+    : metricsQuery.isPending || !latestSample
+      ? "unknown"
+      : sampleAgeMs > 5 * 60_000
+        ? "warning"
+        : "healthy";
+
+  function selectFamily(search: string) {
+    const expression = new RegExp(search, "i");
+    const matchingMetric = catalog.find((metric) => expression.test(metric.name));
+    if (matchingMetric) {
+      setSelectedMetric(matchingMetric.name);
+    }
+  }
 
   return (
-    <ContentArea
-      size="wide"
-      className="metrics-page"
-    >
-
-      {/* ===================================================
-          Header
-          =================================================== */}
-
+    <ContentArea size="wide" className="metrics-page">
       <PageHeader
         eyebrow="Observability"
         title="Metrics"
-        description="Explore infrastructure telemetry, utilization, capacity, throughput, and performance trends across monitored resources."
+        description="Explore persisted Linux and Kubernetes metric samples across monitored resources and time ranges."
         status={
           <div className="metrics-page__header-status">
             <StatusBadge
-              status="unknown"
-              label="Awaiting data"
+              status={sampleStatus}
+              label={
+                metricsQuery.isError
+                  ? "Telemetry unavailable"
+                  : metricsQuery.isPending
+                    ? "Loading"
+                    : latestSample
+                      ? sampleAgeMs > 5 * 60_000
+                        ? "Stale samples"
+                        : "Live samples"
+                      : "No samples"
+              }
               size="sm"
             />
-
-            <span>
-              Last sample --
-            </span>
+            <span>Last sample {formatTime(latestSample?.timestamp)}</span>
           </div>
         }
         actions={
           <Button
             variant="secondary"
             size="sm"
-            disabled
-            leftIcon={
-              <RefreshCw
-                size={15}
-                strokeWidth={1.8}
-              />
-            }
+            onClick={() => void metricsQuery.refetch()}
+            disabled={metricsQuery.isFetching}
+            leftIcon={<RefreshCw size={15} strokeWidth={1.8} />}
           >
             Refresh
           </Button>
         }
       />
 
-
-      {/* ===================================================
-          Observability Navigation
-          =================================================== */}
-
       <ObservabilityNavigation />
-
-
-      {/* ===================================================
-          Resource Scope
-          =================================================== */}
 
       <div className="metrics-page__scope">
         <div className="metrics-page__search">
           <Search
             value={query}
-            onValueChange={
-              setQuery
-            }
+            onValueChange={setQuery}
             placeholder="Search resources or metrics..."
             fullWidth
             clearable
           />
         </div>
-
         <Select
           label="Source"
           value={sourceFilter}
-          onChange={(event) =>
-            setSourceFilter(
-              event.target.value,
-            )
-          }
-          options={SOURCE_OPTIONS}
+          onChange={(event) => {
+            setSourceFilter(event.target.value);
+            setResourceFilter("all");
+          }}
+          options={sourceOptions}
           selectSize="sm"
         />
-
         <Select
           label="Resource"
           value={resourceFilter}
-          onChange={(event) =>
-            setResourceFilter(
-              event.target.value,
-            )
-          }
-          options={RESOURCE_OPTIONS}
-          selectSize="sm"
-        />
-
-        <Select
-          label="Environment"
-          value={
-            environmentFilter
-          }
-          onChange={(event) =>
-            setEnvironmentFilter(
-              event.target.value,
-            )
-          }
-          options={
-            ENVIRONMENT_OPTIONS
-          }
+          onChange={(event) => setResourceFilter(event.target.value)}
+          options={resourceOptions}
           selectSize="sm"
         />
       </div>
 
-
-      {/* ===================================================
-          Metric Explorer
-          =================================================== */}
+      {metricsQuery.isError && (
+        <EmptyState
+          title="Metric query unavailable"
+          description="The telemetry API could not retrieve persisted metric samples."
+          compact
+        />
+      )}
 
       <ContentSection>
         <MetricExplorer
-          metrics={METRICS}
-          data={METRIC_DATA}
-          selectedMetric={
-            selectedMetric
-          }
-          onMetricChange={
-            setSelectedMetric
-          }
+          metrics={metricDefinitions}
+          data={chartData}
+          selectedMetric={selectedMetric}
+          onMetricChange={setSelectedMetric}
+          timeRange={timeRange}
+          onTimeRangeChange={setTimeRange}
+          loading={metricsQuery.isPending}
+          refreshing={metricsQuery.isFetching}
+          onRefresh={() => void metricsQuery.refetch()}
           height={360}
         />
       </ContentSection>
 
-
-      {/* ===================================================
-          Common Metric Families
-          =================================================== */}
-
       <ContentSection
         title="Metric Families"
-        description="Common infrastructure telemetry categories."
+        description="Choose a collected metric by infrastructure category."
       >
         <ContentGrid columns={4}>
-
-          <button
-            type="button"
-            className="metrics-page__family metrics-page__family--cpu"
-            onClick={() =>
-              setSelectedMetric(
-                "cpu.utilization",
-              )
-            }
-          >
-            <div className="metrics-page__family-icon">
-              <Cpu
-                size={19}
-                strokeWidth={1.8}
-                aria-hidden="true"
-              />
-            </div>
-
-            <div className="metrics-page__family-content">
-              <strong>
-                CPU
-              </strong>
-
-              <span>
-                Utilization, load, saturation, and compute activity.
-              </span>
-            </div>
-          </button>
-
-
-          <button
-            type="button"
-            className="metrics-page__family metrics-page__family--memory"
-            onClick={() =>
-              setSelectedMetric(
-                "memory.utilization",
-              )
-            }
-          >
-            <div className="metrics-page__family-icon">
-              <MemoryStick
-                size={19}
-                strokeWidth={1.8}
-                aria-hidden="true"
-              />
-            </div>
-
-            <div className="metrics-page__family-content">
-              <strong>
-                Memory
-              </strong>
-
-              <span>
-                Utilization, available memory, cache, and pressure.
-              </span>
-            </div>
-          </button>
-
-
-          <button
-            type="button"
-            className="metrics-page__family metrics-page__family--storage"
-            onClick={() =>
-              setSelectedMetric(
-                "storage.utilization",
-              )
-            }
-          >
-            <div className="metrics-page__family-icon">
-              <HardDrive
-                size={19}
-                strokeWidth={1.8}
-                aria-hidden="true"
-              />
-            </div>
-
-            <div className="metrics-page__family-content">
-              <strong>
-                Storage
-              </strong>
-
-              <span>
-                Capacity, utilization, throughput, IOPS, and latency.
-              </span>
-            </div>
-          </button>
-
-
-          <button
-            type="button"
-            className="metrics-page__family metrics-page__family--network"
-            onClick={() =>
-              setSelectedMetric(
-                "network.throughput",
-              )
-            }
-          >
-            <div className="metrics-page__family-icon">
-              <Network
-                size={19}
-                strokeWidth={1.8}
-                aria-hidden="true"
-              />
-            </div>
-
-            <div className="metrics-page__family-content">
-              <strong>
-                Network
-              </strong>
-
-              <span>
-                Receive, transmit, errors, drops, and throughput.
-              </span>
-            </div>
-          </button>
-
+          {FAMILIES.map((family) => (
+            <button
+              key={family.id}
+              type="button"
+              className={`metrics-page__family metrics-page__family--${family.className}`}
+              onClick={() => selectFamily(family.search)}
+            >
+              <div className="metrics-page__family-icon">{family.icon}</div>
+              <div className="metrics-page__family-content">
+                <strong>{family.label}</strong>
+                <span>{family.description}</span>
+              </div>
+            </button>
+          ))}
         </ContentGrid>
       </ContentSection>
 
-
-      {/* ===================================================
-          Telemetry Coverage
-          =================================================== */}
-
       <ContentSection>
         <ContentGrid columns={12}>
-
           <Card className="content-span-7">
             <CardHeader
               title="Telemetry Coverage"
-              description="Metric availability across monitored infrastructure."
-              icon={
-                <Activity
-                  size={16}
-                  strokeWidth={1.8}
-                />
-              }
+              description="Metric availability in the selected environment and time range."
+              icon={<Activity size={16} strokeWidth={1.8} />}
             />
-
             <CardContent>
               <div className="metrics-page__coverage">
-                <div>
-                  <span>
-                    Resources
-                  </span>
-
-                  <strong>
-                    --
-                  </strong>
-                </div>
-
-                <div>
-                  <span>
-                    Metric Series
-                  </span>
-
-                  <strong>
-                    --
-                  </strong>
-                </div>
-
-                <div>
-                  <span>
-                    Samples
-                  </span>
-
-                  <strong>
-                    --
-                  </strong>
-                </div>
-
-                <div>
-                  <span>
-                    Sources
-                  </span>
-
-                  <strong>
-                    --
-                  </strong>
-                </div>
-
-                <div>
-                  <span>
-                    Oldest Sample
-                  </span>
-
-                  <strong>
-                    --
-                  </strong>
-                </div>
-
-                <div>
-                  <span>
-                    Latest Sample
-                  </span>
-
-                  <strong>
-                    --
-                  </strong>
-                </div>
+                <div><span>Resources</span><strong>{metricResources.length}</strong></div>
+                <div><span>Metric Series</span><strong>{catalog.length}</strong></div>
+                <div><span>Selected Samples</span><strong>{samples.length}</strong></div>
+                <div><span>Sources</span><strong>{sources.size}</strong></div>
+                <div><span>Oldest Sample</span><strong>{formatTime(samples[0]?.timestamp)}</strong></div>
+                <div><span>Latest Sample</span><strong>{formatTime(latestSample?.timestamp)}</strong></div>
               </div>
             </CardContent>
           </Card>
-
 
           <Card className="content-span-5">
             <CardHeader
               title="Metric Query"
-              description="Current metric-query execution context."
-              icon={
-                <Gauge
-                  size={16}
-                  strokeWidth={1.8}
-                />
-              }
+              description="Current environment-scoped query."
+              icon={<Gauge size={16} strokeWidth={1.8} />}
             />
-
             <CardContent>
               <div className="metrics-page__query-state">
-                <div>
-                  <span>
-                    Metric
-                  </span>
-
-                  <strong>
-                    {selectedMetric ||
-                      "--"}
-                  </strong>
-                </div>
-
-                <div>
-                  <span>
-                    Resource
-                  </span>
-
-                  <strong>
-                    {resourceFilter ===
-                    "all"
-                      ? "All"
-                      : resourceFilter}
-                  </strong>
-                </div>
-
-                <div>
-                  <span>
-                    Source
-                  </span>
-
-                  <strong>
-                    {sourceFilter ===
-                    "all"
-                      ? "All"
-                      : sourceFilter}
-                  </strong>
-                </div>
-
-                <div>
-                  <span>
-                    Environment
-                  </span>
-
-                  <strong>
-                    {environmentFilter ===
-                    "all"
-                      ? "All"
-                      : environmentFilter}
-                  </strong>
-                </div>
+                <div><span>Metric</span><strong>{selectedMetric || "--"}</strong></div>
+                <div><span>Resource</span><strong>{resourceFilter === "all" ? "All" : resourceFilter}</strong></div>
+                <div><span>Source</span><strong>{sourceFilter === "all" ? "All" : sourceFilter}</strong></div>
+                <div><span>Environment</span><strong>{metricsQuery.data?.environment_id ?? "--"}</strong></div>
               </div>
             </CardContent>
           </Card>
-
         </ContentGrid>
       </ContentSection>
-
-
-      {/* ===================================================
-          Saved Views
-          =================================================== */}
-
-      <ContentSection
-        title="Saved Metric Views"
-        description="Reusable metric queries and investigation views."
-      >
-        <EmptyState
-          title="No saved metric views"
-          description="Saved queries and metric investigation views will appear here when persistence is connected."
-          icon={
-            <Clock3
-              size={25}
-              strokeWidth={1.8}
-            />
-          }
-          bordered
-        />
-      </ContentSection>
-
-
-      {/* ===================================================
-          No Data Explanation
-          =================================================== */}
-
-      <ContentSection>
-        <div className="metrics-page__data-note">
-          <Server
-            size={18}
-            strokeWidth={1.8}
-            aria-hidden="true"
-          />
-
-          <div>
-            <strong>
-              Metric telemetry is not yet connected
-            </strong>
-
-            <span>
-              The workspace is ready for OSHA's metrics query layer. Resource selectors, aggregation, time ranges, multi-series visualization, and summary statistics will populate when metric data becomes available.
-            </span>
-          </div>
-        </div>
-      </ContentSection>
-
     </ContentArea>
   );
 }

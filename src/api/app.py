@@ -155,6 +155,7 @@ ROUTER_MODULES: Tuple[
 ] = (
     "src.api.routes.health",
     "src.api.routes.kubernetes",
+    "src.api.routes.telemetry",
     "src.api.routes.accelerators",
     "src.api.routes.inference",
     "src.api.routes.forecasting",
@@ -550,6 +551,9 @@ def router_enabled(
         return bool(config.features.health_enabled)
 
     if module_name.endswith(".kubernetes"):
+        return True
+
+    if module_name.endswith(".telemetry"):
         return True
 
     if module_name.endswith(".accelerators"):
