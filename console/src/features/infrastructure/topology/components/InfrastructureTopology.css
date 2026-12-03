@@ -236,6 +236,10 @@ span + span::before {
   min-width: 0;
 }
 
+.infrastructure-topology__graph .react-flow__edges > svg {
+  max-width: none;
+}
+
 
 /* ---------------------------------------------------------
    Loading Graph
@@ -532,5 +536,412 @@ span + span::before {
 @media (prefers-reduced-motion: reduce) {
   .infrastructure-topology__loading-node::after {
     animation: none;
+  }
+}
+
+.infrastructure-topology--hierarchy .infrastructure-topology__toolbar {
+  flex-wrap: wrap;
+}
+
+.infrastructure-topology__search {
+  width: min(100%, 22rem);
+  min-width: 12rem;
+  flex: 1;
+}
+
+.infrastructure-topology--hierarchy .infrastructure-topology__toolbar-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.infrastructure-topology__map-heading,
+.infrastructure-topology__map-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.infrastructure-topology__map-heading {
+  justify-content: space-between;
+  margin: var(--space-4) 0 var(--space-3);
+}
+
+.infrastructure-topology__map-heading > div:first-child {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.infrastructure-topology__map-heading strong {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.infrastructure-topology__map-heading strong span {
+  color: var(--color-brand-400);
+  padding: 0 var(--space-1);
+}
+
+.infrastructure-topology__map-heading > div > span,
+.infrastructure-topology__cross-links,
+.infrastructure-topology__hint {
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  color: var(--color-text-tertiary);
+}
+
+.infrastructure-topology__cross-links {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+.infrastructure-topology__cross-links input {
+  accent-color: var(--color-brand-400);
+}
+
+.infrastructure-topology__workspace {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.infrastructure-topology__navigator {
+  display: none;
+  position: absolute;
+  z-index: 10;
+  width: min(17rem, 100%);
+  overflow: auto;
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.infrastructure-topology__navigator.is-open {
+  display: block;
+}
+
+.infrastructure-topology__navigator-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.infrastructure-topology__navigator p {
+  margin: var(--space-2) 0 var(--space-3);
+  color: var(--color-text-tertiary);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+}
+
+.infrastructure-topology__navigator ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.infrastructure-topology__navigator li > ul {
+  margin-left: 0.5rem;
+  padding-left: 0.375rem;
+  border-left: 1px solid var(--color-border-subtle);
+}
+
+.infrastructure-topology__tree-row {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 2px 0;
+  border-radius: var(--radius-md);
+}
+
+.infrastructure-topology__tree-row:hover,
+.infrastructure-topology__tree-row.is-selected {
+  background: var(--color-background-secondary);
+}
+
+.infrastructure-topology__tree-row.is-selected {
+  box-shadow: inset 2px 0 var(--color-brand-400);
+}
+
+.infrastructure-topology__tree-row button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 2rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.6875rem;
+}
+
+.infrastructure-topology__tree-row > button:not(.infrastructure-topology__tree-toggle) {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  padding-right: var(--space-2);
+}
+
+.infrastructure-topology__tree-row button > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.infrastructure-topology__tree-row svg {
+  flex-shrink: 0;
+}
+
+.infrastructure-topology__tree-toggle,
+.infrastructure-topology__tree-spacer {
+  flex: 0 0 1.25rem;
+  justify-content: center;
+}
+
+.infrastructure-topology__tree-toggle:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.infrastructure-topology__tree-status {
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-unknown);
+}
+
+.infrastructure-topology__tree-status.is-healthy { background: var(--color-success); }
+.infrastructure-topology__tree-status.is-warning { background: var(--color-warning); }
+.infrastructure-topology__tree-status.is-critical { background: var(--color-critical); }
+.infrastructure-topology__tree-status.is-offline { background: var(--color-offline); }
+
+.infrastructure-topology--hierarchy .topology-node {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 9px;
+}
+
+.infrastructure-topology--hierarchy .topology-node__header {
+  grid-template-columns: 26px minmax(0, 1fr) 6px;
+  gap: 8px;
+}
+
+.infrastructure-topology--hierarchy .topology-node__icon {
+  width: 26px;
+  height: 26px;
+}
+
+.infrastructure-topology--hierarchy .topology-node__label {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.infrastructure-topology--hierarchy .topology-node__subtitle {
+  font-size: 10px;
+  line-height: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.infrastructure-topology--hierarchy .topology-node--selected {
+  border-color: var(--color-brand-400);
+  box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.2);
+}
+
+.infrastructure-topology--hierarchy .topology-node--context {
+  opacity: 0.65;
+}
+
+.topology-node__footer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: var(--color-text-tertiary);
+  font-size: 10px;
+  line-height: 15px;
+}
+
+.topology-node__footer > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.topology-node__attention {
+  color: var(--color-warning);
+  white-space: nowrap;
+}
+
+.topology-node__expand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 20px;
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 0;
+  color: var(--color-brand-300);
+  background: rgba(6, 182, 212, 0.09);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.topology-node__expand:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.infrastructure-topology--hierarchy button:focus-visible {
+  outline: 2px solid var(--color-brand-400);
+  outline-offset: 2px;
+}
+
+.infrastructure-topology__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) 0;
+  color: var(--color-text-muted);
+  font-size: 0.625rem;
+  line-height: 1.6;
+}
+
+.infrastructure-topology__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.infrastructure-topology__legend i {
+  width: 20px;
+  border-top: 1px solid var(--color-text-tertiary);
+}
+
+.infrastructure-topology__legend i.is-cross-link {
+  border-top-style: dashed;
+}
+
+.infrastructure-topology__selection {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  min-height: 4rem;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+.infrastructure-topology__selection > div:first-of-type {
+  flex: 1;
+  min-width: min(100%, 12rem);
+  overflow-wrap: anywhere;
+}
+
+.infrastructure-topology__selection strong,
+.infrastructure-topology__selection > div > span {
+  display: block;
+  line-height: 1.6;
+}
+
+.infrastructure-topology__selection strong {
+  color: var(--color-text-primary);
+}
+
+.infrastructure-topology__facts {
+  margin: 0 0 var(--space-5);
+}
+
+.infrastructure-topology__facts > div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+  font-size: var(--font-size-xs);
+}
+
+.infrastructure-topology__facts dt { color: var(--color-text-muted); }
+.infrastructure-topology__facts dd { margin: 0; overflow-wrap: anywhere; }
+.infrastructure-topology__connections { list-style: none; padding: 0; }
+
+.infrastructure-topology__connections li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+}
+
+.infrastructure-topology__connections button {
+  border: 0;
+  background: transparent;
+  color: var(--color-brand-300);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  text-align: left;
+}
+
+@media (min-width: 1360px) {
+  .infrastructure-topology__workspace {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+  .infrastructure-topology__navigator {
+    display: block;
+    position: static;
+    width: auto;
+    box-shadow: none;
+  }
+  .infrastructure-topology--hierarchy .infrastructure-topology__map-actions .infrastructure-topology__browse {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .infrastructure-topology--hierarchy .infrastructure-topology__toolbar-left {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    flex-basis: 100%;
+  }
+  .infrastructure-topology--hierarchy .infrastructure-topology__search {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+  .infrastructure-topology--hierarchy .infrastructure-topology__summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .infrastructure-topology--hierarchy .infrastructure-topology__summary-item {
+    flex-direction: column;
+    gap: 2px;
   }
 }

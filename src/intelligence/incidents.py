@@ -53,6 +53,8 @@ class IncidentConfig:
 
     allow_critical_single_record: bool = True
 
+    allow_model_single_record: bool = False
+
     def validate(
         self,
     ) -> None:
@@ -348,14 +350,11 @@ def standalone_critical_incidents(
     config: IncidentConfig,
 ) -> List[IncidentCandidate]:
     """
-    Optionally promote exceptionally strong,
-    critical standalone anomalies.
-
-    This is deliberately restricted to critical
-    anomalies with score >= 0.90.
+    Promote critical anomalies or explicitly enabled,
+    unconfirmed live-model findings without a group.
     """
 
-    if not (config.allow_critical_single_record):
+    if not (config.allow_critical_single_record or config.allow_model_single_record):
         return []
 
     output = []
@@ -369,18 +368,27 @@ def standalone_critical_incidents(
         if anomaly.anomaly_id in grouped_anomaly_ids:
             continue
 
-        if anomaly.severity != IncidentSeverity.CRITICAL.value:
-            continue
-
-        if anomaly.score < 0.90:
+        critical = (
+            config.allow_critical_single_record
+            and anomaly.severity == IncidentSeverity.CRITICAL.value
+            and anomaly.score >= 0.90
+        )
+        model_alert = (
+            config.allow_model_single_record
+            and anomaly.attributes.get("live_model_alert") is True
+        )
+        if not (critical or model_alert):
             continue
 
         incident = IncidentCandidate(
             title=anomaly.title,
             environment_id=(anomaly.environment_id),
-            severity=(IncidentSeverity.CRITICAL.value),
+            severity=anomaly.severity,
             status=(IncidentStatus.CANDIDATE.value),
-            summary=("A critical anomaly exceeded the standalone incident threshold."),
+            summary=(
+                "An unsupervised model detected unusual telemetry; this candidate is unconfirmed."
+                if model_alert else "A critical anomaly exceeded the standalone incident threshold."
+            ),
             record_ids=list(anomaly.record_ids),
             resource_ids=list(anomaly.resource_ids),
             anomaly_ids=[anomaly.anomaly_id],
@@ -388,7 +396,10 @@ def standalone_critical_incidents(
             last_observed_at=(anomaly.detected_at),
             attributes={
                 "incident_score": (anomaly.score),
-                "standalone_critical_anomaly": (True),
+                "standalone_critical_anomaly": critical,
+                "live_model_alert": model_alert,
+                "model": anomaly.attributes.get("model"),
+                "providers": [anomaly.attributes["provider"]] if anomaly.attributes.get("provider") else [],
             },
         )
 

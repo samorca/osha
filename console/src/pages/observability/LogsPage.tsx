@@ -7,6 +7,9 @@ import {
 import {
   useState,
 } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { getObservabilityFeed } from "@/services/api/endpoints";
+import { filterScope, formatFeedTime, scopeOptions, uniqueCount } from "@/features/observability/feed";
 
 import {
   ContentArea,
@@ -44,38 +47,18 @@ import "./LogsPage.css";
    Logs Workspace
    ========================================================= */
 
-const LOGS: ObservabilityLog[] = [];
-
-
-const SOURCE_OPTIONS = [
-  {
-    value: "all",
-    label: "All sources",
-  },
-];
-
-
-const RESOURCE_OPTIONS = [
-  {
-    value: "all",
-    label: "All resources",
-  },
-];
-
-
-const ENVIRONMENT_OPTIONS = [
-  {
-    value: "all",
-    label: "All environments",
-  },
-];
-
-
 /* =========================================================
    LogsPage
    ========================================================= */
 
 export function LogsPage() {
+  const feedQuery = useQuery({
+    queryKey: ["observability", "logs"],
+    queryFn: () => getObservabilityFeed("logs"),
+    refetchInterval: 15_000,
+    refetchIntervalInBackground: true,
+  });
+  const allLogs = (feedQuery.data?.items ?? []).filter((item) => item.kind === "log");
   const [
     sourceFilter,
     setSourceFilter,
@@ -98,6 +81,7 @@ export function LogsPage() {
     null,
   );
 
+  const logs = filterScope(allLogs, sourceFilter, resourceFilter, environmentFilter);
 
   return (
     <ContentArea
@@ -112,17 +96,17 @@ export function LogsPage() {
       <PageHeader
         eyebrow="Observability"
         title="Logs"
-        description="Search and inspect infrastructure, system, service, container, collector, and application log records."
+        metadata="Live OSHA API access logs and collector log records when available. External system and application logs require an accessible log source."
         status={
           <div className="logs-page__header-status">
             <StatusBadge
-              status="unknown"
-              label="Awaiting data"
+              status={feedQuery.isError ? "warning" : feedQuery.data ? "healthy" : "unknown"}
+              label={feedQuery.isError ? "Refresh failed" : feedQuery.isFetching ? "Refreshing" : "Polling / 15s"}
               size="sm"
             />
 
             <span>
-              Last log --
+              Last log {formatFeedTime(logs[0]?.timestamp)}
             </span>
           </div>
         }
@@ -130,7 +114,8 @@ export function LogsPage() {
           <Button
             variant="secondary"
             size="sm"
-            disabled
+            disabled={feedQuery.isFetching}
+            onClick={() => void feedQuery.refetch()}
             leftIcon={
               <RefreshCw
                 size={15}
@@ -150,6 +135,16 @@ export function LogsPage() {
 
       <ObservabilityNavigation />
 
+      {feedQuery.isError && (
+        <p role="alert">
+          Could not refresh logs. {feedQuery.data ? "Showing previously fetched records. " : ""}
+          {feedQuery.error.message}
+        </p>
+      )}
+      <p role="status">
+        Last 24 hours; refreshes every 15 seconds. Scope and search apply to the loaded window.
+        {feedQuery.data?.pagination.has_more ? " Showing the newest 500 records." : ` ${allLogs.length} records loaded.`}
+      </p>
 
       {/* ===================================================
           Scope
@@ -164,7 +159,7 @@ export function LogsPage() {
               event.target.value,
             )
           }
-          options={SOURCE_OPTIONS}
+          options={scopeOptions(allLogs.map((log) => log.source), "All sources")}
           selectSize="sm"
         />
 
@@ -176,7 +171,7 @@ export function LogsPage() {
               event.target.value,
             )
           }
-          options={RESOURCE_OPTIONS}
+          options={scopeOptions(allLogs.map((log) => log.resource), "All resources")}
           selectSize="sm"
         />
 
@@ -191,7 +186,7 @@ export function LogsPage() {
             )
           }
           options={
-            ENVIRONMENT_OPTIONS
+            scopeOptions(allLogs.map((log) => log.environment), "All environments")
           }
           selectSize="sm"
         />
@@ -208,9 +203,7 @@ export function LogsPage() {
           </span>
 
           <strong>
-            {LOGS.length === 0
-              ? "--"
-              : LOGS.length}
+            {logs.length}
           </strong>
         </div>
       </div>
@@ -227,7 +220,8 @@ export function LogsPage() {
         <Card>
           <CardContent>
             <LogExplorer
-              logs={LOGS}
+              logs={logs}
+              loading={feedQuery.isPending}
               onLogSelect={
                 setSelectedLog
               }
@@ -247,7 +241,7 @@ export function LogsPage() {
           <Card className="content-span-7">
             <CardHeader
               title="Log Coverage"
-              description="Log collection visibility across monitored sources."
+              description="Coverage of the scoped, loaded records; not total infrastructure coverage."
               icon={
                 <FileText
                   size={16}
@@ -264,7 +258,7 @@ export function LogsPage() {
                   </span>
 
                   <strong>
-                    --
+                    {uniqueCount(logs.map((log) => log.source))}
                   </strong>
                 </div>
 
@@ -274,7 +268,7 @@ export function LogsPage() {
                   </span>
 
                   <strong>
-                    --
+                    {uniqueCount(logs.map((log) => log.resource))}
                   </strong>
                 </div>
 
@@ -284,7 +278,7 @@ export function LogsPage() {
                   </span>
 
                   <strong>
-                    --
+                    {uniqueCount(logs.map((log) => log.service))}
                   </strong>
                 </div>
 
@@ -294,7 +288,7 @@ export function LogsPage() {
                   </span>
 
                   <strong>
-                    --
+                    {logs.length}
                   </strong>
                 </div>
 
@@ -304,7 +298,7 @@ export function LogsPage() {
                   </span>
 
                   <strong>
-                    --
+                    {formatFeedTime(logs.at(-1)?.timestamp)}
                   </strong>
                 </div>
 
@@ -314,7 +308,7 @@ export function LogsPage() {
                   </span>
 
                   <strong>
-                    --
+                    {formatFeedTime(logs[0]?.timestamp)}
                   </strong>
                 </div>
               </div>

@@ -1,0 +1,1493 @@
+{
+  "algorithm": "telemetry_one_class_svm_v1",
+  "training_device": "cpu",
+  "calibration_quantile": 0.995,
+  "independent_accuracy_verified": false,
+  "labels_used": false,
+  "cohorts": [
+    {
+      "key": "[\"kubernetes\",\"kubernetes\",\"namespace\",\"resource_state\",\"inventory_health\",null]",
+      "training_count": 152,
+      "calibration_count": 38,
+      "training_last_timestamp": "2026-12-03T08:57:40.012488+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:58:10.472570+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"kubernetes\",\"pod\",\"resource_state\",\"inventory_health\",null]",
+      "training_count": 448,
+      "calibration_count": 112,
+      "training_last_timestamp": "2026-12-03T08:57:40.012488+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:58:10.472570+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"kubernetes\",\"service\",\"resource_state\",\"inventory_health\",null]",
+      "training_count": 264,
+      "calibration_count": 66,
+      "training_last_timestamp": "2026-12-03T08:57:40.012488+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:58:10.472570+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"kubernetes\",\"unknown\",\"resource_state\",\"inventory_health\",null]",
+      "training_count": 16,
+      "calibration_count": 4,
+      "training_last_timestamp": "2026-12-03T08:57:40.012488+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:58:10.472570+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"kubernetes\",\"workload\",\"resource_state\",\"inventory_health\",null]",
+      "training_count": 288,
+      "calibration_count": 72,
+      "training_last_timestamp": "2026-12-03T08:57:40.012488+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:58:10.472570+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"cgroup.memory.current\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.516018+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.124684+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"cgroup.memory.peak\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.516018+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.124684+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"cgroup.memory.swap.current\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.516018+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.124684+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"cgroup.memory.utilization\",\"%\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.516018+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.124684+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"cgroup.pids.current\",\"{process}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.516018+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.124684+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"cgroup.pids.utilization\",\"%\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.516018+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.124684+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"cgroup.pressure.cpu\",\"%\"]",
+      "training_count": 180,
+      "calibration_count": 48,
+      "training_last_timestamp": "2026-12-03T08:38:36.516018+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.124684+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"cgroup.pressure.io\",\"%\"]",
+      "training_count": 180,
+      "calibration_count": 48,
+      "training_last_timestamp": "2026-12-03T08:38:36.516018+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.124684+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"cgroup.pressure.memory\",\"%\"]",
+      "training_count": 180,
+      "calibration_count": 48,
+      "training_last_timestamp": "2026-12-03T08:38:36.516018+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.124684+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"cgroup.processes\",\"{process}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.516018+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.124684+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"process.elapsed_time\",\"s\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:36.504096+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.110969+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"process.file_descriptors\",\"{file_descriptor}\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:36.504096+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.110969+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"process.memory.data\",\"By\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:36.504096+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.110969+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"process.memory.resident\",\"By\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:36.504096+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.110969+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"process.memory.shared\",\"By\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:36.504096+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.110969+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"process.memory.swap\",\"By\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:36.504096+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.110969+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"process.memory.virtual\",\"By\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:36.504096+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.110969+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"process.threads\",\"{thread}\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:36.504096+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.110969+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"socket.queue.receive\",\"By\"]",
+      "training_count": 90,
+      "calibration_count": 24,
+      "training_last_timestamp": "2026-12-03T08:38:36.509786+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.118257+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"socket.queue.transmit\",\"By\"]",
+      "training_count": 90,
+      "calibration_count": 24,
+      "training_last_timestamp": "2026-12-03T08:38:36.509786+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.118257+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"socket.retransmits\",\"{retransmission}\"]",
+      "training_count": 90,
+      "calibration_count": 24,
+      "training_last_timestamp": "2026-12-03T08:38:36.509786+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.118257+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.cgroups.by_version\",\"{cgroup}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.516018+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.124684+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.cgroups.frozen\",\"{cgroup}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.516018+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.124684+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.cgroups.populated\",\"{cgroup}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.516018+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.124684+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.cgroups.total\",\"{cgroup}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.516018+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.124684+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.cgroups.with_oom_events\",\"{cgroup}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.516018+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.124684+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.configuration.by_namespace\",\"{entry}\"]",
+      "training_count": 120,
+      "calibration_count": 32,
+      "training_last_timestamp": "2026-12-03T08:38:36.601100+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.190985+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.configuration.entries\",\"{entry}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.601100+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.190985+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.configuration.fstab_entries\",\"{entry}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.601100+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.190985+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.configuration.limits\",\"{entry}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.601100+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.190985+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.configuration.module_rules\",\"{rule}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.601100+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.190985+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.configuration.redacted\",\"{entry}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.601100+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.190985+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.configuration.sysctl.drifted\",\"{setting}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.601100+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.190985+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.configuration.sysctl.live\",\"{setting}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.601100+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.190985+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.configuration.sysctl.persistent\",\"{setting}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.601100+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.190985+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.container.images\",\"{image}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.515565+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.124299+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.containers.failed\",\"{container}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.515565+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.124299+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.containers.privileged\",\"{container}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.515565+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.124299+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.containers.running\",\"{container}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.515565+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.124299+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.containers.total\",\"{container}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.515565+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.124299+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.context_switches.rate\",\"{context_switch}/s\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.cpu.time.idle.utilization\",\"%\"]",
+      "training_count": 510,
+      "calibration_count": 136,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.007352941176470588
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.cpu.time.iowait.utilization\",\"%\"]",
+      "training_count": 510,
+      "calibration_count": 136,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.cpu.time.irq.utilization\",\"%\"]",
+      "training_count": 510,
+      "calibration_count": 136,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.cpu.time.nice.utilization\",\"%\"]",
+      "training_count": 510,
+      "calibration_count": 136,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.cpu.time.softirq.utilization\",\"%\"]",
+      "training_count": 510,
+      "calibration_count": 136,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.007352941176470588
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.cpu.time.steal.utilization\",\"%\"]",
+      "training_count": 510,
+      "calibration_count": 136,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.cpu.time.system.utilization\",\"%\"]",
+      "training_count": 510,
+      "calibration_count": 136,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.cpu.time.user.utilization\",\"%\"]",
+      "training_count": 510,
+      "calibration_count": 136,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.cpu.utilization\",\"%\"]",
+      "training_count": 510,
+      "calibration_count": 136,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.007352941176470588
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.disk.io.active\",\"{operation}\"]",
+      "training_count": 1000,
+      "calibration_count": 448,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.133427+00:00",
+      "calibration_alert_fraction": 0.004464285714285714
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.disk.io.read.rate\",\"By/s\"]",
+      "training_count": 840,
+      "calibration_count": 224,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.004464285714285714
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.disk.io.write.rate\",\"By/s\"]",
+      "training_count": 840,
+      "calibration_count": 224,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.008928571428571428
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.disk.operations.read.rate\",\"{operation}/s\"]",
+      "training_count": 840,
+      "calibration_count": 224,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.disk.operations.write.rate\",\"{operation}/s\"]",
+      "training_count": 840,
+      "calibration_count": 224,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.008928571428571428
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.disk.size\",\"By\"]",
+      "training_count": 840,
+      "calibration_count": 224,
+      "training_last_timestamp": "2026-12-03T08:38:36.526969+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.133427+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.disk.utilization\",\"%\"]",
+      "training_count": 840,
+      "calibration_count": 224,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.008928571428571428
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.filesystem.available\",\"By\"]",
+      "training_count": 1000,
+      "calibration_count": 296,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.133427+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.filesystem.capacity\",\"By\"]",
+      "training_count": 1000,
+      "calibration_count": 296,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.133427+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.filesystem.free\",\"By\"]",
+      "training_count": 840,
+      "calibration_count": 224,
+      "training_last_timestamp": "2026-12-03T08:38:36.526969+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.133427+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.filesystem.inodes\",\"{inode}\"]",
+      "training_count": 810,
+      "calibration_count": 216,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.133427+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.filesystem.inodes.free\",\"{inode}\"]",
+      "training_count": 540,
+      "calibration_count": 144,
+      "training_last_timestamp": "2026-12-03T08:38:36.526969+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.133427+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.filesystem.inodes.used\",\"{inode}\"]",
+      "training_count": 810,
+      "calibration_count": 216,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.133427+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.filesystem.inodes.utilization\",\"%\"]",
+      "training_count": 810,
+      "calibration_count": 216,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.133427+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.filesystem.used\",\"By\"]",
+      "training_count": 1000,
+      "calibration_count": 296,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.133427+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.filesystem.utilization\",\"%\"]",
+      "training_count": 810,
+      "calibration_count": 216,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.133427+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.interrupts.rate\",\"{interrupt}/s\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.kernel.entropy.available\",\"bit\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.579004+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.176849+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.kernel.entropy.pool_size\",\"bit\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.579004+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.176849+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.kernel.file_max\",\"{file}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.579004+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.176849+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.kernel.modules\",\"{module}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.579004+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.176849+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.kernel.modules.signed\",\"{module}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.579004+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.176849+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.kernel.modules.tainted\",\"{module}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.579004+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.176849+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.kernel.pid_max\",\"{process}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.579004+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.176849+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.kernel.taint_mask\",\"1\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.579004+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.176849+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.kernel.threads_max\",\"{thread}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.579004+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.176849+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.kernel.vulnerabilities\",\"{vulnerability}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.579004+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.176849+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.kernel.vulnerabilities.mitigated\",\"{vulnerability}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.579004+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.176849+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.kernel.vulnerabilities.vulnerable\",\"{vulnerability}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.579004+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.176849+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.load.1\",\"{process}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.125
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.load.1.normalized\",\"1\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.125
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.load.15\",\"{process}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.125
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.load.15.normalized\",\"1\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.125
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.load.5\",\"{process}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.125
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.load.5.normalized\",\"1\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.125
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.logs.records\",\"{record}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.627298+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.211839+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.memory.active\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.memory.anonymous\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.125
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.memory.available\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.125
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.memory.buffers\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.memory.cached\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.125
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.memory.commit_limit\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.memory.committed\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.125
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.memory.dirty\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.125
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.memory.free\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.memory.inactive\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.125
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.memory.kernel_stack\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.125
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.memory.page_tables\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.125
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.memory.slab\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.memory.total\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.memory.used\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.125
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.memory.utilization\",\"%\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.125
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.memory.writeback\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.metrics.sample_interval\",\"s\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.125
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.namespace.nesting_level\",\"1\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.519418+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.127443+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.namespace.processes\",\"{process}\"]",
+      "training_count": 240,
+      "calibration_count": 64,
+      "training_last_timestamp": "2026-12-03T08:38:36.519418+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.127443+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.namespace_isolated_processes\",\"{process}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.519418+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.127443+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.namespaces.by_type\",\"{namespace}\"]",
+      "training_count": 240,
+      "calibration_count": 64,
+      "training_last_timestamp": "2026-12-03T08:38:36.519418+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.127443+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.namespaces.host\",\"{namespace}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.519418+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.127443+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.namespaces.isolated\",\"{namespace}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.519418+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.127443+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.namespaces.nested_pid\",\"{namespace}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.519418+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.127443+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.namespaces.total\",\"{namespace}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.519418+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.127443+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.namespaces.user\",\"{namespace}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.519418+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.127443+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.network.addresses\",\"{address}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.521826+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.129558+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.network.default_routes\",\"{route}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.521826+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.129558+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.network.dns_servers\",\"{server}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.521826+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.129558+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.network.dropped.receive.rate\",\"{packet}/s\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.network.dropped.transmit.rate\",\"{packet}/s\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.network.errors.receive.rate\",\"{error}/s\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.network.errors.transmit.rate\",\"{error}/s\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.network.interfaces\",\"{interface}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.521826+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.129558+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.network.interfaces.by_state\",\"{interface}\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:36.521826+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.129558+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.network.io.receive.rate\",\"By/s\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.network.io.transmit.rate\",\"By/s\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.network.mtu\",\"By\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:36.521826+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.129558+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.network.neighbors\",\"{neighbor}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.521826+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.129558+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.network.packets.receive.rate\",\"{packet}/s\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.network.packets.transmit.rate\",\"{packet}/s\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.network.routes\",\"{route}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.521826+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.129558+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.network.speed\",\"bit/s\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.521826+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.129558+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.packages.by_architecture\",\"{package}\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:36.571583+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.169211+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.packages.by_manager\",\"{package}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.571583+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.169211+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.packages.by_scope\",\"{package}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.571583+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.169211+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.packages.installed\",\"{package}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.571583+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.169211+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.packages.installed_size\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.571583+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.169211+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.packages.kernel\",\"{package}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.571583+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.169211+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.pressure.cpu\",\"%\"]",
+      "training_count": 324,
+      "calibration_count": 84,
+      "training_last_timestamp": "2026-12-03T08:40:38.199295+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:42:51.799481+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.pressure.critical\",\"{resource}\"]",
+      "training_count": 27,
+      "calibration_count": 7,
+      "training_last_timestamp": "2026-12-03T08:40:38.199295+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:42:51.799481+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.pressure.high\",\"{resource}\"]",
+      "training_count": 27,
+      "calibration_count": 7,
+      "training_last_timestamp": "2026-12-03T08:40:38.199295+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:42:51.799481+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.pressure.io\",\"%\"]",
+      "training_count": 324,
+      "calibration_count": 84,
+      "training_last_timestamp": "2026-12-03T08:40:38.199295+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:42:51.799481+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.pressure.memory\",\"%\"]",
+      "training_count": 324,
+      "calibration_count": 84,
+      "training_last_timestamp": "2026-12-03T08:40:38.199295+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:42:51.799481+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.pressure.resources\",\"{resource}\"]",
+      "training_count": 27,
+      "calibration_count": 7,
+      "training_last_timestamp": "2026-12-03T08:40:38.199295+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:42:51.799481+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.processes.blocked\",\"{process}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.processes.by_state\",\"{process}\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:36.504096+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.110969+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.processes.created.rate\",\"{process}/s\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.125
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.processes.runnable\",\"{process}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.processes.running\",\"{process}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.processes.total\",\"{process}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.504096+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.110969+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.processes.total_tasks\",\"{process}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.125
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.security.lsms\",\"{module}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.631362+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.215353+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.security.noncompliant\",\"{observation}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.631362+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.215353+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.security.observations\",\"{observation}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.631362+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.215353+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.security.suid_sgid_files\",\"{file}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.631362+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.215353+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.services.enabled\",\"{service}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.509357+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.117658+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.services.total\",\"{service}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.509357+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.117658+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.sessions.active\",\"{session}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.497329+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.104713+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.sockets.by_protocol\",\"{socket}\"]",
+      "training_count": 60,
+      "calibration_count": 16,
+      "training_last_timestamp": "2026-12-03T08:38:36.509786+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.118257+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.sockets.by_state\",\"{socket}\"]",
+      "training_count": 90,
+      "calibration_count": 24,
+      "training_last_timestamp": "2026-12-03T08:38:36.509786+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.118257+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.sockets.established\",\"{socket}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.509786+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.118257+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.sockets.listening\",\"{socket}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.509786+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.118257+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.sockets.total\",\"{socket}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.509786+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.118257+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.sockets.unowned\",\"{socket}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.509786+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.118257+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.ssh.authorized_keys\",\"{key}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.497329+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.104713+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.storage.devices\",\"{device}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.526969+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.133427+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.storage.devices.by_type\",\"{device}\"]",
+      "training_count": 90,
+      "calibration_count": 24,
+      "training_last_timestamp": "2026-12-03T08:38:36.526969+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.133427+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.storage.filesystems\",\"{filesystem}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.526969+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.133427+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.storage.mounts\",\"{mount}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.526969+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.133427+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.storage.mounts.by_filesystem\",\"{mount}\"]",
+      "training_count": 240,
+      "calibration_count": 64,
+      "training_last_timestamp": "2026-12-03T08:38:36.526969+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.133427+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.storage.read_only_mounts\",\"{mount}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.526969+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.133427+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.storage.remote_mounts\",\"{mount}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.526969+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.133427+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.swap.free\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.swap.total\",\"By\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.uptime\",\"s\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:37.618441+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:39.201930+00:00",
+      "calibration_alert_fraction": 0.125
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.users.administrators\",\"{user}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.497329+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.104713+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.users.interactive\",\"{user}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.497329+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.104713+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.users.locked\",\"{user}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.497329+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.104713+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"metric\",\"system.users.total\",\"{user}\"]",
+      "training_count": 30,
+      "calibration_count": 8,
+      "training_last_timestamp": "2026-12-03T08:38:36.497329+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.104713+00:00",
+      "calibration_alert_fraction": 0.0
+    },
+    {
+      "key": "[\"kubernetes\",\"linux\",\"host\",\"resource_state\",\"resource_state\",null]",
+      "training_count": 1000,
+      "calibration_count": 3747,
+      "training_last_timestamp": "2026-12-03T08:40:38.127443+00:00",
+      "calibration_first_timestamp": "2026-12-03T08:40:38.129558+00:00",
+      "calibration_alert_fraction": 0.0
+    }
+  ],
+  "skipped_cohorts": [
+    {
+      "key": "[\"kubernetes\",\"kubernetes\",\"cluster\",\"resource_state\",\"inventory_health\",null]",
+      "reason": "insufficient_history"
+    },
+    {
+      "key": "[\"kubernetes\",\"kubernetes\",\"node\",\"resource_state\",\"inventory_health\",null]",
+      "reason": "insufficient_history"
+    }
+  ],
+  "sources": [
+    {
+      "path": "/home/samorca/.copilot/session-state/d3325f76-f52e-4ec0-a6ad-a7404cd13b12/files/live-detection-20261203/linux.jsonl",
+      "sha256": "1940212735df969b68f25d5ac1c172a41019f1c8edb3063285f7076c125e21a5"
+    },
+    {
+      "path": "/home/samorca/.copilot/session-state/d3325f76-f52e-4ec0-a6ad-a7404cd13b12/files/live-detection-20261203/kubernetes.jsonl",
+      "sha256": "6ec7808b84a4b671f8a29382147a4f49a6d89c24aa45d873b5cafa2522b7c2fe"
+    }
+  ]
+}

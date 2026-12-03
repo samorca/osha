@@ -270,6 +270,8 @@ class LinuxResourceKind(StrEnum):
 
     NAMESPACE = "namespace"
 
+    PRESSURE = "pressure"
+
     KERNEL_MODULE = "kernel_module"
 
     SECURITY_CONTROL = "security_control"

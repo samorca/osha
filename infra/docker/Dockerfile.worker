@@ -1,0 +1,18 @@
+ARG OSHA_WORKER_BASE_IMAGE=osha:latest
+FROM ${OSHA_WORKER_BASE_IMAGE}
+
+COPY --chown=10001:10001 src/memory/store.py /app/src/memory/store.py
+COPY --chown=10001:10001 src/memory/baselines.py /app/src/memory/baselines.py
+COPY --chown=10001:10001 src/frameworks.py /app/src/frameworks.py
+COPY --chown=10001:10001 src/collectors/lin/schema.py /app/src/collectors/lin/schema.py
+COPY --chown=10001:10001 src/workers/main.py /app/src/workers/main.py
+COPY --chown=10001:10001 src/workers/incidents.py /app/src/workers/incidents.py
+COPY --chown=10001:10001 src/collectors/telemetry_cli.py /app/src/collectors/telemetry_cli.py
+COPY --chown=10001:10001 src/intelligence/anomaly.py /app/src/intelligence/anomaly.py
+COPY --chown=10001:10001 src/intelligence/incidents.py /app/src/intelligence/incidents.py
+COPY --chown=10001:10001 src/intelligence/pipeline.py /app/src/intelligence/pipeline.py
+COPY --chown=10001:10001 src/intelligence/live.py /app/src/intelligence/live.py
+COPY --chown=10001:10001 src/correlation/relationships.py /app/src/correlation/relationships.py
+COPY --chown=10001:10001 src/training/live_anomaly.py /app/src/training/live_anomaly.py
+COPY --chown=10001:10001 src/database/observability.py /app/src/database/observability.py
+COPY --chown=10001:10001 src/observability/feed.py /app/src/observability/feed.py

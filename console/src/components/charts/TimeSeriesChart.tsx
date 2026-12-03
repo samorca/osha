@@ -473,7 +473,7 @@ export function TimeSeriesChart({
                     ? "5 5"
                     : undefined
                 }
-                dot={false}
+                dot={data.length === 1 ? { r: 3, strokeWidth: 0 } : false}
                 activeDot={{
                   r: 3,
                   strokeWidth: 0,

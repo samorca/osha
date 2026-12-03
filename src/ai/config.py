@@ -52,6 +52,17 @@ from src.ai.schema import (
 
 DEFAULT_ENV_PREFIX = "OSHA_AI_"
 
+MODEL_FAMILY_ENVIRONMENT_FLAGS = {
+    AIModelFamily.EVENT.value: "OSHA_EVENT_MODEL_ENABLED",
+    AIModelFamily.ANOMALY.value: "OSHA_ANOMALY_MODEL_ENABLED",
+    AIModelFamily.INCIDENT_ROOT_CAUSE.value: "OSHA_INCIDENT_ROOT_CAUSE_MODEL_ENABLED",
+    AIModelFamily.DECISION_POLICY_RISK.value: "OSHA_DECISION_RISK_MODEL_ENABLED",
+    AIModelFamily.REMEDIATION_RECOMMENDATION.value: "OSHA_REMEDIATION_RANKING_MODEL_ENABLED",
+    AIModelFamily.CAPACITY_FORECASTING.value: "OSHA_CAPACITY_FORECASTING_MODEL_ENABLED",
+}
+
+MODEL_FAMILIES_ENABLED_ENVIRONMENT_FLAG = "OSHA_MODEL_FAMILIES_ENABLED"
+
 
 # ---------------------------------------------------------------
 # Supported devices
@@ -431,7 +442,7 @@ class AIConfig:
         families = unique_strings(
             self.allowed_families,
             name="allowed_families",
-            allow_empty=False,
+            allow_empty=not self.enabled,
         )
 
         valid_families = {item.value for item in AIModelFamily}
@@ -1043,9 +1054,34 @@ def from_environment(
         prefix=prefix,
     )
 
+    model_families_enabled = boolean(
+        source.get(MODEL_FAMILIES_ENABLED_ENVIRONMENT_FLAG, True),
+        name=MODEL_FAMILIES_ENABLED_ENVIRONMENT_FLAG,
+    )
+    allowed_families = tuple(
+        family
+        for family in config.allowed_families
+        if (
+            family not in MODEL_FAMILY_ENVIRONMENT_FLAGS
+            or boolean(
+                source.get(MODEL_FAMILY_ENVIRONMENT_FLAGS[family], True),
+                name=MODEL_FAMILY_ENVIRONMENT_FLAGS[family],
+            )
+        )
+    )
+    enabled = (
+        config.enabled
+        and model_families_enabled
+        and bool(allowed_families)
+    )
+
     return AIConfig(
-        enabled=config.enabled,
-        allowed_families=(config.allowed_families),
+        enabled=enabled,
+        allowed_families=(
+            allowed_families
+            if enabled
+            else ()
+        ),
         paths=config.paths,
         device=config.device,
         loading=config.loading,

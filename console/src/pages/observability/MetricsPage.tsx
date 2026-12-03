@@ -15,6 +15,7 @@ import {
 } from "react";
 
 import {
+  keepPreviousData,
   useQuery,
 } from "@tanstack/react-query";
 
@@ -37,6 +38,7 @@ import Select from "@/components/ui/Select";
 import StatusBadge from "@/components/ui/StatusBadge";
 
 import MetricExplorer from "@/features/observability/metrics/components/MetricExplorer";
+import { aggregateMetricSamples, type MetricAggregation } from "@/features/observability/metrics/aggregation";
 
 import ObservabilityNavigation from "@/features/observability/components/ObservabilityNavigation";
 
@@ -118,6 +120,7 @@ export function MetricsPage() {
   const [resourceFilter, setResourceFilter] = useState("all");
   const [selectedMetric, setSelectedMetric] = useState("");
   const [timeRange, setTimeRange] = useState<MetricTimeRange>("1h");
+  const [aggregation, setAggregation] = useState<MetricAggregation>("avg");
 
   const metricsQuery = useQuery({
     queryKey: [
@@ -140,6 +143,7 @@ export function MetricsPage() {
       }),
     refetchInterval: 30_000,
     retry: 1,
+    placeholderData: keepPreviousData,
   });
 
   const catalog = metricsQuery.data?.metrics ?? [];
@@ -152,10 +156,13 @@ export function MetricsPage() {
   );
 
   useEffect(() => {
+    if (metricsQuery.isPending || metricsQuery.isPlaceholderData || metricsQuery.isError) {
+      return;
+    }
     if (!availableMetrics.some((metric) => metric.name === selectedMetric)) {
       setSelectedMetric(availableMetrics[0]?.name ?? "");
     }
-  }, [availableMetrics, selectedMetric]);
+  }, [availableMetrics, selectedMetric, metricsQuery.isPending, metricsQuery.isPlaceholderData, metricsQuery.isError]);
 
   const metricDefinitions = useMemo<MetricDefinition[]>(
     () =>
@@ -176,21 +183,10 @@ export function MetricsPage() {
     [availableMetrics],
   );
 
-  const chartData = useMemo<TimeSeriesPoint[]>(() => {
-    const grouped = new Map<string, { sum: number; count: number }>();
-    for (const sample of metricsQuery.data?.samples ?? []) {
-      const current = grouped.get(sample.timestamp) ?? { sum: 0, count: 0 };
-      current.sum += sample.value;
-      current.count += 1;
-      grouped.set(sample.timestamp, current);
-    }
-    return [...grouped.entries()]
-      .sort(([left], [right]) => left.localeCompare(right))
-      .map(([timestamp, value]) => ({
-        timestamp,
-        value: value.sum / value.count,
-      }));
-  }, [metricsQuery.data?.samples]);
+  const chartData = useMemo<TimeSeriesPoint[]>(
+    () => aggregateMetricSamples(metricsQuery.data?.samples ?? [], aggregation),
+    [metricsQuery.data?.samples, aggregation],
+  );
 
   const metricResources = (metricsQuery.data?.resources ?? []).filter(
     (resource) => sourceFilter === "all" || resource.source === sourceFilter,
@@ -225,6 +221,7 @@ export function MetricsPage() {
     const expression = new RegExp(search, "i");
     const matchingMetric = catalog.find((metric) => expression.test(metric.name));
     if (matchingMetric) {
+      setQuery("");
       setSelectedMetric(matchingMetric.name);
     }
   }
@@ -275,7 +272,7 @@ export function MetricsPage() {
           <Search
             value={query}
             onValueChange={setQuery}
-            placeholder="Search resources or metrics..."
+            placeholder="Search metrics..."
             fullWidth
             clearable
           />
@@ -308,11 +305,16 @@ export function MetricsPage() {
       )}
 
       <ContentSection>
+        <p className="metrics-page__aggregation-note">
+          Aggregation combines samples at each collection timestamp. Percentiles use linear interpolation.
+        </p>
         <MetricExplorer
           metrics={metricDefinitions}
           data={chartData}
           selectedMetric={selectedMetric}
           onMetricChange={setSelectedMetric}
+          aggregation={aggregation}
+          onAggregationChange={setAggregation}
           timeRange={timeRange}
           onTimeRangeChange={setTimeRange}
           loading={metricsQuery.isPending}
@@ -332,6 +334,7 @@ export function MetricsPage() {
               key={family.id}
               type="button"
               className={`metrics-page__family metrics-page__family--${family.className}`}
+              disabled={!catalog.some((metric) => new RegExp(family.search, "i").test(metric.name))}
               onClick={() => selectFamily(family.search)}
             >
               <div className="metrics-page__family-icon">{family.icon}</div>

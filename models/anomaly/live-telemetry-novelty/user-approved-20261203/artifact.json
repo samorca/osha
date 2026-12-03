@@ -1,0 +1,19 @@
+{
+  "schema_version": "1",
+  "model_name": "live-telemetry-novelty",
+  "task": "anomaly",
+  "version": "user-approved-20261203",
+  "state": "promoted",
+  "path": "/home/samorca/osha/models/anomaly/live-telemetry-novelty/user-approved-20261203/model.pt",
+  "created_at": "2026-12-03T09:07:51.435533+00:00",
+  "checksum": "575f12e0dcb39b36e56b01c36a5316dbfdb095eff70b8f9c9d0c8702d4e0822f",
+  "metrics": {},
+  "attributes": {
+    "evaluation_passed": false,
+    "independent_accuracy_verified": false,
+    "qualification_status": "unconfirmed_unsupervised",
+    "manual_install_authorization": true,
+    "training_device": "cpu",
+    "training_report": "training-report.json"
+  }
+}

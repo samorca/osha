@@ -25,6 +25,7 @@ import type {
   ModelListResponse,
   ModelRefreshResponse,
   OperationResponse,
+  ObservabilityFeedResponse,
   RemediationApprovalRequest,
   RemediationExecutionRequest,
   RemediationPlan,
@@ -34,6 +35,14 @@ import type {
   TelemetryRecordsResponse,
   TelemetrySource,
 } from "@/types/api";
+
+export function getObservabilityFeed(
+  signal: "logs" | "events" | "traces",
+): Promise<ObservabilityFeedResponse> {
+  return apiGet<ObservabilityFeedResponse>(
+    `/api/v1/observability/${signal}?range_minutes=1440&limit=500`,
+  );
+}
 
 export function getHealth(): Promise<HealthResponse> {
   return apiGet<HealthResponse>("/health", {

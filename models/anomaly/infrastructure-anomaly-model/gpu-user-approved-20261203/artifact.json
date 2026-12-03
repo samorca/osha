@@ -1,0 +1,56 @@
+{
+  "artifact_id": "training:artifact:c8cf25658274d46eb674dae1dbda9cb1",
+  "attributes": {
+    "candidate_version": "gpu-candidate-20261203",
+    "evaluation_id": "training:evaluation:c5e4a0f4810cc31dcd2c819d20d915d6",
+    "evaluation_passed": false,
+    "manual_install_authorization": {
+      "authorized_by": "interactive_user",
+      "background_workload_restart_authorized": false,
+      "docker_api_brief_restart_authorized": true,
+      "independent_comparison_passed": false,
+      "qualification_status": "independent_improvement_unverified",
+      "recorded_at": "2026-12-03T06:40:42.255338+00:00",
+      "scope": [
+        "event",
+        "anomaly"
+      ],
+      "source": "Explicit production/manual-exception confirmations and restart_api selection in this session",
+      "targets": [
+        "existing Docker API",
+        "Kubernetes osha/osha-api"
+      ]
+    },
+    "promoted": true,
+    "source_checkpoint_metric": "f1",
+    "source_checkpoint_score": 1.0
+  },
+  "checkpoint_id": "training:checkpoint:76433239bfc30f7bb9a5a509800fa920",
+  "checksum": "2f253549a568d44878611792519a392f4c5769c09f889c706bf66eedc60fe03c",
+  "created_at": "2026-12-03T06:20:58.088357+00:00",
+  "metrics": {
+    "accuracy": 1.0,
+    "batch_count": 4.0,
+    "evaluated_count": 54.0,
+    "example_count": 54.0,
+    "f1": 1.0,
+    "false_negative": 0.0,
+    "false_negative_rate": 0.0,
+    "false_positive": 0.0,
+    "false_positive_rate": 0.0,
+    "loss": 0.010875890380702913,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "threshold": 0.5,
+    "true_negative": 43.0,
+    "true_positive": 11.0
+  },
+  "model_name": "infrastructure-anomaly-model",
+  "path": "/home/samorca/osha/models/anomaly/infrastructure-anomaly-model/gpu-user-approved-20261203/model.pt",
+  "schema_version": "1",
+  "source_run_id": "training:run:16fef36186c932fc8b0d7d43c048d067",
+  "state": "promoted",
+  "task": "anomaly",
+  "version": "gpu-user-approved-20261203"
+}

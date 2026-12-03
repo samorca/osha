@@ -6,6 +6,7 @@ import {
 } from "react-router-dom";
 
 import AppShell from "@/components/layout/AppShell";
+import "@/styles/operational-pages.css";
 import PublicSiteLayout from "@/components/layout/PublicSiteLayout";
 import {
   useConsolePreview,
@@ -20,7 +21,6 @@ import SignupPage from "@/app/signup/page";
 import ProductPage from "@/app/product/page";
 import SolutionsPage from "@/app/solutions/page";
 import DocumentationPage from "@/app/docs/page";
-import AppDashboardPage from "@/app/app/page";
 import AppFindingsPage from "@/app/app/findings/page";
 import InfrastructurePage from "@/pages/infrastructure/InfrastructurePage";
 import ResourcesPage from "@/pages/infrastructure/ResourcesPage";
@@ -196,7 +196,7 @@ export const router = createBrowserRouter([
     children: [
       {
         path: ROUTES.app.root,
-        element: <AppDashboardPage />,
+        element: <OverviewPage />,
       },
 
       {

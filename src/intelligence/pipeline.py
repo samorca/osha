@@ -23,6 +23,7 @@ from src.correlation.pipeline import (
 from src.intelligence.anomaly import (
     AnomalyConfig,
     AnomalyEngine,
+    ModelScoreProvider,
     anomaly_summary,
 )
 
@@ -135,6 +136,7 @@ def run_pipeline(
     root_cause_config: Optional[RootCauseConfig] = None,
     impact_config: Optional[ImpactConfig] = None,
     confidence_config: Optional[ConfidenceConfig] = None,
+    model_score_provider: Optional[ModelScoreProvider] = None,
 ) -> IntelligencePipelineOutput:
     """
     Run the complete deterministic intelligence
@@ -177,7 +179,10 @@ def run_pipeline(
     # Anomalies
     # ---------------------------------------------------------
 
-    anomaly_engine = AnomalyEngine(config=(anomaly_config or AnomalyConfig()))
+    anomaly_engine = AnomalyEngine(
+        config=(anomaly_config or AnomalyConfig()),
+        model_score_provider=model_score_provider,
+    )
 
     anomalies = anomaly_engine.analyze(
         records,

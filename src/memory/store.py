@@ -8,6 +8,7 @@ from abc import (
     abstractmethod,
 )
 from copy import deepcopy
+from contextlib import contextmanager
 from dataclasses import (
     dataclass,
     fields,
@@ -424,6 +425,10 @@ class MemoryStore(ABC):
     interface rather than a specific database.
     """
 
+    @contextmanager
+    def batch(self) -> Iterator[None]:
+        yield
+
     @abstractmethod
     def put(
         self,
@@ -741,10 +746,24 @@ class JSONFileMemoryStore(InMemoryMemoryStore):
         self.path = Path(path)
 
         self.create_parent = create_parent
+        self._batch_depth = 0
+        self._dirty = False
 
         super().__init__()
 
         self.load()
+
+    @contextmanager
+    def batch(self) -> Iterator[None]:
+        """Persist completed mutations once, including when a batch raises."""
+        with self._lock:
+            self._batch_depth += 1
+            try:
+                yield
+            finally:
+                self._batch_depth -= 1
+                if self._batch_depth == 0 and self._dirty:
+                    self.flush()
 
     def load(
         self,
@@ -835,6 +854,10 @@ class JSONFileMemoryStore(InMemoryMemoryStore):
         """
 
         with self._lock:
+            if self._batch_depth:
+                self._dirty = True
+                return
+
             if self.create_parent:
                 self.path.parent.mkdir(
                     parents=True,
@@ -862,12 +885,13 @@ class JSONFileMemoryStore(InMemoryMemoryStore):
                 ) as temporary:
                     temporary_path = Path(temporary.name)
 
-                    json.dump(
-                        payload,
-                        temporary,
-                        ensure_ascii=False,
-                        indent=2,
-                        default=str,
+                    temporary.write(
+                        json.dumps(
+                            payload,
+                            ensure_ascii=False,
+                            separators=(",", ":"),
+                            default=str,
+                        )
                     )
 
                     temporary.write("\n")
@@ -880,6 +904,7 @@ class JSONFileMemoryStore(InMemoryMemoryStore):
                     temporary_path,
                     self.path,
                 )
+                self._dirty = False
 
             except OSError as exc:
                 if temporary_path is not None and temporary_path.exists():

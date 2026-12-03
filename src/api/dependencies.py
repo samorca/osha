@@ -347,6 +347,7 @@ class APIDependencies:
                 )
                 if callable(telemetry_factory):
                     telemetry_factory().ensure_schema()
+                await _call_maybe_async(self.services.get("observability"), "start")
 
             try:
                 await _call_maybe_async(
@@ -742,6 +743,9 @@ def _register_default_api_services(
     )
     register_kubernetes_topology_service(dependencies)
     register_telemetry_service(dependencies)
+    from src.api.services.observability import ObservabilityService
+
+    dependencies.register_service("observability", ObservabilityService())
     register_decision_service(
         dependencies,
         repository=SQLAlchemyDecisionRepository(),

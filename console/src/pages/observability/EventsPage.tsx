@@ -8,6 +8,9 @@ import {
 import {
   useState,
 } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { getObservabilityFeed } from "@/services/api/endpoints";
+import { filterScope, formatFeedTime, scopeOptions, uniqueCount } from "@/features/observability/feed";
 
 import {
   ContentArea,
@@ -45,38 +48,18 @@ import "./EventsPage.css";
    Events Workspace
    ========================================================= */
 
-const EVENTS: ObservabilityEvent[] = [];
-
-
-const SOURCE_OPTIONS = [
-  {
-    value: "all",
-    label: "All sources",
-  },
-];
-
-
-const RESOURCE_OPTIONS = [
-  {
-    value: "all",
-    label: "All resources",
-  },
-];
-
-
-const ENVIRONMENT_OPTIONS = [
-  {
-    value: "all",
-    label: "All environments",
-  },
-];
-
-
 /* =========================================================
    EventsPage
    ========================================================= */
 
 export function EventsPage() {
+  const feedQuery = useQuery({
+    queryKey: ["observability", "events"],
+    queryFn: () => getObservabilityFeed("events"),
+    refetchInterval: 15_000,
+    refetchIntervalInBackground: true,
+  });
+  const allEvents = (feedQuery.data?.items ?? []).filter((item) => item.kind === "event");
   const [
     sourceFilter,
     setSourceFilter,
@@ -99,6 +82,7 @@ export function EventsPage() {
     null,
   );
 
+  const events = filterScope(allEvents, sourceFilter, resourceFilter, environmentFilter);
 
   return (
     <ContentArea
@@ -113,17 +97,17 @@ export function EventsPage() {
       <PageHeader
         eyebrow="Observability"
         title="Events"
-        description="Inspect infrastructure lifecycle changes, health transitions, deployment activity, configuration changes, and operational events."
+        metadata="Live collector issues, collected events, security observations, and OSHA framework stage completions. No synthetic events."
         status={
           <div className="events-page__header-status">
             <StatusBadge
-              status="unknown"
-              label="Awaiting data"
+              status={feedQuery.isError ? "warning" : feedQuery.data ? "healthy" : "unknown"}
+              label={feedQuery.isError ? "Refresh failed" : feedQuery.isFetching ? "Refreshing" : "Polling / 15s"}
               size="sm"
             />
 
             <span>
-              Last event --
+              Last event {formatFeedTime(events[0]?.timestamp)}
             </span>
           </div>
         }
@@ -131,7 +115,8 @@ export function EventsPage() {
           <Button
             variant="secondary"
             size="sm"
-            disabled
+            disabled={feedQuery.isFetching}
+            onClick={() => void feedQuery.refetch()}
             leftIcon={
               <RefreshCw
                 size={15}
@@ -151,6 +136,16 @@ export function EventsPage() {
 
       <ObservabilityNavigation />
 
+      {feedQuery.isError && (
+        <p role="alert">
+          Could not refresh events. {feedQuery.data ? "Showing previously fetched records. " : ""}
+          {feedQuery.error.message}
+        </p>
+      )}
+      <p role="status">
+        Last 24 hours; refreshes every 15 seconds. Scope and search apply to the loaded window.
+        {feedQuery.data?.pagination.has_more ? " Showing the newest 500 records." : ` ${allEvents.length} records loaded.`}
+      </p>
 
       {/* ===================================================
           Scope
@@ -165,7 +160,7 @@ export function EventsPage() {
               event.target.value,
             )
           }
-          options={SOURCE_OPTIONS}
+          options={scopeOptions(allEvents.map((event) => event.source), "All sources")}
           selectSize="sm"
         />
 
@@ -177,7 +172,7 @@ export function EventsPage() {
               event.target.value,
             )
           }
-          options={RESOURCE_OPTIONS}
+          options={scopeOptions(allEvents.map((event) => event.resource), "All resources")}
           selectSize="sm"
         />
 
@@ -192,7 +187,7 @@ export function EventsPage() {
             )
           }
           options={
-            ENVIRONMENT_OPTIONS
+            scopeOptions(allEvents.map((event) => event.environment), "All environments")
           }
           selectSize="sm"
         />
@@ -209,9 +204,7 @@ export function EventsPage() {
           </span>
 
           <strong>
-            {EVENTS.length === 0
-              ? "--"
-              : EVENTS.length}
+            {events.length}
           </strong>
         </div>
       </div>
@@ -226,7 +219,8 @@ export function EventsPage() {
         description="Operational events ordered by occurrence time."
       >
         <EventStream
-          events={EVENTS}
+          events={events}
+          loading={feedQuery.isPending}
           onEventSelect={
             setSelectedEvent
           }
@@ -244,7 +238,7 @@ export function EventsPage() {
           <Card className="content-span-7">
             <CardHeader
               title="Event Coverage"
-              description="Event collection across monitored infrastructure."
+              description="Coverage of the scoped, loaded records; not total infrastructure coverage."
               icon={
                 <Activity
                   size={16}
@@ -261,7 +255,7 @@ export function EventsPage() {
                   </span>
 
                   <strong>
-                    --
+                    {events.length}
                   </strong>
                 </div>
 
@@ -271,7 +265,7 @@ export function EventsPage() {
                   </span>
 
                   <strong>
-                    --
+                    {uniqueCount(events.map((event) => event.resource))}
                   </strong>
                 </div>
 
@@ -281,7 +275,7 @@ export function EventsPage() {
                   </span>
 
                   <strong>
-                    --
+                    {uniqueCount(events.map((event) => event.source))}
                   </strong>
                 </div>
 
@@ -291,7 +285,7 @@ export function EventsPage() {
                   </span>
 
                   <strong>
-                    --
+                    {events.filter((event) => event.severity === "critical").length}
                   </strong>
                 </div>
 
@@ -301,7 +295,7 @@ export function EventsPage() {
                   </span>
 
                   <strong>
-                    --
+                    {events.filter((event) => event.severity === "warning").length}
                   </strong>
                 </div>
 
@@ -311,7 +305,7 @@ export function EventsPage() {
                   </span>
 
                   <strong>
-                    --
+                    {formatFeedTime(events[0]?.timestamp)}
                   </strong>
                 </div>
               </div>

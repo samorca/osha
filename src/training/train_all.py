@@ -23,6 +23,12 @@ from src.training.config import (
     TrainingPathConfig,
     from_environment,
 )
+from src.training.compare_models import (
+    compare_suite,
+    load_comparison_manifest,
+    validate_training_separation,
+)
+from src.training.operational_models import build_remediation_samples, split_samples
 from src.training.schema import (
     CheckpointState,
     EvaluationResult,
@@ -255,6 +261,15 @@ def _new_version() -> str:
 
 def train_all(args: argparse.Namespace) -> dict[str, Any]:
     inputs = _prepare_inputs(args)
+    if args.promote and not args.comparison_manifest:
+        raise ValueError("--promote requires --comparison-manifest; training alone cannot authorize promotion.")
+    split_samples(build_remediation_samples(inputs["data_root"]))
+    comparison_data = None
+    if args.comparison_manifest:
+        comparison_data = load_comparison_manifest(
+            Path(args.comparison_manifest).expanduser().resolve()
+        )
+        validate_training_separation(comparison_data, inputs)
     cwd = Path.cwd().resolve()
     run_id = uuid4().hex
     version = args.version or _new_version()
@@ -473,10 +488,10 @@ def train_all(args: argparse.Namespace) -> dict[str, Any]:
                 TrainingMetric(name=name, value=value, split="test")
                 for name, value in item.metrics.items()
             ],
-            passed=True,
+            passed=False,
             attributes={
                 "test_samples": item.test_samples,
-                "evaluation_policy": "finite_metrics_and_nonempty_held_out_test",
+                "evaluation_policy": "candidate_only_pending_incumbent_comparison",
                 "source_report": item.report_path,
             },
         ).finalize()
@@ -502,24 +517,71 @@ def train_all(args: argparse.Namespace) -> dict[str, Any]:
         )
         candidates.append((item, candidate, evaluation))
 
-    promoted_models = {}
+    candidate_paths = {
+        item.task: Path(candidate.path).parent
+        for item, candidate, _ in candidates
+    }
+    candidate_manifest = run_artifacts / "candidates.json"
+    _write_json_atomic(
+        candidate_manifest,
+        {family: str(path) for family, path in candidate_paths.items()},
+    )
+    comparison = None
+    if comparison_data is not None:
+        validate_training_separation(comparison_data, inputs)
+        comparison = compare_suite(comparison_data, candidate_paths)
+        _write_json_atomic(run_artifacts / "comparison.json", comparison)
+
+    accepted = comparison is not None and comparison["passed"] is True
+    if args.promote and accepted:
+        for item, candidate, _ in candidates:
+            evidence = comparison["families"][item.task]
+            if sha256_file(candidate.path) != evidence["candidate"]["sha256"]:
+                raise ValueError("Candidate changed after comparison; promotion blocked.")
+    suite_models = {}
     for item, candidate, evaluation in candidates:
-        promoted = manager.promote(candidate, evaluation=evaluation)
-        promoted_models[item.task] = {
+        artifact = candidate
+        if args.promote and accepted:
+            evidence = comparison["families"][item.task]
+            evaluation = replace(
+                evaluation,
+                passed=True,
+                attributes={
+                    **evaluation.attributes,
+                    "evaluation_policy": comparison["method"],
+                    "comparison": evidence,
+                },
+            ).finalize()
+            candidate = replace(
+                candidate,
+                attributes={
+                    **candidate.attributes,
+                    "evaluation_passed": True,
+                    "comparison": evidence,
+                },
+            ).finalize()
+            artifact = manager.promote(candidate, evaluation=evaluation)
+        suite_models[item.task] = {
             "model_name": item.model_name,
             "version": version,
-            "path": promoted.path,
-            "checksum": promoted.checksum,
+            "path": artifact.path,
+            "checksum": artifact.checksum,
             "test_samples": item.test_samples,
             "metrics": dict(item.metrics),
         }
 
     summary = {
-        "status": "promoted",
+        "status": (
+            "promoted" if args.promote and accepted
+            else "comparison_failed" if comparison is not None and not accepted
+            else "candidates"
+        ),
         "suite_run_id": run_id,
         "version": version,
         "data": {name: str(path) for name, path in inputs.items()},
-        "models": promoted_models,
+        "models": suite_models,
+        "candidate_manifest": str(candidate_manifest),
+        "comparison": comparison,
     }
     report_path = log_root / "full-model-suite" / f"{run_id}.json"
     _write_json_atomic(report_path, summary)
@@ -531,7 +593,7 @@ def train_all(args: argparse.Namespace) -> dict[str, Any]:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Train, test, and promote all six OSHA model families as one suite."
+            "Train all six OSHA model families; promotion requires an independent incumbent comparison."
         )
     )
     parser.add_argument("--data-root", default="data")
@@ -539,6 +601,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--anomaly-data")
     parser.add_argument("--capacity-data")
     parser.add_argument("--version")
+    parser.add_argument("--comparison-manifest", help="Reviewed independent holdouts and explicit deployed incumbent identities.")
+    parser.add_argument("--promote", action="store_true", help="Promote only if every family passes the comparison gate.")
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--seed", type=int, default=42)
@@ -563,7 +627,9 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
-    train_all(parse_args())
+    summary = train_all(parse_args())
+    if summary["status"] == "comparison_failed":
+        raise SystemExit("Incumbent comparison failed; no models were promoted.")
 
 
 if __name__ == "__main__":

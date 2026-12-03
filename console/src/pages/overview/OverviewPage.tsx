@@ -19,6 +19,8 @@ import {
   useQuery,
 } from "@tanstack/react-query";
 
+import { useState } from "react";
+
 import {
   getAcceleratorMetrics,
   getAccelerators,
@@ -32,7 +34,6 @@ import {
 
 import type {
   AcceleratorMetricsResponse,
-  TelemetryRecord,
 } from "@/types/api";
 
 import {
@@ -57,6 +58,7 @@ import Card, {
 } from "@/components/ui/Card";
 
 import EmptyState from "@/components/ui/EmptyState";
+import Select from "@/components/ui/Select";
 import StatusBadge from "@/components/ui/StatusBadge";
 import type {
   OperationalStatus,
@@ -72,6 +74,14 @@ import type {
 } from "@/features/dashboard/components/RecentActivity";
 import ResourceSummary from "@/features/dashboard/components/ResourceSummary";
 import StatusCard from "@/features/dashboard/components/StatusCard";
+
+import OverviewCharts from "./OverviewCharts";
+import {
+  latestMetricAverage,
+  latestMetricSum,
+  mean,
+  numericValue,
+} from "./metrics";
 
 import "./OverviewPage.css";
 
@@ -114,16 +124,6 @@ function mapHealthStatus(status?: string): OperationalStatus {
   }
 }
 
-function numericValue(value: unknown): number | null {
-  return typeof value === "number" && Number.isFinite(value)
-    ? value
-    : null;
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
 function getMemoryUtilization(
   metrics?: AcceleratorMetricsResponse["metrics"],
 ): number | null {
@@ -137,86 +137,6 @@ function getMemoryUtilization(
   const total = numericValue(memory?.total_bytes);
   return used !== null && total !== null && total > 0
     ? (used / total) * 100
-    : null;
-}
-
-function mean(values: Array<number | null>): number | null {
-  const reported = values.filter(
-    (value): value is number => value !== null,
-  );
-  return reported.length > 0
-    ? reported.reduce((sum, value) => sum + value, 0) / reported.length
-    : null;
-}
-
-function linuxMetricValues(
-  records: TelemetryRecord[],
-  metricName: string,
-): Map<string, { timestamp: number; values: number[] }> {
-  const latestByResource = new Map<
-    string,
-    { timestamp: number; values: number[] }
-  >();
-
-  for (const record of records) {
-    if (record.signal_type !== "metric") {
-      continue;
-    }
-
-    const payload = record.record["payload"];
-    if (!isRecord(payload)) {
-      continue;
-    }
-
-    if (payload["name"] !== metricName) {
-      continue;
-    }
-
-    const value = payload["value"];
-    const timestamp = new Date(record.collected_at).getTime();
-    if (
-      typeof value !== "number" ||
-      !Number.isFinite(value) ||
-      !Number.isFinite(timestamp)
-    ) {
-      continue;
-    }
-
-    const resourceId = record.record["host_id"];
-    const key = typeof resourceId === "string" ? resourceId : record.source;
-    const latest = latestByResource.get(key);
-    if (!latest || timestamp > latest.timestamp) {
-      latestByResource.set(key, { timestamp, values: [value] });
-    } else if (timestamp === latest.timestamp) {
-      latest.values.push(value);
-    }
-  }
-
-  return latestByResource;
-}
-
-function latestMetricAverage(
-  records: TelemetryRecord[],
-  metricName: string,
-): number | null {
-  const latest = linuxMetricValues(records, metricName);
-  return mean(
-    [...latest.values()].map(({ values }) =>
-      values.reduce((sum, value) => sum + value, 0) / values.length,
-    ),
-  );
-}
-
-function latestMetricSum(
-  records: TelemetryRecord[],
-  metricName: string,
-): number | null {
-  const latest = linuxMetricValues(records, metricName);
-  const totals = [...latest.values()].map(({ values }) =>
-    values.reduce((sum, value) => sum + value, 0),
-  );
-  return totals.length > 0
-    ? totals.reduce((sum, value) => sum + value, 0)
     : null;
 }
 
@@ -247,6 +167,7 @@ function formatTimestamp(timestamp?: string | null): string | undefined {
 }
 
 export function OverviewPage() {
+  const [rangeMinutes, setRangeMinutes] = useState(1_440);
   const healthQuery = useQuery({
     queryKey: ["dashboard", "health"],
     queryFn: getHealth,
@@ -284,10 +205,10 @@ export function OverviewPage() {
     retry: 1,
   });
   const linuxTelemetryQuery = useQuery({
-    queryKey: ["dashboard", "linux-telemetry-metrics"],
+    queryKey: ["dashboard", "linux-telemetry-metrics", rangeMinutes],
     queryFn: () =>
       getTelemetryRecords({
-        rangeMinutes: 60,
+        rangeMinutes,
         source: "linux",
         signalTypes: ["metric"],
         metricNames: [
@@ -371,6 +292,29 @@ export function OverviewPage() {
     : [];
 
   const linuxMetricRecords = linuxTelemetryQuery.data?.records ?? [];
+  const latestSampleTime = Math.max(
+    0,
+    ...linuxMetricRecords
+      .map((record) => Date.parse(record.collected_at))
+      .filter(Number.isFinite),
+  );
+  const historicalSamples = latestSampleTime > 0 && Date.now() - latestSampleTime > 300_000;
+  const failedFeeds = [
+    healthQuery.isError ? "API health" : null,
+    topologyQuery.isError ? "Kubernetes topology" : null,
+    acceleratorQuery.isError || metricQueries.some((query) => query.isError) ? "accelerator metrics" : null,
+    incidentsQuery.isError ? "incidents" : null,
+    remediationQuery.isError ? "remediation" : null,
+    modelsQuery.isError ? "model inventory" : null,
+    linuxTelemetryQuery.isError ? "Linux telemetry" : null,
+  ].filter((feed): feed is string => feed !== null);
+  const truncatedFeeds = [
+    linuxTelemetryQuery.data?.pagination.has_more ? "telemetry" : null,
+    incidentsQuery.data?.pagination.has_more ? "incidents" : null,
+    remediationQuery.data?.pagination.has_more ? "remediation" : null,
+    modelsQuery.data?.pagination.has_more ? "models" : null,
+    topologyQuery.data?.truncated ? "topology" : null,
+  ].filter((feed): feed is string => feed !== null);
   const linuxCpuUtilization = latestMetricAverage(
     linuxMetricRecords,
     "system.cpu.utilization",
@@ -578,7 +522,7 @@ export function OverviewPage() {
 
       <PageHeader
         eyebrow="Operations"
-        title="Overview"
+        title="Infrastructure overview"
         showBreadcrumbs={false}
         status={
           <div className="overview-page__header-status">
@@ -597,6 +541,17 @@ export function OverviewPage() {
         }
         actions={
           <>
+            <Select
+              aria-label="Telemetry time range"
+              selectSize="sm"
+              value={rangeMinutes}
+              onChange={(event) => setRangeMinutes(Number(event.target.value))}
+              options={[
+                { value: "60", label: "Last hour" },
+                { value: "360", label: "Last 6 hours" },
+                { value: "1440", label: "Last 24 hours" },
+              ]}
+            />
             <Button
               variant="secondary"
               size="sm"
@@ -634,6 +589,31 @@ export function OverviewPage() {
         }
       />
 
+      <div className="overview-page__data-note" role="status">
+        <div>
+          <strong>Collector telemetry</strong>
+          <span>
+            {latestSampleTime > 0
+              ? `Last collected ${new Date(latestSampleTime).toLocaleString()}`
+              : linuxTelemetryQuery.isPending ? "Loading persisted samples" : "No samples in the selected range"}
+          </span>
+        </div>
+        <StatusBadge
+          status={linuxTelemetryQuery.isError || historicalSamples ? "warning" : latestSampleTime > 0 ? "healthy" : "unknown"}
+          label={linuxTelemetryQuery.isError ? "Feed unavailable" : historicalSamples ? "Historical samples" : latestSampleTime > 0 ? "Recent samples" : "No samples"}
+          size="sm"
+        />
+      </div>
+      {failedFeeds.length > 0 && (
+        <div className="overview-page__feed-warning" role="status">
+          Unavailable or stale feeds: {failedFeeds.join(", ")}. Available data remains visible; missing values are not zero.
+        </div>
+      )}
+      {truncatedFeeds.length > 0 && (
+        <p className="overview-page__sample-note">
+          Limited feeds: {truncatedFeeds.join(", ")}. Charts and breakdowns describe the returned subset, not the complete inventory.
+        </p>
+      )}
 
       {/* ===================================================
           Core Infrastructure Utilization
@@ -659,17 +639,29 @@ export function OverviewPage() {
         }
       >
         <ResourceSummary
+          compact
           metrics={resourceMetrics}
           title=""
           description=""
           loading={
-            !acceleratorQuery.data ||
+            acceleratorQuery.isPending ||
             metricQueries.some((query) => query.isPending) ||
             linuxTelemetryQuery.isPending
           }
         />
       </ContentSection>
 
+      <OverviewCharts
+        records={linuxMetricRecords}
+        models={modelsQuery.data?.models}
+        incidents={incidentsQuery.data?.incidents}
+        plans={remediationQuery.data?.plans}
+        telemetryLoading={linuxTelemetryQuery.isPending}
+        telemetryError={linuxTelemetryQuery.isError}
+        modelError={modelsQuery.isError}
+        incidentError={incidentsQuery.isError}
+        remediationError={remediationQuery.isError}
+      />
 
       {/* ===================================================
           Resource Status + Operational Summary

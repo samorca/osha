@@ -15,6 +15,7 @@ import EmptyState from "@/components/ui/EmptyState";
 import Search from "@/components/ui/Search";
 import Select from "@/components/ui/Select";
 import StatusBadge from "@/components/ui/StatusBadge";
+import { isWithinFeedRange } from "@/features/observability/feed";
 
 import type {
   OperationalStatus,
@@ -171,10 +172,6 @@ const TIME_RANGE_OPTIONS = [
     label: "Last 24 hours",
   },
 
-  {
-    value: "7d",
-    label: "Last 7 days",
-  },
 ];
 
 
@@ -347,6 +344,7 @@ export function TraceExplorer({
         query
           .trim()
           .toLowerCase();
+      const now = Date.now();
 
 
       return traces.filter(
@@ -389,6 +387,7 @@ export function TraceExplorer({
 
 
           return (
+            isWithinFeedRange(trace.timestamp, timeRange, now) &&
             matchesStatus &&
             durationMatches &&
             matchesQuery
@@ -400,6 +399,7 @@ export function TraceExplorer({
       query,
       statusFilter,
       durationFilter,
+      timeRange,
     ]);
 
 

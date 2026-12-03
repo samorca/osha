@@ -1,0 +1,82 @@
+:is(.overview-page, .infrastructure-page, .metrics-page, .incidents-page, .logs-page, .events-page, .traces-page, .topology-page) {
+  .page-header__main,
+  .page-header__title-row,
+  .page-header__actions {
+    flex-wrap: wrap;
+  }
+
+  .ui-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .ui-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+
+  .ui-card__heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .ui-card__header-icon,
+  .ui-button__icon {
+    display: inline-flex;
+  }
+
+  .ui-card__header-icon {
+    color: var(--color-text-tertiary);
+  }
+
+  .ui-card__title {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .ui-card__content {
+    min-width: 0;
+    padding: 0 var(--space-4) var(--space-4);
+  }
+
+  .ui-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2rem;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-xs);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .ui-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .ui-button:focus-visible {
+    outline: 2px solid var(--color-info);
+    outline-offset: 3px;
+  }
+
+  .ui-button--primary {
+    background: var(--color-brand-600);
+    color: white;
+  }
+}

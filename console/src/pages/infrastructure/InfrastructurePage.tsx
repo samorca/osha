@@ -64,6 +64,7 @@ import StatusCard from "@/features/dashboard/components/StatusCard";
 import {
   getAccelerators,
   getKubernetesTopology,
+  getTelemetryMetrics,
 } from "@/services/api/endpoints";
 
 import type {
@@ -274,6 +275,12 @@ export function InfrastructurePage() {
     refetchInterval: 30_000,
     retry: 1,
   });
+  const linuxQuery = useQuery({
+    queryKey: ["infrastructure", "linux-hosts"],
+    queryFn: () => getTelemetryMetrics({ source: "linux", rangeMinutes: 60 }),
+    refetchInterval: 30_000,
+    retry: 1,
+  });
 
   const topologyCounts = useMemo(
     () =>
@@ -319,21 +326,26 @@ export function InfrastructurePage() {
     topologyQuery.data !== undefined;
   const acceleratorsLoaded =
     acceleratorsQuery.data !== undefined;
+  const linuxLoaded = linuxQuery.data !== undefined;
   const connectedInventories =
     Number(topologyLoaded) +
-    Number(acceleratorsLoaded);
+    Number(acceleratorsLoaded) +
+    Number(linuxLoaded);
   const anyInventoryError =
     topologyQuery.isError ||
-    acceleratorsQuery.isError;
+    acceleratorsQuery.isError ||
+    linuxQuery.isError;
   const allInventoriesLoaded =
     topologyLoaded &&
     acceleratorsLoaded &&
+    linuxLoaded &&
     !anyInventoryError;
 
   const refresh = () => {
     void Promise.all([
       topologyQuery.refetch(),
       acceleratorsQuery.refetch(),
+      linuxQuery.refetch(),
     ]);
   };
 
@@ -411,7 +423,8 @@ export function InfrastructurePage() {
               size="sm"
               disabled={
                 topologyQuery.isFetching ||
-                acceleratorsQuery.isFetching
+                acceleratorsQuery.isFetching ||
+                linuxQuery.isFetching
               }
               leftIcon={
                 <RefreshCw
@@ -452,6 +465,12 @@ export function InfrastructurePage() {
           =================================================== */}
 
       <InfrastructureNavigation />
+
+      {linuxQuery.isError && (
+        <Alert variant="critical" title="Linux telemetry unavailable">
+          Linux host counts could not be retrieved.
+        </Alert>
+      )}
 
       {topologyQuery.isError && (
         <Alert
@@ -756,6 +775,12 @@ export function InfrastructurePage() {
                         ),
                         count: acceleratorsQuery.data?.device_count ?? null,
                       }
+                    : domain.id === "linux"
+                      ? {
+                          status: linuxQuery.isError ? "critical" as const : "unknown" as const,
+                          label: linuxQuery.isError ? "Unavailable" : linuxQuery.isPending ? "Loading" : "Last hour",
+                          count: linuxQuery.data?.resources.length ?? null,
+                        }
                     : {
                         status: "unknown" as const,
                         label: "No API",
@@ -805,6 +830,8 @@ export function InfrastructurePage() {
                     <span>
                       {domain.id === "accelerators"
                         ? "Devices"
+                        : domain.id === "linux"
+                          ? "Reporting hosts"
                         : "Resources"}
                     </span>
 
@@ -917,7 +944,8 @@ export function InfrastructurePage() {
               </div>
 
               <div className="infrastructure-page__coverage-note">
-                Linux, cloud, storage, and database inventory APIs are unavailable.
+                Linux counts show hosts with metric samples in the last hour.
+                Cloud, storage, and database inventory APIs are unavailable.
               </div>
             </CardContent>
           </Card>

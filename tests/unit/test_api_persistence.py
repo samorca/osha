@@ -1,9 +1,15 @@
 from __future__ import annotations
 
 import asyncio
+import json
+import subprocess
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import pytest
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
@@ -23,12 +29,21 @@ from src.api.services.incidents import (
     IncidentQuery,
     IncidentRecord,
     IncidentSignalRecord,
+    IncidentService,
 )
+from src.api.config import APIConfig
+from src.api.routes.incidents import get_incident_service, router as incident_router
 from src.api.services.remediation import (
     RemediationPlanRecord,
     RemediationStepRecord,
 )
 from src.database.base import Base
+from src.database.models import AuditEvent, Decision, Incident, Remediation
+from src.frameworks import FrameworkApplication
+from src.memory.schema import IncidentMemory
+from src.memory.store import create_memory_store
+from src.workers import main as telemetry_worker
+from src.workers.incidents import publish_incident_memories
 
 
 @pytest.fixture
@@ -38,10 +53,11 @@ def sessions() -> sessionmaker:
         connect_args={"check_same_thread": False},
         poolclass=StaticPool,
     )
-    Base.metadata.create_all(engine)
+    tables = [model.__table__ for model in (Incident, Decision, Remediation, AuditEvent)]
+    Base.metadata.create_all(engine, tables=tables)
     factory = sessionmaker(bind=engine, expire_on_commit=False)
     yield factory
-    Base.metadata.drop_all(engine)
+    Base.metadata.drop_all(engine, tables=tables)
     engine.dispose()
 
 
@@ -118,6 +134,164 @@ def test_incident_repository_enforces_idempotency_and_versions(sessions) -> None
 
     with pytest.raises(ResourceConflictError):
         asyncio_run(repository.update(updated, expected_version=1))
+
+
+@pytest.mark.parametrize("detector", ["rules", "live_model"])
+def test_collected_events_reach_the_incident_http_queue(
+    sessions, monkeypatch, tmp_path, detector,
+) -> None:
+    records = [
+        {
+            "record_type": "linux_telemetry",
+            "provider": "linux",
+            "signal_type": "log",
+            "timestamp": f"2026-12-03T08:00:0{index}Z",
+            "environment_id": "test",
+            "host_name": "test-node",
+            "payload": {
+                "message": "Test database service failed critically",
+                "severity": "critical",
+                "state": "failed",
+                "service_name": "test-db",
+                "priority": "0",
+            },
+        }
+        for index in range(6)
+    ]
+    if detector == "live_model":
+        import hashlib
+        import torch
+        from src.telemetry.normalize import normalize_records
+        from src.training.live_anomaly import fit_model
+
+        now = datetime.now(timezone.utc)
+        records = [{
+            "record_type": "linux_telemetry", "provider": "linux", "signal_type": "metric",
+            "timestamp": now.isoformat(), "environment_id": "test", "host_name": "test-node",
+            "payload": {"name": "cpu.utilization", "value": 95.0, "unit": "percent", "metric_type": "gauge"},
+        }]
+        training = [
+            {**records[0], "timestamp": (now - timedelta(seconds=60 - i)).isoformat(),
+             "payload": {**records[0]["payload"], "value": 20 + i % 5}}
+            for i in range(50)
+        ]
+        checkpoint, _ = fit_model([
+            item.telemetry for item in normalize_records(training, environment_id="test")
+        ])
+        directory = tmp_path / "models" / "anomaly" / "live-test" / "v1"
+        directory.mkdir(parents=True)
+        path = directory / "model.pt"
+        torch.save(checkpoint, path)
+        (directory / "artifact.json").write_text(json.dumps({
+            "model_name": "live-test", "task": "anomaly", "version": "v1", "state": "promoted",
+            "checksum": hashlib.sha256(path.read_bytes()).hexdigest(),
+        }))
+        monkeypatch.setenv("OSHA_LIVE_DETECTION_MODEL", str(path))
+
+    def collect(command, **kwargs):
+        output = Path(command[command.index("--output") + 1])
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text("".join(json.dumps(record) + "\n" for record in records))
+        return subprocess.CompletedProcess(command, 0, stdout="", stderr="")
+
+    monkeypatch.setattr(telemetry_worker.subprocess, "run", collect)
+    store = create_memory_store(backend="json", path=tmp_path / "memory.json")
+    application = FrameworkApplication(
+        process_role="worker" if detector == "live_model" else "test", memory_store=store,
+    )
+    assert application.memory_store is store
+    repository = SQLAlchemyIncidentRepository(sessions)
+    try:
+        result = telemetry_worker.collect_cycle(
+            ("linux",),
+            output_directory=tmp_path,
+            worker_id="test-worker",
+            timeout_seconds=5,
+            emit_output=False,
+            environment_id="test",
+            framework_application=application,
+            incident_repository=repository,
+        )
+    finally:
+        application.close()
+    assert result["framework_processing"]["summary"]["incident_count"] == 1
+    assert result["incident_publication"] == {"status": "completed", "published_count": 1}
+
+    service = IncidentService(config=APIConfig(), repository=repository)
+    app = FastAPI()
+    app.include_router(incident_router, prefix="/api/v1")
+    app.dependency_overrides[get_incident_service] = lambda: service
+    with TestClient(app) as client:
+        response = client.get("/api/v1/incidents")
+        assert response.status_code == 200
+        body = response.json()
+        assert body["pagination"]["total"] == 1
+        incident = body["incidents"][0]
+        assert incident["status"] == "open"
+        assert incident["attributes"]["qualification"] == "unconfirmed_detector_candidate"
+        assert incident["attributes"]["verification_status"] == "unverified"
+        assert incident["attributes"]["anomaly_ids"]
+        assert incident["attributes"]["resource_ids"]
+        if detector == "live_model":
+            stats = result["framework_processing"]["summary"]["live_detection"]
+            assert stats["scored"] == stats["anomalous"] == 1
+            assert incident["attributes"]["live_model_alert"] is True
+            assert incident["attributes"]["model"]["model_name"] == "live-test"
+            assert incident["severity"] != "critical"
+        assert client.get(f"/api/v1/incidents/{incident['incident_id']}").status_code == 200
+    if detector == "live_model":
+        from src.telemetry.normalize import normalize_records
+
+        records[0]["timestamp"] = (datetime.now(timezone.utc) - timedelta(minutes=10)).isoformat()
+        stale = normalize_records(records, environment_id="test")[0].telemetry
+        assert application.live_detector(stale) is None
+        assert application.live_detector.summary()["stale"] == 1
+
+
+def test_incident_publication_retries_pending_memory_without_new_telemetry(
+    sessions, monkeypatch, tmp_path,
+) -> None:
+    path = tmp_path / "pending.json"
+    store = create_memory_store(backend="json", path=path)
+    memory = store.put(IncidentMemory(
+        incident_id="detected-1",
+        environment_id="test",
+        title="Detected test failure",
+        severity="high",
+    ))
+    application = FrameworkApplication(process_role="test", memory_store=store)
+    repository = SQLAlchemyIncidentRepository(sessions)
+
+    async def unavailable(_record):
+        raise RuntimeError("SQL unavailable")
+
+    arguments = dict(
+        output_directory=tmp_path,
+        worker_id="test-worker",
+        timeout_seconds=5,
+        emit_output=False,
+        framework_application=application,
+        incident_repository=repository,
+    )
+    with monkeypatch.context() as patch:
+        patch.setattr(repository, "create", unavailable)
+        failed = telemetry_worker.collect_cycle((), **arguments)
+    assert failed["status"] == "degraded"
+    assert failed["incident_publication"] == {"status": "failed", "error_type": "RuntimeError"}
+    restored = create_memory_store(backend="json", path=path)
+    assert "api_incident_id" not in restored.get(memory.memory_id).attributes
+
+    recovered = telemetry_worker.collect_cycle((), **arguments)
+    assert recovered["status"] == "success"
+    assert recovered["incident_publication"]["published_count"] == 1
+    assert telemetry_worker.collect_cycle((), **arguments)["incident_publication"]["published_count"] == 0
+
+    existing = asyncio.run(repository.get(memory.incident_id))
+    closed = replace(existing, status="closed", version=2)
+    asyncio.run(repository.update(closed, expected_version=1))
+    assert asyncio.run(publish_incident_memories(restored, repository))["published_count"] == 1
+    assert asyncio.run(repository.get(memory.incident_id)).status == "closed"
+    assert asyncio.run(repository.list(IncidentQuery()))[1] == 1
 
 
 def test_remediation_repository_round_trips_plan_steps(sessions) -> None:

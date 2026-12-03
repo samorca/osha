@@ -57,6 +57,7 @@ import type {
 
 import {
   getIncidents,
+  getModels,
 } from "@/services/api/endpoints";
 import {
   incidentRoute,
@@ -66,6 +67,7 @@ import type {
 } from "@/types/api";
 
 import "./IncidentsPage.css";
+import IncidentCharts from "./IncidentCharts";
 
 
 /* =========================================================
@@ -296,6 +298,14 @@ export function IncidentsPage({
     queryKey: ["incidents", "list"],
     queryFn: () => getIncidents({ limit: 1000 }),
     refetchInterval: 30_000,
+    refetchIntervalInBackground: true,
+  });
+  const modelsQuery = useQuery({
+    queryKey: ["models", "inventory"],
+    queryFn: () => getModels({ limit: 1000 }),
+    refetchInterval: 30_000,
+    refetchIntervalInBackground: true,
+    retry: 1,
   });
   const allIncidents: IncidentSummary[] = (
     incidentsQuery.data?.incidents ?? []
@@ -305,6 +315,10 @@ export function IncidentsPage({
     description: incident.summary ?? undefined,
     severity: mapSeverity(incident.severity),
     state: mapState(incident.status),
+    source: typeof incident.attributes?.["source"] === "string" ? incident.attributes["source"] : undefined,
+    metadata: {
+      unconfirmed: incident.attributes?.["qualification"] === "unconfirmed_detector_candidate",
+    },
     environment: incident.environment ?? undefined,
     service: incident.service ?? undefined,
     createdAt: incident.created_at,
@@ -528,8 +542,11 @@ export function IncidentsPage({
           <Button
             variant="secondary"
             size="sm"
-            loading={incidentsQuery.isFetching}
-            onClick={() => void incidentsQuery.refetch()}
+            loading={incidentsQuery.isFetching || modelsQuery.isFetching}
+            onClick={() => {
+              void incidentsQuery.refetch();
+              void modelsQuery.refetch();
+            }}
             leftIcon={
               <RefreshCw
                 size={15}
@@ -697,6 +714,18 @@ export function IncidentsPage({
       </ContentSection>
 
 
+      <IncidentCharts
+        incidents={hasIncidentData ? incidents : undefined}
+        models={modelsQuery.data?.models}
+        observedAt={incidentsQuery.dataUpdatedAt}
+        incidentError={incidentsQuery.isError}
+        modelError={modelsQuery.isError}
+        truncated={Boolean(
+          incidentsQuery.data?.pagination.has_more ||
+          modelsQuery.data?.pagination.has_more,
+        )}
+      />
+
       {/* ===================================================
           Incident Explorer
           =================================================== */}
@@ -705,6 +734,9 @@ export function IncidentsPage({
         title="Incident Queue"
         description="Search, filter, and inspect operational incidents requiring review."
       >
+        {incidentsQuery.data?.pagination.has_more && (
+          <p>Only the returned incident subset is shown. Refine the scope before interpreting totals.</p>
+        )}
         {incidentsQuery.isError && !incidentsQuery.data ? (
           <ErrorState
             title="Incident queue unavailable"

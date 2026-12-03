@@ -49,6 +49,8 @@ export interface ObservabilityLog {
 
   namespace?: string;
 
+  environment?: string;
+
   traceId?: string;
 
   metadata?: Record<

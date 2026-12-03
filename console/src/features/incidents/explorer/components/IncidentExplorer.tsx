@@ -535,6 +535,21 @@ export function IncidentExplorer({
     setTimeRange,
   ] = useState("24h");
 
+  const sourceValues = [...new Set([
+    ...incidents.map((incident) => incident.source)
+      .filter((source): source is string => Boolean(source)),
+    ...(sourceFilter === "all" ? [] : [sourceFilter]),
+  ])].sort();
+  const sourceOptions = sourceValues.length
+    ? [
+        { value: "all", label: "All sources" },
+        ...sourceValues.map((source) => ({
+          value: source,
+          label: SOURCE_OPTIONS.find((option) => option.value === source)?.label ?? source,
+        })),
+      ]
+    : [{ value: "all", label: "Source data unavailable" }];
+
 
   const filteredIncidents =
     useMemo(() => {
@@ -711,7 +726,8 @@ export function IncidentExplorer({
               event.target.value,
             )
           }
-          options={SOURCE_OPTIONS}
+          options={sourceOptions}
+          disabled={sourceValues.length === 0}
           selectSize="sm"
         />
 
@@ -737,7 +753,7 @@ export function IncidentExplorer({
           />
 
           <span>
-            {incidents.length === 0
+            {loading
               ? "--"
               : filteredIncidents.length}
           </span>
@@ -749,6 +765,12 @@ export function IncidentExplorer({
           Header
           =================================================== */}
 
+      <div
+        className="incident-explorer__list"
+        role="region"
+        aria-label="Incident results"
+        tabIndex={0}
+      >
       <div className="incident-explorer__header">
         <span>
           Incident
@@ -786,7 +808,6 @@ export function IncidentExplorer({
           Incidents
           =================================================== */}
 
-      <div className="incident-explorer__list">
         {loading ? (
           Array.from({
             length: 8,
@@ -805,7 +826,7 @@ export function IncidentExplorer({
             }
             description={
               incidents.length === 0
-                ? "The incident service returned no records for the current scope and filters."
+                ? "No incident records have been published for this scope. Telemetry readings and loaded models alone do not mean an incident has been detected."
                 : "No incidents match the current search and filter selection."
             }
             icon={
@@ -867,6 +888,9 @@ export function IncidentExplorer({
                         <span className="incident-explorer__title">
                           {incident.title}
                         </span>
+                        {incident.metadata?.unconfirmed && (
+                          <StatusBadge status="warning" label="Unconfirmed" size="sm" />
+                        )}
                       </div>
 
                       <span className="incident-explorer__description">

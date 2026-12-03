@@ -38,6 +38,7 @@ def test_create_api_dependencies_registers_route_services() -> None:
         "inference",
         "kubernetes_topology",
         "models",
+        "observability",
         "remediation",
         "telemetry",
     }
@@ -86,7 +87,7 @@ def test_create_api_dependencies_preserves_shared_empty_model_registry() -> None
     assert pipeline.health.loader is dependencies.model_loader
 
 
-def test_api_lifecycle_initializes_and_closes_database() -> None:
+def test_api_lifecycle_initializes_and_closes_database(monkeypatch) -> None:
     class Database:
         ready = False
 
@@ -120,12 +121,19 @@ def test_api_lifecycle_initializes_and_closes_database() -> None:
         database_pipeline=database,
     )
     framework_service = dependencies.services["frameworks"]
+    observability_started = []
+    monkeypatch.setattr(
+        dependencies.services["observability"],
+        "start",
+        lambda: observability_started.append(True),
+    )
 
     asyncio.run(dependencies.start())
     assert database.ready
     assert database.schema_ready
     assert dependencies.ready
     assert framework_service.ready
+    assert observability_started == [True]
 
     asyncio.run(dependencies.close())
     assert not database.ready

@@ -16,6 +16,7 @@ import EmptyState from "@/components/ui/EmptyState";
 import Search from "@/components/ui/Search";
 import Select from "@/components/ui/Select";
 import StatusBadge from "@/components/ui/StatusBadge";
+import { isWithinFeedRange } from "@/features/observability/feed";
 
 import type {
   OperationalStatus,
@@ -196,10 +197,6 @@ const TIME_RANGE_OPTIONS = [
     label: "Last 24 hours",
   },
 
-  {
-    value: "7d",
-    label: "Last 7 days",
-  },
 ];
 
 
@@ -314,6 +311,7 @@ export function EventStream({
         query
           .trim()
           .toLowerCase();
+      const now = Date.now();
 
 
       return events.filter(
@@ -358,6 +356,7 @@ export function EventStream({
 
 
           return (
+            isWithinFeedRange(event.timestamp, timeRange, now) &&
             matchesSeverity &&
             matchesType &&
             matchesQuery
@@ -369,6 +368,7 @@ export function EventStream({
       query,
       severityFilter,
       typeFilter,
+      timeRange,
     ]);
 
 

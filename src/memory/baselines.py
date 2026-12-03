@@ -568,6 +568,7 @@ def remember_metric(
     telemetry: TelemetryRecord,
     *,
     config: Optional[BaselineConfig] = None,
+    _baselines: Optional[Dict[str, BaselineMemory]] = None,
 ) -> Optional[BaselineMemory]:
     """
     Add one canonical metric observation to its
@@ -594,10 +595,14 @@ def remember_metric(
     if value is None or key is None:
         return None
 
-    baseline = find_baseline(
-        store,
-        environment_id=(telemetry.resource.environment_id),
-        baseline_key_value=key,
+    baseline = (
+        find_baseline(
+            store,
+            environment_id=telemetry.resource.environment_id,
+            baseline_key_value=key,
+        )
+        if _baselines is None
+        else _baselines.get(key)
     )
 
     if baseline is None:
@@ -623,6 +628,8 @@ def remember_metric(
     ):
         raise TypeError("Memory store returned a non-BaselineMemory object")
 
+    if _baselines is not None:
+        _baselines[key] = stored
     return stored
 
 
@@ -649,11 +656,17 @@ def remember_metrics(
         BaselineMemory,
     ] = {}
 
+    baselines: Dict[str, BaselineMemory] = {}
+    for memory in store.query(MemoryQuery(memory_types=("baseline",), newest_first=True)):
+        if isinstance(memory, BaselineMemory):
+            baselines.setdefault(memory.baseline_key, memory)
+
     for telemetry in records:
         baseline = remember_metric(
             store,
             telemetry,
             config=configuration,
+            _baselines=baselines,
         )
 
         if baseline is None or not baseline.memory_id:

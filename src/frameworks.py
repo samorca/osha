@@ -20,6 +20,7 @@ from src.decision.schema import (
 from src.intelligence.pipeline import (
     run_pipeline as run_intelligence_pipeline,
 )
+from src.intelligence.incidents import IncidentConfig
 from src.integrations.config import from_environment as integrations_config_from_environment
 from src.integrations.pipeline import IntegrationPipeline
 from src.memory.pipeline import run_pipeline as run_memory_pipeline
@@ -105,7 +106,7 @@ class FrameworkApplication:
 
         data_directory = Path(os.getenv("OSHA_DATA_DIR", "dataset"))
         memory_path = os.getenv("OSHA_FRAMEWORK_MEMORY_STORE_PATH")
-        self.memory_store = memory_store or create_memory_store(
+        self.memory_store = memory_store if memory_store is not None else create_memory_store(
             backend="json",
             path=memory_path
             or data_directory / "memory" / f"{self.process_role}.json",
@@ -123,6 +124,12 @@ class FrameworkApplication:
         )
         self._lock = RLock()
         self._started = False
+        self.live_detector = None
+        model_path = os.getenv("OSHA_LIVE_DETECTION_MODEL", "").strip()
+        if self.process_role == "worker" and model_path:
+            from src.intelligence.live import LiveAnomalyDetector
+
+            self.live_detector = LiveAnomalyDetector(model_path)
 
     @property
     def ready(self) -> bool:
@@ -186,6 +193,7 @@ class FrameworkApplication:
         trigger_type: str = TriggerType.INTERNAL.value,
         requested_by: Optional[str] = None,
         correlation_id: Optional[str] = None,
+        include_details: bool = True,
     ) -> dict[str, Any]:
         if not self.enabled:
             raise RuntimeError("OSHA framework processing is disabled")
@@ -199,7 +207,7 @@ class FrameworkApplication:
         self.start()
         selected_environment = environment_id or self.environment_id
 
-        with self._lock:
+        with self._lock, self.memory_store.batch():
             return self._process_locked(
                 records,
                 environment_id=selected_environment,
@@ -207,6 +215,7 @@ class FrameworkApplication:
                 trigger_type=trigger_type,
                 requested_by=requested_by,
                 correlation_id=correlation_id,
+                include_details=include_details,
             )
 
     def _process_locked(
@@ -218,6 +227,7 @@ class FrameworkApplication:
         trigger_type: str,
         requested_by: Optional[str],
         correlation_id: Optional[str],
+        include_details: bool,
     ) -> dict[str, Any]:
         started = time.monotonic()
         outputs: dict[str, Any] = {}
@@ -277,7 +287,15 @@ class FrameworkApplication:
             )
 
         def intelligence_stage(_: Any) -> StageExecution:
-            result = run_intelligence_pipeline(outputs["correlation"])
+            if self.live_detector is not None:
+                self.live_detector.begin_cycle()
+            result = run_intelligence_pipeline(
+                outputs["correlation"],
+                model_score_provider=self.live_detector,
+                incident_config=IncidentConfig(
+                    allow_model_single_record=self.live_detector is not None,
+                ),
+            )
             outputs["intelligence"] = result
             return StageExecution(
                 output=result,
@@ -484,7 +502,7 @@ class FrameworkApplication:
         failed = any(item.status == "failed" for item in stage_results)
         stopped = orchestration.run.stop_reason not in {"none", "completed"}
         status = "failed" if failed else "partial" if stopped else "completed"
-        return {
+        result = {
             "status": status,
             "summary": {
                 "status": status,
@@ -505,8 +523,18 @@ class FrameworkApplication:
                 ),
                 "orchestration_state": orchestration.run.state,
                 "stop_reason": orchestration.run.stop_reason,
+                "stage_errors": [
+                    {"stage": item.stage, "error": item.error}
+                    for item in stage_results if item.error
+                ],
                 "elapsed_seconds": round(time.monotonic() - started, 6),
             },
+        }
+        if self.live_detector is not None:
+            result["summary"]["live_detection"] = self.live_detector.summary()
+        if not include_details:
+            return result
+        result.update({
             "telemetry": {
                 "records": [
                     item.telemetry.to_dict()
@@ -543,7 +571,8 @@ class FrameworkApplication:
             ),
             "orchestration": orchestration.to_dict(),
             "integrations": self.integrations.summary(),
-        }
+        })
+        return result
 
     def _record_observability(
         self,

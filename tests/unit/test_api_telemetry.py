@@ -85,9 +85,7 @@ def test_telemetry_router_is_mounted_by_api_composition() -> None:
     installed = install_routers(app, APIConfig())
 
     assert "src.api.routes.telemetry" in installed
-    assert "/api/v1/telemetry/metrics" in {
-        route.path for route in app.routes
-    }
+    assert "get" in app.openapi()["paths"]["/api/v1/telemetry/metrics"]
 
 
 def test_telemetry_records_are_bounded_and_sensitive_event_content_is_omitted(

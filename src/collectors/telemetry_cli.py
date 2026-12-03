@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 
 from dataclasses import fields, is_dataclass
@@ -166,6 +167,37 @@ def _collection_records(
     return records
 
 
+def collect_remote_kubernetes(environment_id: str) -> list[dict[str, Any]]:
+    from src.api.services.kubernetes_topology import KubernetesTopologyService
+
+    snapshot = KubernetesTopologyService().get_topology(limit=1000)
+    if snapshot.truncated:
+        raise ValueError("Kubernetes collector inventory is truncated.")
+    observed_at = snapshot.metadata.generated_at
+    age = (datetime.now(timezone.utc) - observed_at).total_seconds()
+    if age < -10 or age > 120:
+        raise ValueError("Kubernetes collector inventory timestamp is stale or in the future.")
+    return [
+        _record(
+            "kubernetes",
+            environment_id,
+            {"cluster_name": snapshot.cluster_name},
+            "resource_state",
+            {
+                "resource_id": node.id,
+                "resource_type": node.resource_type,
+                "name": node.label,
+                "namespace": node.namespace,
+                "state": node.status,
+                "signal_name": "inventory_health",
+                "collection_source": "kubernetes_topology_collector",
+            },
+            observed_at,
+        )
+        for node in snapshot.nodes
+    ]
+
+
 def collect_records(source: str, environment_id: str) -> list[dict[str, Any]]:
     if source == "linux":
         from src.collectors.lin.collector import (
@@ -180,6 +212,8 @@ def collect_records(source: str, environment_id: str) -> list[dict[str, Any]]:
             )
         )
     elif source == "kubernetes":
+        if os.getenv("OSHA_KUBERNETES_COLLECTOR_URL", "").strip():
+            return collect_remote_kubernetes(environment_id)
         from src.collectors.kub.collector import collect_kubernetes
 
         collection = collect_kubernetes()

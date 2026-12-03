@@ -1,0 +1,127 @@
+name: osha-rollout
+
+services:
+  gateway:
+    image: nginx:1.28-alpine
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "/opt/osha/rollout/gateway.sh", "start"]
+    environment:
+      BLUE_API: ${OSHA_BLUE_API:-osha-api-1:8088}
+      BLUE_CONSOLE: ${OSHA_BLUE_CONSOLE:-osha-console-1:5723}
+      GREEN_API: green-api:8088
+      GREEN_CONSOLE: green-console:5723
+    ports:
+      - "127.0.0.1:${OSHA_GATEWAY_API_PORT:-18088}:8088"
+      - "127.0.0.1:${OSHA_GATEWAY_CONSOLE_PORT:-15723}:5723"
+    volumes:
+      - ./rollout:/opt/osha/rollout:ro
+      - gateway-state:/state
+    networks: [blue, candidate]
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 128M
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-T", "5", "-O", "/dev/null", "http://127.0.0.1:8088/health/ready"]
+      interval: 10s
+      timeout: 6s
+      retries: 3
+
+  model-seed:
+    profiles: [candidate]
+    image: ${OSHA_CANDIDATE_IMAGE:-osha:candidate}
+    entrypoint: ["/bin/bash", "/app/scripts/models/seed_models.sh"]
+    environment:
+      OSHA_MODEL_SEED_DIRECTORY: /opt/osha/model-seed
+      OSHA_AI_MODELS_DIRECTORY: /app/models
+    volumes:
+      - candidate-models:/app/models
+    networks: [candidate]
+
+  green-api:
+    profiles: [candidate]
+    image: ${OSHA_CANDIDATE_IMAGE:-osha:candidate}
+    restart: unless-stopped
+    command: ["/bin/bash", "/app/scripts/api/run.sh"]
+    env_file:
+      - ${OSHA_CANDIDATE_ENV_FILE:-../../.env}
+    environment:
+      OSHA_PROCESS_ROLE: api
+      OSHA_ENVIRONMENT_ID: kubernetes
+      OSHA_DATABASE_BACKEND: postgresql
+      OSHA_DATABASE_NAME: osha
+      OSHA_DATABASE_ENVIRONMENT_ID: kubernetes
+      OSHA_DATABASE_HOST: ${OSHA_BLUE_DATABASE_HOST:-osha-postgres-1}
+      OSHA_DATABASE_PORT: "5432"
+      OSHA_DATABASE_USERNAME: osha
+      OSHA_DATABASE_SECRET_PROVIDER: environment
+      OSHA_DATABASE_SECRET_NAME: database-password
+      OSHA_DATABASE_SECRET_KEY: OSHA_DATABASE_PASSWORD
+      OSHA_DATABASE_PASSWORD: ${OSHA_DATABASE_PASSWORD:-}
+      OSHA_AI_MODELS_DIRECTORY: /app/models
+      OSHA_MODEL_FAMILIES_ENABLED: "true"
+      OSHA_AI_DEVICE: cpu
+      OSHA_DRY_RUN: "true"
+      OSHA_REMEDIATION_DRY_RUN: "true"
+      OSHA_REMEDIATION_AUTOMATIC_EXECUTION: "false"
+      OSHA_REMEDIATION_REQUIRE_APPROVAL: "true"
+      OSHA_REMEDIATION_ALLOW_DESTRUCTIVE_ACTIONS: "false"
+      OSHA_API_HOST: 0.0.0.0
+      OSHA_API_PORT: "8088"
+      OSHA_API_WORKERS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    depends_on:
+      model-seed:
+        condition: service_completed_successfully
+    volumes:
+      - candidate-models:/app/models:ro
+      - type: bind
+        source: ${OSHA_COMPARISON_REPORT:-../../logs/training/comparison-required.json}
+        target: /run/osha/comparison.json
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [blue, candidate]
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 2G
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8088/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+  green-console:
+    profiles: [candidate]
+    image: ${OSHA_CANDIDATE_IMAGE:-osha:candidate}
+    restart: unless-stopped
+    command: ["python", "/app/scripts/console/serve.py"]
+    environment:
+      OSHA_CONSOLE_HOST: 0.0.0.0
+      OSHA_CONSOLE_PORT: "5723"
+      OSHA_API_PROXY_TARGET: http://green-api:8088
+    depends_on:
+      green-api:
+        condition: service_healthy
+    networks: [candidate]
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:5723/"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+networks:
+  blue:
+    external: true
+    name: ${OSHA_BLUE_NETWORK:-osha_default}
+  candidate: {}
+
+volumes:
+  gateway-state:
+  candidate-models:
+    name: ${OSHA_CANDIDATE_MODELS_VOLUME:-osha-rollout-candidate-models}

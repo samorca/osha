@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import logging
 import random
 from dataclasses import dataclass
 from pathlib import Path
@@ -40,6 +41,7 @@ from src.training.schema import (
 )
 
 FEATURE_DIMENSION = 16
+logger = logging.getLogger(__name__)
 
 
 def stable_number(
@@ -176,16 +178,21 @@ def read_jsonl(
             "r",
             encoding="utf-8",
         ) as handle:
-            for line in handle:
+            for line_number, line in enumerate(handle, start=1):
                 text = line.strip()
                 if not text:
                     continue
                 try:
                     value = json.loads(text)
-                except json.JSONDecodeError:
-                    continue
-                if isinstance(value, Mapping):
-                    records.append(value)
+                except json.JSONDecodeError as exc:
+                    raise ValueError(
+                        f"Invalid training JSONL at {path}:{line_number}."
+                    ) from exc
+                if not isinstance(value, Mapping):
+                    raise ValueError(
+                        f"Expected a training object at {path}:{line_number}."
+                    )
+                records.append(value)
     return records
 
 
@@ -210,16 +217,20 @@ def read_json_payload(
             json.JSONDecodeError,
             OSError,
             UnicodeError,
-        ):
-            continue
+        ) as exc:
+            raise ValueError(f"Could not read training JSON payload: {path}.") from exc
         if isinstance(value, Mapping):
             records.append(value)
         elif isinstance(value, list):
+            if not all(isinstance(item, Mapping) for item in value):
+                raise ValueError(f"Expected training objects in {path}.")
             records.extend(
                 item
                 for item in value
                 if isinstance(item, Mapping)
             )
+        else:
+            raise ValueError(f"Expected a training object or object list in {path}.")
     return records
 
 
@@ -626,70 +637,85 @@ def build_remediation_samples(
         )
     )
     records.extend(
-        read_json_payload(
-            (
-                root
-                / "decision/result.json",
-            )
-        )
-    )
-    records.extend(
         read_jsonl(
             (
                 root
-                / "audit/remediation.jsonl",
+                / "remediation/outcomes.jsonl",
             )
         )
     )
     samples = []
+    seen: Dict[str, OperationalSample] = {}
+    skipped = 0
     for record in records:
-        target = 1 if str(
-            record.get(
-                "status",
-                record.get(
-                    "outcome",
-                    "",
-                ),
-            )
-        ).lower() in {
-            "completed",
-            "verified",
-            "succeeded",
-            "executed",
-            "approved",
-        } else 0
-        risk = float(
-            record.get(
-                "risk_score",
-                0.0,
-            )
-            if isinstance(
-                record.get(
-                    "risk_score",
-                    0.0,
-                ),
-                (int, float),
-            )
-            else 0.0
+        target = remediation_outcome_target(record)
+        if target is None:
+            skipped += 1
+            continue
+        request = record.get("request")
+        if not isinstance(request, Mapping):
+            raise ValueError("A remediation outcome requires its pre-action request.")
+        request_id = request.get("request_id") or record.get("remediation_id")
+        if not isinstance(request_id, str) or not request_id.strip():
+            raise ValueError("A remediation outcome requires a stable request identity.")
+        sample = OperationalSample(
+            features=feature_vector(request),
+            target=target,
+            score=float(target),
         )
-        score = (
-            1.0
-            if target == 1
-            and risk < 0.75
-            else 0.0
-        )
-        samples.append(
-            OperationalSample(
-                features=feature_vector(record),
-                target=target,
-                score=score,
-            )
+        previous = seen.get(request_id)
+        if previous is not None:
+            if previous != sample:
+                raise ValueError("Conflicting outcomes for one remediation request.")
+            logger.warning("Skipping a duplicate remediation outcome.")
+            continue
+        seen[request_id] = sample
+        samples.append(sample)
+    if skipped:
+        logger.warning(
+            "Excluded %d remediation records without a conclusive executed outcome.",
+            skipped,
         )
     if not samples:
         raise EmptyTrainingDatasetError(
-            "Remediation training requires real remediation outcome records."
+            "Remediation training requires conclusive executed outcomes with "
+            "pre-action requests; approvals, dry runs, decisions, and audit "
+            "events are not outcome labels."
         )
     return samples
+
+
+def remediation_outcome_target(record: Mapping[str, Any]) -> int | None:
+    execution = record.get("execution")
+    verification = record.get("verification")
+    if not isinstance(execution, Mapping) or not isinstance(verification, Mapping):
+        return None
+    status = record.get("status")
+    if status not in {
+        "completed", "verified", "failed", "verification_failed", "rolled_back",
+    }:
+        return None
+    request = record.get("request")
+    if isinstance(request, Mapping) and request.get("mode") != "execute":
+        return None
+    if execution.get("status") in {"failed", "timed_out"}:
+        return 0
+    if execution.get("status") != "succeeded":
+        return None
+    rollback = record.get("rollback")
+    if status == "rolled_back" or (
+        isinstance(rollback, Mapping) and rollback.get("status") == "succeeded"
+    ):
+        return 0
+    if (
+        status in {"completed", "verified"}
+        and verification.get("status") == "passed"
+        and verification.get("passed") is True
+    ):
+        return 1
+    if verification.get("status") == "failed" and verification.get("passed") is False:
+        return 0
+    return None
 
 
 def split_samples(
@@ -701,6 +727,8 @@ def split_samples(
     List[OperationalSample],
 ]:
     values = list(samples)
+    if len(values) < 3:
+        raise ValueError("At least three independent samples are required for train/validation/test splits.")
     random.Random(42).shuffle(values)
     split = max(
         1,
@@ -709,8 +737,6 @@ def split_samples(
             * 0.8
         ),
     )
-    if len(values) == 1:
-        return values, values
     return values[:split], values[split:]
 
 

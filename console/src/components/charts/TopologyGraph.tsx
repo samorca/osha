@@ -1,6 +1,7 @@
 import {
   Background,
   BackgroundVariant,
+  BaseEdge,
   Controls,
   Handle,
   MiniMap,
@@ -12,6 +13,7 @@ import {
 
 import type {
   Edge,
+  EdgeProps,
   Node,
   NodeMouseHandler,
   NodeProps,
@@ -20,6 +22,7 @@ import type {
 import type {
   ReactNode,
 } from "react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 
 import {
   useEffect,
@@ -76,6 +79,14 @@ export interface TopologyNodeData
   metadata?: string;
 
   selected?: boolean;
+
+  childCount?: number;
+  descendantCount?: number;
+  attentionCount?: number;
+  expanded?: boolean;
+  contextOnly?: boolean;
+  onToggleExpand?: () => void;
+  expandDisabled?: boolean;
 }
 
 
@@ -93,6 +104,10 @@ export interface TopologyEdgeData
   critical?: boolean;
 
   active?: boolean;
+
+  hierarchy?: boolean;
+  branchX?: number;
+  branchY?: number;
 }
 
 
@@ -124,6 +139,10 @@ export interface TopologyGraphProps {
   ) => void;
 
   className?: string;
+
+  fitNodeIds?: string[];
+  viewKey?: string;
+  onPaneClick?: () => void;
 }
 
 
@@ -172,13 +191,14 @@ function OshaTopologyNode({
       "topology-node--selected",
     );
   }
+  if (data.contextOnly) classes.push("topology-node--context");
 
 
   return (
     <div className={classes.join(" ")}>
       <Handle
         type="target"
-        position={Position.Top}
+        position={Position.Left}
         className="topology-node__handle"
       />
 
@@ -193,7 +213,7 @@ function OshaTopologyNode({
         )}
 
         <div className="topology-node__heading">
-          <div className="topology-node__label">
+          <div className="topology-node__label" title={data.label}>
             {data.label}
           </div>
 
@@ -214,11 +234,31 @@ function OshaTopologyNode({
         />
       </div>
 
-      {data.metadata && (
-        <div className="topology-node__metadata">
-          {data.metadata}
+      <div className="topology-node__footer">
+        <span title={data.metadata}>
+          {data.descendantCount
+            ? `${data.descendantCount} resources below`
+            : data.metadata ?? data.status ?? "unknown"}
+        </span>
+        {Boolean(data.attentionCount) && (
+          <span className="topology-node__attention">{data.attentionCount} need attention</span>
+        )}
+        {Boolean(data.childCount) && (
+          <button
+            type="button"
+            className="topology-node__expand nodrag nopan"
+            aria-label={`${data.expanded ? "Collapse" : "Expand"} ${data.resourceType} ${data.label}`}
+            aria-expanded={data.expanded}
+            disabled={data.expandDisabled}
+            onClick={(event) => {
+              event.stopPropagation();
+              data.onToggleExpand?.();
+            }}
+          >
+            {data.expanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+          </button>
+        )}
         </div>
-      )}
 
       <Handle
         type="source"
@@ -239,6 +279,27 @@ const nodeTypes = {
     OshaTopologyNode,
 };
 
+function HierarchyEdge({ id, sourceX, sourceY, targetX, targetY, data, ...props }: EdgeProps<TopologyEdge>) {
+  const branchX = data?.branchX ?? targetX - 20;
+  const branchY = data?.branchY ?? sourceY + 24;
+  return (
+    <BaseEdge
+      id={id}
+      path={`M ${sourceX} ${sourceY} V ${branchY} H ${branchX} V ${targetY} H ${targetX}`}
+      labelX={branchX + (targetX - branchX) / 2}
+      labelY={targetY - 10}
+      style={{ ...props.style, strokeLinecap: "round", strokeLinejoin: "round" }}
+      markerEnd={props.markerEnd}
+      markerStart={props.markerStart}
+      label={props.label}
+      labelStyle={props.labelStyle}
+      labelBgStyle={props.labelBgStyle}
+    />
+  );
+}
+
+const edgeTypes = { hierarchy: HierarchyEdge };
+
 
 /* =========================================================
    Graph Inner Component
@@ -256,8 +317,11 @@ function TopologyGraphInner({
   emptyState,
   onNodeClick,
   className,
+  fitNodeIds,
+  viewKey,
+  onPaneClick,
 }: TopologyGraphProps) {
-  const reactFlow = useReactFlow();
+  const reactFlow = useReactFlow<TopologyNode, TopologyEdge>();
   const layoutKey = useMemo(
     () =>
       JSON.stringify(
@@ -269,21 +333,25 @@ function TopologyGraphInner({
       ),
     [nodes],
   );
+  const fitKey = viewKey ?? layoutKey;
+  const fitTargets = JSON.stringify(fitNodeIds ?? []);
+  const hasNodes = nodes.length > 0;
 
   useEffect(() => {
-    if (!fitView || nodes.length === 0) {
+    if (!fitView || !hasNodes) {
       return;
     }
 
     const frame = requestAnimationFrame(() => {
       void reactFlow.fitView({
-        padding: 0.02,
-        maxZoom: 1.25,
+        padding: 0.06,
+        maxZoom: 1.15,
+        nodes: fitNodeIds?.map((id) => ({ id })),
       });
     });
 
     return () => cancelAnimationFrame(frame);
-  }, [fitView, layoutKey, nodes.length, reactFlow]);
+  }, [fitView, fitKey, fitTargets, hasNodes, reactFlow]);
 
   if (nodes.length === 0) {
     return (
@@ -403,18 +471,19 @@ function TopologyGraphInner({
             : height,
       }}
     >
-      <ReactFlow
+      <ReactFlow<TopologyNode, TopologyEdge>
         nodes={nodes}
         edges={styledEdges}
         nodeTypes={nodeTypes}
+        edgeTypes={edgeTypes}
         fitView={fitView}
         fitViewOptions={{
-          padding: 0.02,
-          maxZoom: 1.25,
+          padding: 0.06,
+          maxZoom: 1.15,
         }}
-        minZoom={0.2}
+        minZoom={0.05}
         maxZoom={2}
-        nodesDraggable={interactive}
+        nodesDraggable={false}
         nodesConnectable={false}
         elementsSelectable={interactive}
         zoomOnScroll={interactive}
@@ -426,6 +495,7 @@ function TopologyGraphInner({
             ? handleNodeClick
             : undefined
         }
+        onPaneClick={onPaneClick}
         proOptions={{
           hideAttribution: true,
         }}
@@ -455,11 +525,8 @@ function TopologyGraphInner({
             zoomable
             nodeStrokeWidth={2}
             nodeColor={(node) => {
-              const topologyNode =
-                node as TopologyNode;
-
               switch (
-                topologyNode.data
+                node.data
                   ?.status
               ) {
                 case "healthy":

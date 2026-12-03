@@ -605,6 +605,7 @@ def kubernetes_relationships(
             make_relationship(
                 telemetry,
                 target_resource_id=(target_id),
+                relationship_type=RelationshipType.RUNS_ON.value,
                 confidence=(
                     EXPLICIT_RELATIONSHIP_CONFIDENCE
                     if node_uid

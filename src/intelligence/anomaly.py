@@ -111,9 +111,16 @@ WARNING_STATES = {
 }
 
 
+@dataclass(frozen=True)
+class ModelScore:
+    score: float
+    anomalous: bool
+    attributes: Mapping[str, Any]
+
+
 ModelScoreProvider = Callable[
     [TelemetryRecord],
-    Optional[float],
+    Optional[float | ModelScore],
 ]
 
 
@@ -560,14 +567,10 @@ def record_anomaly(
 
     model_score = None
 
-    if model_score_provider is not None:
-        try:
-            model_score = model_score_provider(telemetry)
-
-        except Exception:
-            # Model integration failure should
-            # not break deterministic analysis.
-            model_score = None
+    model_result = model_score_provider(telemetry) if model_score_provider is not None else None
+    live_model_alert = isinstance(model_result, ModelScore) and model_result.anomalous
+    if model_result is not None:
+        model_score = model_result.score if isinstance(model_result, ModelScore) else model_result
 
     evidence_values = {
         "novelty": novelty,
@@ -588,7 +591,9 @@ def record_anomaly(
         evidence_weights,
     )
 
-    if model_score is not None:
+    if isinstance(model_result, ModelScore):
+        final_score = max(deterministic_score, checked_score(model_result.score))
+    elif model_score is not None:
         # Keep deterministic and model evidence
         # visible separately.
         #
@@ -614,6 +619,7 @@ def record_anomaly(
         and state <= 0
         and novelty <= 0
         and not config.include_info_anomalies
+        and not live_model_alert
     ):
         return None
 
@@ -711,6 +717,7 @@ def record_anomaly(
                 score=checked_score(model_score),
                 record_ids=[telemetry.record_id],
                 resource_ids=[telemetry.resource.effective_id()],
+                attributes=dict(model_result.attributes) if isinstance(model_result, ModelScore) else {},
             )
         )
 
@@ -740,6 +747,8 @@ def record_anomaly(
             "model_score": (
                 checked_score(model_score) if model_score is not None else None
             ),
+            "live_model_alert": live_model_alert,
+            "model": dict(model_result.attributes) if isinstance(model_result, ModelScore) else None,
         },
     )
 

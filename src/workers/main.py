@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import asyncio
 import json
 import os
 import re
@@ -14,7 +15,11 @@ from pathlib import Path
 from typing import Any, Optional, Sequence
 
 from src.database.runtime import create_database_pipeline
+from src.database.observability import ObservabilityRepository
 from src.frameworks import FrameworkApplication
+from src.observability.feed import EventRecord, collector_record
+from src.api.services.incidents import IncidentRepository
+from src.workers.incidents import publish_incident_memories
 
 
 SUPPORTED_SOURCES = ("linux", "kubernetes", "openstack")
@@ -65,7 +70,7 @@ def default_sources() -> tuple[str, ...]:
         bool(os.getenv("KUBERNETES_SERVICE_HOST"))
         and KUBERNETES_SERVICE_ACCOUNT_TOKEN.is_file()
     )
-    if has_in_cluster_credentials or has_kubeconfig:
+    if has_in_cluster_credentials or has_kubeconfig or os.getenv("OSHA_KUBERNETES_COLLECTOR_URL", "").strip():
         sources.append("kubernetes")
     if _environment_bool("OSHA_OPENSTACK_COLLECTOR_ENABLED", default=False):
         sources.append("openstack")
@@ -172,6 +177,8 @@ def collect_cycle(
     environment_id: str = "local-dev",
     persisted_offsets: Optional[dict[str, int]] = None,
     framework_application: Optional[FrameworkApplication] = None,
+    observability_repository: Optional[ObservabilityRepository] = None,
+    incident_repository: Optional[IncidentRepository] = None,
 ) -> dict:
     results = []
     collected_records: list[dict[str, Any]] = []
@@ -317,6 +324,7 @@ def collect_cycle(
                     collected_records,
                     environment_id=environment_id,
                     trigger_type="worker",
+                    include_details=False,
                 )
                 framework_failed = framework_processing["status"] in {
                     "failed",
@@ -328,6 +336,62 @@ def collect_cycle(
                     "error_type": type(exc).__name__,
                 }
                 framework_failed = True
+
+    incident_publication = None
+    if (
+        incident_repository is not None
+        and framework_application is not None
+        and framework_application.enabled
+    ):
+        try:
+            incident_publication = asyncio.run(
+                publish_incident_memories(
+                    framework_application.memory_store,
+                    incident_repository,
+                )
+            )
+        except Exception as exc:
+            incident_publication = {
+                "status": "failed",
+                "error_type": type(exc).__name__,
+            }
+            framework_failed = True
+
+    observability_publication = None
+    if observability_repository is not None:
+        try:
+            feed = [
+                item for record in collected_records
+                if (item := collector_record(record, environment_id)) is not None
+            ]
+            events = (
+                framework_application.observability.events.list()
+                if framework_application is not None
+                else []
+            )
+            for event in events:
+                feed.append(EventRecord(
+                    id=event.event_id,
+                    timestamp=event.occurred_at,
+                    environment=environment_id,
+                    source="osha-worker",
+                    resource=worker_id,
+                    title=event.name,
+                    description=f"Framework stage {event.context.component}: {event.attributes.get('status', 'unknown')}",
+                    severity="warning" if event.severity in {"error", "critical", "warning"} else "info",
+                    metadata={
+                        "stage": event.context.component,
+                        "status": str(event.attributes.get("status", "unknown")),
+                        "orchestration_run_id": event.context.orchestration_run_id,
+                    },
+                ))
+            observability_repository.append(feed)
+            if framework_application is not None:
+                framework_application.observability.events.drain()
+            observability_publication = {"status": "success", "records": len(feed)}
+        except Exception as exc:
+            observability_publication = {"status": "failed", "error_type": type(exc).__name__}
+            framework_failed = True
 
     cycle_result = {
         "worker_id": worker_id,
@@ -341,6 +405,10 @@ def collect_cycle(
     }
     if framework_processing is not None:
         cycle_result["framework_processing"] = framework_processing
+    if incident_publication is not None:
+        cycle_result["incident_publication"] = incident_publication
+    if observability_publication is not None:
+        cycle_result["observability_publication"] = observability_publication
     return cycle_result
 
 
@@ -414,11 +482,23 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     database = create_database_pipeline()
     framework_application: Optional[FrameworkApplication] = None
+    incident_repository: Optional[IncidentRepository] = None
+    startup_error = "database_start_failed"
     try:
         database.start()
         telemetry_repository = database.telemetry_repository()
         telemetry_repository.ensure_schema()
+        startup_error = "observability_start_failed"
+        observability_repository = ObservabilityRepository(
+            os.getenv("OSHA_ENVIRONMENT_ID", "local-dev")
+        )
+        observability_repository.ensure_schema()
         if _environment_bool("OSHA_FRAMEWORKS_ENABLED", default=True):
+            from src.api.persistence import SQLAlchemyIncidentRepository
+
+            startup_error = "incident_publication_start_failed"
+            incident_repository = SQLAlchemyIncidentRepository()
+            startup_error = "framework_start_failed"
             framework_application = FrameworkApplication(process_role="worker")
             framework_application.start()
     except Exception as exc:
@@ -426,11 +506,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             json.dumps(
                 {
                     "status": "failed",
-                    "error": (
-                        "framework_start_failed"
-                        if framework_application is not None
-                        else "database_start_failed"
-                    ),
+                    "error": startup_error,
                     "error_type": type(exc).__name__,
                 },
                 sort_keys=True,
@@ -457,8 +533,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 environment_id=os.getenv("OSHA_ENVIRONMENT_ID", "local-dev"),
                 persisted_offsets=persisted_offsets,
                 framework_application=framework_application,
+                incident_repository=incident_repository,
+                observability_repository=observability_repository,
             )
             result["cycle"] = cycle
+            result["cycle_elapsed_seconds"] = round(time.monotonic() - started, 6)
             print(json.dumps(result, sort_keys=True), flush=True)
 
             if arguments.once:
@@ -474,7 +553,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             if framework_application is not None:
                 framework_application.close()
         finally:
-            database.stop()
+            try:
+                if incident_repository is not None:
+                    asyncio.run(incident_repository.close())
+            finally:
+                database.stop()
 
 
 if __name__ == "__main__":

@@ -105,6 +105,7 @@ from src.core.time import (
 from src.training.anomaly_model import (
     InfrastructureAnomalyModel,
 )
+from src.training.live_anomaly import ARCHITECTURE, TelemetryNoveltyModel
 
 from src.training.operational_models import (
     DecisionRiskModel,
@@ -184,7 +185,7 @@ class AnomalyRuntime:
     def __init__(
         self,
         *,
-        model: InfrastructureAnomalyModel,
+        model: InfrastructureAnomalyModel | TelemetryNoveltyModel,
         input_dimension: int,
         threshold: float,
         device: Any,
@@ -1066,7 +1067,11 @@ class InfrastructureAnomalyModelAdapter(AnomalyModelAdapter):
             )
 
             try:
-                model = InfrastructureAnomalyModel.from_config(model_config)
+                model = (
+                    TelemetryNoveltyModel(model_config)
+                    if model_config.get("architecture") == ARCHITECTURE
+                    else InfrastructureAnomalyModel.from_config(model_config)
+                )
 
                 model.load_state_dict(
                     require_model_state(payload),
@@ -1378,6 +1383,11 @@ class InfrastructureAnomalyModelAdapter(AnomalyModelAdapter):
                 },
             )
 
+        if isinstance(runtime.model, TelemetryNoveltyModel):
+            index = values[0]
+            if not index.is_integer() or not 0 <= index < len(runtime.model.cohorts):
+                raise AIAnomalyFeatureError("Live anomaly cohort index is not trained.")
+
         return values
 
     def _infer(
@@ -1407,7 +1417,7 @@ class InfrastructureAnomalyModelAdapter(AnomalyModelAdapter):
         try:
             feature_tensor = torch.tensor(
                 [values],
-                dtype=torch.float32,
+                dtype=torch.float64 if isinstance(runtime.model, TelemetryNoveltyModel) else torch.float32,
                 device=runtime.device,
             )
 
@@ -1459,6 +1469,10 @@ class InfrastructureAnomalyModelAdapter(AnomalyModelAdapter):
                 representation_dimension=(int(representation.shape[-1])),
                 attributes={
                     "input_dimension": (runtime.input_dimension),
+                    **(
+                        {"score_semantics": "relative_novelty_not_incident_probability"}
+                        if isinstance(runtime.model, TelemetryNoveltyModel) else {}
+                    ),
                 },
             ).finalize()
 

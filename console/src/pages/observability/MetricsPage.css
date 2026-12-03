@@ -510,3 +510,14 @@
     transform: none;
   }
 }
+
+.metrics-page__aggregation-note {
+  margin-bottom: var(--space-3);
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+.metrics-page__family:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

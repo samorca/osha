@@ -51,8 +51,10 @@ from typing import (
 )
 
 from uuid import uuid4
+from datetime import datetime, timezone
 
 from fastapi import FastAPI
+from starlette.concurrency import run_in_threadpool
 
 from fastapi.middleware.cors import (
     CORSMiddleware,
@@ -1275,6 +1277,7 @@ class AccessLogMiddleware:
         status_code = 500
         response_bytes = 0
         error_type = None
+        started_at = datetime.now(timezone.utc)
 
         async def logging_send(
             message: Message,
@@ -1357,6 +1360,31 @@ class AccessLogMiddleware:
                         "http_request": (fields),
                     },
                 )
+                app = scope.get("app")
+                dependencies = getattr(getattr(app, "state", None), "osha_dependencies", None)
+                service = (
+                    dependencies.services.get("observability")
+                    if dependencies is not None and dependencies.ready
+                    else None
+                )
+                # Polling the feed must not create another feed record.
+                if (
+                    service is not None
+                    and path.startswith("/api/")
+                    and not path.startswith("/api/v1/observability/")
+                ):
+                    route = getattr(scope.get("route"), "path", "<unmatched>")
+                    try:
+                        await run_in_threadpool(
+                            service.record_request,
+                            method=request_method(scope),
+                            route=route,
+                            started_at=started_at,
+                            duration_ms=duration_ms,
+                            status_code=status_code,
+                        )
+                    except Exception:
+                        logger.exception("API request observability could not be persisted")
 
 
 # ------------------------------------------------------------------

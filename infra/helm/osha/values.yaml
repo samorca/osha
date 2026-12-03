@@ -137,6 +137,8 @@ forecasting:
 api:
   enabled: true
 
+  modelExistingClaim: ""
+
   kubernetesDiscovery:
     enabled: true
 

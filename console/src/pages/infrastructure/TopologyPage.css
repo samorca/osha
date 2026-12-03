@@ -5,6 +5,16 @@
 
 .topology-page {
   min-height: 100%;
+  width: 100%;
+  min-width: 0;
+}
+
+.topology-page .page-header__metadata {
+  max-width: 76ch;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 

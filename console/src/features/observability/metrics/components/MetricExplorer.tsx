@@ -36,14 +36,8 @@ import "./MetricExplorer.css";
    Metric Explorer
    ========================================================= */
 
-export type MetricAggregation =
-  | "avg"
-  | "min"
-  | "max"
-  | "sum"
-  | "p50"
-  | "p95"
-  | "p99";
+import type { MetricAggregation } from "../aggregation";
+export type { MetricAggregation } from "../aggregation";
 
 export type MetricTimeRange =
   | "15m"

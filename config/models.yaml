@@ -1,6 +1,10 @@
 schema_version: "1"
 
 models:
+  enabled: true
+  fail_on_load_error: true
+  allow_unvalidated_models: false
+
   registry:
     root: "models"
 
@@ -25,6 +29,24 @@ models:
 
   anomaly:
     enabled: true
+
+  incident_root_cause:
+    enabled: true
+
+  decision_policy_risk:
+    enabled: true
+
+  remediation_recommendation:
+    enabled: true
+
+  capacity_forecasting:
+    enabled: true
+
+  security:
+    validate_model_source: true
+    require_local_models: true
+    allow_remote_model_download: false
+    allow_arbitrary_model_loading: false
 
   promotion:
     require_validation: true

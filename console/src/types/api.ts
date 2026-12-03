@@ -5,6 +5,64 @@ export interface APIResponseMetadata {
   duration_ms?: number | null;
 }
 
+interface ObservabilityRecord {
+  id: string;
+  timestamp: string;
+  environment: string;
+  resource?: string;
+}
+
+type ObservabilityAttributes = Record<string, string | number | boolean | null>;
+
+export interface ObservabilityLogRecord extends ObservabilityRecord {
+  kind: "log";
+  message: string;
+  level: "trace" | "debug" | "info" | "warning" | "error" | "critical" | "unknown";
+  source: string;
+  service?: string;
+  namespace?: string;
+  traceId?: string;
+  metadata: ObservabilityAttributes;
+}
+
+export interface ObservabilityEventRecord extends ObservabilityRecord {
+  kind: "event";
+  title: string;
+  description?: string;
+  type: "collector" | "security" | "system" | "other";
+  severity: "info" | "warning" | "critical" | "unknown";
+  source: string;
+  namespace?: string;
+  reason?: string;
+  metadata: ObservabilityAttributes;
+}
+
+export interface ObservabilityTraceRecord extends ObservabilityRecord {
+  kind: "trace";
+  rootService: string;
+  operation: string;
+  durationMs: number;
+  status: "ok" | "error" | "unset" | "unknown";
+  spanCount: number;
+  errorCount: number;
+  spans: {
+    id: string;
+    parentId?: string;
+    service: string;
+    operation: string;
+    durationMs: number;
+    status: "ok" | "error" | "unset" | "unknown";
+    startedAt: string;
+  }[];
+  attributes: ObservabilityAttributes;
+}
+
+export interface ObservabilityFeedResponse {
+  items: (ObservabilityLogRecord | ObservabilityEventRecord | ObservabilityTraceRecord)[];
+  pagination: PaginationMetadata;
+  metadata: APIResponseMetadata;
+}
+
 export interface HealthComponent {
   component: string;
   status: string;

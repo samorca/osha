@@ -4,10 +4,7 @@ import {
   Waypoints,
 } from "lucide-react";
 
-import {
-  useMemo,
-  useState,
-} from "react";
+import { useState } from "react";
 
 import {
   useQuery,
@@ -38,36 +35,11 @@ import StatusBadge from "@/components/ui/StatusBadge";
 
 import InfrastructureTopology from "@/features/infrastructure/topology/components/InfrastructureTopology";
 
-import type {
-  TopologyEdge,
-  TopologyNode,
-} from "@/components/charts/TopologyGraph";
-
 import {
   getKubernetesTopology,
 } from "@/services/api/endpoints";
 
 import "./TopologyPage.css";
-
-const RESOURCE_TYPE_ORDER: Record<string, number> = {
-  cluster: 0,
-  namespace: 1,
-  node: 2,
-  deployment: 3,
-  service: 4,
-  ingress: 5,
-  pod: 6,
-};
-
-const RESOURCE_LANE: Record<string, number> = {
-  cluster: 0,
-  namespace: 1,
-  node: 1,
-  deployment: 2,
-  service: 2,
-  ingress: 2,
-  pod: 3,
-};
 
 
 /* =========================================================
@@ -90,75 +62,9 @@ export function TopologyPage() {
     queryFn: () =>
       getKubernetesTopology(namespace === "all" ? undefined : namespace),
     refetchInterval: 30_000,
+    refetchIntervalInBackground: true,
     retry: 1,
   });
-
-  const nodes = useMemo<TopologyNode[]>(() => {
-    const resources = [
-      ...(topologyQuery.data?.nodes ?? []),
-    ].sort((left, right) =>
-      (RESOURCE_TYPE_ORDER[left.resource_type] ?? 99)
-        - (RESOURCE_TYPE_ORDER[right.resource_type] ?? 99)
-      || (left.namespace ?? "").localeCompare(right.namespace ?? "")
-      || left.label.localeCompare(right.label),
-    );
-    const columnCount = Math.max(
-      1,
-      Math.round(Math.sqrt(resources.length * 0.72)),
-    );
-    const lanes = Array.from(
-      { length: 5 },
-      () => [] as typeof resources,
-    );
-
-    for (const resource of resources) {
-      lanes[RESOURCE_LANE[resource.resource_type] ?? 4].push(resource);
-    }
-
-    let rowOffset = 0;
-
-    return lanes.flatMap((lane) => {
-      const laneStart = rowOffset;
-      rowOffset += Math.ceil(lane.length / columnCount);
-
-      if (lane.length > 0) {
-        rowOffset += 0.35;
-      }
-
-      return lane.map((node, index) => ({
-        id: node.id,
-        type: "oshaTopologyNode",
-        position: {
-          x: (index % columnCount) * 230,
-          y: (laneStart + Math.floor(index / columnCount)) * 86,
-        },
-        data: {
-          label: node.label,
-          subtitle: node.namespace
-            ? `${node.subtitle ?? node.resource_type} · ${node.namespace}`
-            : node.subtitle ?? undefined,
-          resourceType: node.resource_type,
-          status: node.status,
-          metadata: node.metadata ?? undefined,
-        },
-      }));
-    });
-  }, [topologyQuery.data]);
-
-  const edges = useMemo<TopologyEdge[]>(
-    () =>
-      (topologyQuery.data?.edges ?? []).map((edge) => ({
-        id: edge.id,
-        source: edge.source,
-        target: edge.target,
-        label: edge.label,
-        data: {
-          label: edge.label,
-          active: false,
-        },
-      })),
-    [topologyQuery.data],
-  );
 
   const refresh = topologyQuery.refetch;
   const clusterStatus = topologyQuery.isError
@@ -181,15 +87,19 @@ export function TopologyPage() {
         <PageHeader
           eyebrow="Infrastructure"
           title="Topology"
-          description="Live, cluster-wide Kubernetes resources and relationships discovered from the control plane."
+          metadata={
+            topologyQuery.data
+              ? `${topologyQuery.data.cluster_name} · ${topologyQuery.data.summary.namespaces} namespaces · ${topologyQuery.data.summary.pods} pods · Updated ${new Date(topologyQuery.data.metadata.generated_at).toLocaleTimeString()}`
+              : "Explore discovered Kubernetes resources in an expandable hierarchy."
+          }
           status={
             <StatusBadge
               status={clusterStatus}
               label={
                 topologyQuery.isError
-                  ? "Kubernetes API unavailable"
+                  ? topologyQuery.data ? "Refresh failed / cached inventory" : "Kubernetes API unavailable"
                   : topologyQuery.data
-                    ? "Live cluster data"
+                    ? "Live inventory / 30s"
                     : "Connecting to cluster"
               }
               size="sm"
@@ -309,8 +219,8 @@ export function TopologyPage() {
 
       {topologyQuery.isError && (
         <Alert
-          variant="critical"
-          title="Kubernetes inventory unavailable"
+          variant={topologyQuery.data ? "warning" : "critical"}
+          title={topologyQuery.data ? "Showing previously fetched inventory" : "Kubernetes inventory unavailable"}
         >
           {topologyQuery.error instanceof Error
             ? topologyQuery.error.message
@@ -334,7 +244,7 @@ export function TopologyPage() {
           =================================================== */}
 
       <ContentSection
-        title="Infrastructure Map"
+        title="Resource hierarchy"
         description={
           topologyQuery.data
             ? `${topologyQuery.data.cluster_name} · ${topologyQuery.data.summary.namespaces} namespaces · ${topologyQuery.data.summary.nodes} nodes · ${topologyQuery.data.summary.pods} pods`
@@ -357,11 +267,11 @@ export function TopologyPage() {
         </div>
 
         <InfrastructureTopology
-          nodes={nodes}
-          edges={edges}
+          nodes={topologyQuery.data?.nodes}
+          edges={topologyQuery.data?.edges}
           initialTypeFilter={initialTypeFilter}
           loading={topologyQuery.isLoading}
-          height="clamp(25rem, calc(100vh - 12rem), 60rem)"
+          height="clamp(34rem, calc(100dvh - 13rem), 68rem)"
           showToolbar
           showSummary
         />

@@ -9,6 +9,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
+    "test:overview": "npm run test:dashboards",
+    "test:dashboards": "node --test tests/dashboardMetrics.test.cjs",
     "clean": "rm -rf dist node_modules/.vite"
   },
   "dependencies": {

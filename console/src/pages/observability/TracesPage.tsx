@@ -10,6 +10,9 @@ import {
 import {
   useState,
 } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { getObservabilityFeed } from "@/services/api/endpoints";
+import { filterScope, formatFeedTime, p95Duration, scopeOptions, uniqueCount } from "@/features/observability/feed";
 
 import {
   ContentArea,
@@ -47,33 +50,6 @@ import "./TracesPage.css";
    OSHA Console
    Traces Workspace
    ========================================================= */
-
-const TRACES: ObservabilityTrace[] = [];
-
-
-const SERVICE_OPTIONS = [
-  {
-    value: "all",
-    label: "All services",
-  },
-];
-
-
-const RESOURCE_OPTIONS = [
-  {
-    value: "all",
-    label: "All resources",
-  },
-];
-
-
-const ENVIRONMENT_OPTIONS = [
-  {
-    value: "all",
-    label: "All environments",
-  },
-];
-
 
 /* =========================================================
    Helpers
@@ -149,6 +125,13 @@ function statusForSpan(
    ========================================================= */
 
 export function TracesPage() {
+  const feedQuery = useQuery({
+    queryKey: ["observability", "traces"],
+    queryFn: () => getObservabilityFeed("traces"),
+    refetchInterval: 15_000,
+    refetchIntervalInBackground: true,
+  });
+  const allTraces = (feedQuery.data?.items ?? []).filter((item) => item.kind === "trace");
   const [
     serviceFilter,
     setServiceFilter,
@@ -171,6 +154,8 @@ export function TracesPage() {
     null,
   );
 
+  const traces = filterScope(allTraces, serviceFilter, resourceFilter, environmentFilter);
+  const p95 = p95Duration(traces.map((trace) => trace.durationMs));
 
   return (
     <ContentArea
@@ -185,17 +170,17 @@ export function TracesPage() {
       <PageHeader
         eyebrow="Observability"
         title="Traces"
-        description="Inspect distributed request paths, service dependencies, span latency, errors, and end-to-end execution."
+        metadata="Actual OSHA API server request spans, measured latency, and errors. These are local execution traces, not cross-service distributed traces."
         status={
           <div className="traces-page__header-status">
             <StatusBadge
-              status="unknown"
-              label="Awaiting data"
+              status={feedQuery.isError ? "warning" : feedQuery.data ? "healthy" : "unknown"}
+              label={feedQuery.isError ? "Refresh failed" : feedQuery.isFetching ? "Refreshing" : "Polling / 15s"}
               size="sm"
             />
 
             <span>
-              Last trace --
+              Last trace {formatFeedTime(traces[0]?.timestamp)}
             </span>
           </div>
         }
@@ -203,7 +188,8 @@ export function TracesPage() {
           <Button
             variant="secondary"
             size="sm"
-            disabled
+            disabled={feedQuery.isFetching}
+            onClick={() => void feedQuery.refetch()}
             leftIcon={
               <RefreshCw
                 size={15}
@@ -223,6 +209,16 @@ export function TracesPage() {
 
       <ObservabilityNavigation />
 
+      {feedQuery.isError && (
+        <p role="alert">
+          Could not refresh traces. {feedQuery.data ? "Showing previously fetched records. " : ""}
+          {feedQuery.error.message}
+        </p>
+      )}
+      <p role="status">
+        Last 24 hours; refreshes every 15 seconds. Scope and search apply to the loaded window.
+        {feedQuery.data?.pagination.has_more ? " Showing the newest 500 records." : ` ${allTraces.length} records loaded.`}
+      </p>
 
       {/* ===================================================
           Scope
@@ -237,7 +233,7 @@ export function TracesPage() {
               event.target.value,
             )
           }
-          options={SERVICE_OPTIONS}
+          options={scopeOptions(allTraces.map((trace) => trace.rootService), "All services")}
           selectSize="sm"
         />
 
@@ -249,7 +245,7 @@ export function TracesPage() {
               event.target.value,
             )
           }
-          options={RESOURCE_OPTIONS}
+          options={scopeOptions(allTraces.map((trace) => trace.resource), "All resources")}
           selectSize="sm"
         />
 
@@ -264,7 +260,7 @@ export function TracesPage() {
             )
           }
           options={
-            ENVIRONMENT_OPTIONS
+            scopeOptions(allTraces.map((trace) => trace.environment), "All environments")
           }
           selectSize="sm"
         />
@@ -281,9 +277,7 @@ export function TracesPage() {
           </span>
 
           <strong>
-            {TRACES.length === 0
-              ? "--"
-              : TRACES.length}
+            {traces.length}
           </strong>
         </div>
       </div>
@@ -295,10 +289,11 @@ export function TracesPage() {
 
       <ContentSection
         title="Trace Explorer"
-        description="Search and inspect distributed request execution."
+        description="Search and inspect measured OSHA API server executions."
       >
         <TraceExplorer
-          traces={TRACES}
+          traces={traces}
+          loading={feedQuery.isPending}
           onTraceSelect={
             setSelectedTrace
           }
@@ -316,7 +311,7 @@ export function TracesPage() {
           <Card className="content-span-7">
             <CardHeader
               title="Trace Coverage"
-              description="Distributed tracing visibility across services and resources."
+              description="Coverage and latency of the scoped, loaded request traces only."
               icon={
                 <Activity
                   size={16}
@@ -333,7 +328,7 @@ export function TracesPage() {
                   </span>
 
                   <strong>
-                    --
+                    {traces.length}
                   </strong>
                 </div>
 
@@ -343,7 +338,7 @@ export function TracesPage() {
                   </span>
 
                   <strong>
-                    --
+                    {traces.reduce((sum, trace) => sum + trace.spanCount, 0)}
                   </strong>
                 </div>
 
@@ -353,7 +348,7 @@ export function TracesPage() {
                   </span>
 
                   <strong>
-                    --
+                    {uniqueCount(traces.map((trace) => trace.rootService))}
                   </strong>
                 </div>
 
@@ -363,7 +358,7 @@ export function TracesPage() {
                   </span>
 
                   <strong>
-                    --
+                    {traces.reduce((sum, trace) => sum + trace.errorCount, 0)}
                   </strong>
                 </div>
 
@@ -373,7 +368,7 @@ export function TracesPage() {
                   </span>
 
                   <strong>
-                    --
+                    {p95 === undefined ? "--" : displayDuration(p95)}
                   </strong>
                 </div>
 
@@ -383,7 +378,7 @@ export function TracesPage() {
                   </span>
 
                   <strong>
-                    --
+                    {formatFeedTime(traces[0]?.timestamp)}
                   </strong>
                 </div>
               </div>

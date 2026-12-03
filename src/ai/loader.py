@@ -802,6 +802,9 @@ class AIModelLoader:
         entries: List[AIModelRegistryEntry] = []
 
         for descriptor in result.descriptors:
+            if not self.config.family_allowed(descriptor.identity.family):
+                continue
+
             entries.append(
                 self.registry.register(
                     descriptor,
@@ -862,6 +865,9 @@ class AIModelLoader:
         }
 
         for descriptor in result.descriptors:
+            if not self.config.family_allowed(descriptor.identity.family):
+                continue
+
             model_id = descriptor.identity.model_id
 
             if model_id in existing_ids:

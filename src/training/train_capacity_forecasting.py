@@ -11,7 +11,7 @@ from uuid import uuid4
 
 import numpy as np
 
-from sklearn.linear_model import Ridge
+from sklearn.linear_model import QuantileRegressor, Ridge
 
 from src.data.checksums import sha256_file
 from src.forecasting.trained import (
@@ -33,6 +33,7 @@ from src.training.schema import (
 INTERVAL_SECONDS = 300
 LOOKBACK_CANDIDATES = (3, 6, 12, 24)
 RIDGE_ALPHA_CANDIDATES = (0.01, 0.1, 1.0, 10.0, 100.0)
+QUANTILE_ALPHA_CANDIDATES = (0.001, 0.01, 0.1)
 BLEND_CANDIDATES = tuple(index / 20 for index in range(21))
 METRIC_FIELDS: dict[str, dict[str, tuple[str, float]]] = {
     "alibaba": {
@@ -167,11 +168,19 @@ def _windows(
     )
 
 
+def _linear_estimator(kind: str, alpha: float) -> Ridge | QuantileRegressor:
+    if kind == "ridge":
+        return Ridge(alpha=alpha)
+    if kind == "quantile":
+        return QuantileRegressor(quantile=0.5, alpha=alpha, solver="highs-ds")
+    raise ValueError(f"Unknown capacity estimator: {kind}.")
+
+
 def _fit_metric(
     metric: str,
     source_series: Mapping[str, Sequence[tuple[int, float]]],
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    candidates: list[tuple[float, int, float, float]] = []
+    candidates: list[tuple[float, int, str, float, float]] = []
     for lookback in LOOKBACK_CANDIDATES:
         train_x: list[list[float]] = []
         train_y: list[float] = []
@@ -198,27 +207,34 @@ def _fit_metric(
         validation_matrix = np.asarray(validation_x, dtype=np.float64)
         validation_targets = np.asarray(validation_y, dtype=np.float64)
 
-        for alpha in RIDGE_ALPHA_CANDIDATES:
-            model = Ridge(alpha=alpha).fit(feature_matrix, target_vector)
+        estimators = [
+            *(("ridge", alpha) for alpha in RIDGE_ALPHA_CANDIDATES),
+            *(("quantile", alpha) for alpha in QUANTILE_ALPHA_CANDIDATES),
+        ]
+        for kind, alpha in estimators:
+            model = _linear_estimator(kind, alpha).fit(feature_matrix, target_vector)
             raw_predictions = model.predict(validation_matrix)
             persistence_predictions = validation_matrix[:, 0]
             for blend in BLEND_CANDIDATES:
-                predictions = (
+                predictions = np.clip(
                     blend * raw_predictions
-                    + (1.0 - blend) * persistence_predictions
+                    + (1.0 - blend) * persistence_predictions,
+                    0.0,
+                    100.0,
                 )
                 mae = float(np.mean(np.abs(predictions - validation_targets)))
-                candidates.append((mae, lookback, alpha, blend))
+                candidates.append((mae, lookback, kind, alpha, blend))
 
     if not candidates:
         raise ValueError(f"Not enough contiguous data to train {metric} model.")
-    validation_mae, lookback, alpha, blend = min(
+    validation_mae, lookback, kind, alpha, blend = min(
         candidates,
         key=lambda candidate: (
             candidate[0],
             candidate[1],
-            candidate[2],
+            0 if candidate[2] == "ridge" else 1,
             candidate[3],
+            candidate[4],
         ),
     )
 
@@ -253,15 +269,17 @@ def _fit_metric(
     if not test_x:
         raise ValueError(f"Not enough temporal holdout data to evaluate {metric}.")
 
-    validation_model = Ridge(alpha=alpha).fit(
+    validation_model = _linear_estimator(kind, alpha).fit(
         np.asarray(train_x, dtype=np.float64),
         np.asarray(train_y, dtype=np.float64),
     )
     validation_targets = np.asarray(validation_y, dtype=np.float64)
     validation_matrix = np.asarray(validation_x, dtype=np.float64)
-    validation_predictions = (
+    validation_predictions = np.clip(
         blend * validation_model.predict(validation_matrix)
-        + (1.0 - blend) * validation_matrix[:, 0]
+        + (1.0 - blend) * validation_matrix[:, 0],
+        0.0,
+        100.0,
     )
     residuals = validation_targets - validation_predictions
     residual_std = float(np.std(residuals, ddof=1))
@@ -277,15 +295,17 @@ def _fit_metric(
 
     final_x = train_x + validation_x
     final_y = train_y + validation_y
-    final_model = Ridge(alpha=alpha).fit(
+    final_model = _linear_estimator(kind, alpha).fit(
         np.asarray(final_x, dtype=np.float64),
         np.asarray(final_y, dtype=np.float64),
     )
     test_matrix = np.asarray(test_x, dtype=np.float64)
     test_targets = np.asarray(test_y, dtype=np.float64)
-    test_predictions = (
+    test_predictions = np.clip(
         blend * final_model.predict(test_matrix)
-        + (1.0 - blend) * test_matrix[:, 0]
+        + (1.0 - blend) * test_matrix[:, 0],
+        0.0,
+        100.0,
     )
     baseline_predictions = test_matrix[:, 0]
     test_mae = float(np.mean(np.abs(test_predictions - test_targets)))
@@ -303,7 +323,9 @@ def _fit_metric(
         "validation_r_squared": validation_r_squared,
         "validation_mae": validation_mae,
         "lookback_points": lookback,
-        "ridge_alpha": alpha,
+        "estimator": kind,
+        "regularization_alpha": alpha,
+        **({"ridge_alpha": alpha} if kind == "ridge" else {}),
         "autoregressive_blend": blend,
         "training_samples": len(final_y),
     }
@@ -314,7 +336,9 @@ def _fit_metric(
         "test_samples": len(test_y),
         "validation_mae": validation_mae,
         "lookback_points": lookback,
-        "ridge_alpha": alpha,
+        "estimator": kind,
+        "regularization_alpha": alpha,
+        **({"ridge_alpha": alpha} if kind == "ridge" else {}),
         "autoregressive_blend": blend,
         "source_counts": source_counts,
     }

@@ -35,7 +35,8 @@ COPY src/ /app/src/
 COPY scripts/ /app/scripts/
 COPY config/ /app/config/
 COPY artifacts/ /app/artifacts/
-COPY models/ /opt/osha/model-seed/
+ARG MODEL_SEED_DIRECTORY=models
+COPY ${MODEL_SEED_DIRECTORY}/ /opt/osha/model-seed/
 COPY --from=console-build /build/console/dist/ /app/console/
 
 RUN mkdir -p \

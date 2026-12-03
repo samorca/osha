@@ -37,7 +37,7 @@ services:
       - osha-models:/app/models
 
   api:
-    image: osha:latest
+    image: ${OSHA_API_IMAGE:-osha:latest}
     env_file:
       - .env
     build:
@@ -100,6 +100,11 @@ services:
       OSHA_MODELS_DIR: "/app/models"
       OSHA_AI_MODELS_DIRECTORY: "/app/models"
       OSHA_MODEL_FAMILIES_ENABLED: "true"
+      OSHA_AI_LAZY_LOADING: "false"
+      OSHA_AI_MAXIMUM_LOADED_MODELS: "16"
+      OSHA_AI_UNLOAD_UNUSED_MODELS: "false"
+      OSHA_AI_ALLOW_FALLBACK_MODEL: "true"
+      OSHA_AI_FALLBACK_ANOMALY_MODEL: "infrastructure-anomaly-model"
       OSHA_EVENT_MODEL_ENABLED: "true"
       OSHA_ANOMALY_MODEL_ENABLED: "true"
       OSHA_INCIDENT_ROOT_CAUSE_MODEL_ENABLED: "true"
@@ -136,7 +141,7 @@ services:
       - osha-data:/app/data
 
   console:
-    image: osha:latest
+    image: ${OSHA_CONSOLE_IMAGE:-osha:latest}
     build:
       context: .
       dockerfile: Dockerfile
@@ -259,7 +264,7 @@ services:
       - osha-data:/app/data
 
   worker:
-    image: osha:latest
+    image: ${OSHA_WORKER_IMAGE:-osha:latest}
     env_file:
       - .env
     build:
@@ -338,6 +343,8 @@ services:
       OSHA_METRICS_ENABLED: "true"
       OSHA_LOGGING_ENABLED: "true"
       OSHA_WORKER_TYPE: "telemetry"
+      OSHA_LIVE_DETECTION_MODEL: ${OSHA_LIVE_DETECTION_MODEL:-}
+      OSHA_KUBERNETES_COLLECTOR_URL: ${OSHA_KUBERNETES_COLLECTOR_URL:-}
     healthcheck:
       test:
         - CMD-SHELL

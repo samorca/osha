@@ -149,8 +149,10 @@ spec:
       {{- end }}
 
 
+      {{- if not .Values.api.modelExistingClaim }}
       initContainers:
         {{- include "osha.modelSeedInitContainer" . | nindent 8 }}
+      {{- end }}
 
 
       # -------------------------------------------------------------
@@ -344,6 +346,12 @@ spec:
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
 
+          lifecycle:
+            preStop:
+              exec:
+                # Allow Service endpoint removal to propagate before shutdown.
+                command: ["python", "-c", "import time; time.sleep(10)"]
+
 
           # ---------------------------------------------------------
           # Writable paths
@@ -360,7 +368,13 @@ spec:
             - name: runtime-tmp
               mountPath: /app/.runtime
 
+            {{- if .Values.api.modelExistingClaim }}
+            - name: api-models
+              mountPath: {{ .Values.paths.models }}
+              readOnly: true
+            {{- else }}
             {{- include "osha.modelVolumeMount" . | nindent 12 }}
+            {{- end }}
 
             {{- if .Values.persistence.enabled }}
             - name: osha-data
@@ -395,7 +409,15 @@ spec:
         - name: runtime-tmp
           emptyDir: {}
 
+        {{- if or (not .Values.api.modelExistingClaim) .Values.persistence.enabled }}
         {{- include "osha.modelVolume" . | nindent 8 }}
+        {{- end }}
+
+        {{- if .Values.api.modelExistingClaim }}
+        - name: api-models
+          persistentVolumeClaim:
+            claimName: {{ .Values.api.modelExistingClaim | quote }}
+        {{- end }}
 
         {{- if not .Values.persistence.enabled }}
         - name: framework-data
