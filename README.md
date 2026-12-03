@@ -8,9 +8,108 @@ The long-term goal of OSHA is to build an intelligent orchestration system capab
 
 OSHA is being developed as an independent platform rather than as a wrapper around an external AI agent. Its models, telemetry pipelines, correlation engine, policy controls, and orchestration components are intended to remain part of the OSHA architecture.
 
-> **Project Status:** Active research and development.
->
-> Many capabilities described in this README represent the target architecture and development direction. They should not be interpreted as production-ready features unless explicitly marked as implemented.
+> **Project Status:** Active development. OSHA's local operations console, telemetry API and worker, persisted Linux metrics, Kubernetes inventory/topology, incident feeds, and API/worker observability feeds are implemented and running in the deployment shown below. Available data depends on collector permissions and configured integrations. Model readiness is not proof of model accuracy, detected incidents may be unconfirmed candidates, and automated remediation remains disabled.
+
+## Project overview
+
+OSHA brings infrastructure collection, operational dashboards, model-assisted
+analysis, and operator-controlled response into one platform. Its working path
+is:
+
+```text
+Linux / Kubernetes collectors
+             |
+             v
+  telemetry API + PostgreSQL  -----> local JSONL collection archive
+             |
+             v
+ normalization -> correlation -> intelligence -> incident candidates
+             |
+             v
+ overview / infrastructure / incidents / observability dashboards
+             |
+             v
+       human-reviewed, guarded response
+```
+
+The Compose worker collects Linux telemetry and processes newly collected
+records. A separate read-only Kubernetes collector supplies live cluster
+inventory to the Console when deployed in a cluster. The Console also exposes
+real API access logs and measured local request traces, plus collected events
+and framework-stage observations. Missing sources are shown as partial or
+unavailable; OSHA does not fill gaps with synthetic readings.
+
+The project is operational software under active development, not a claim of
+fully autonomous or production-ready self-healing. Model-generated findings
+remain candidates until independently confirmed. Loaded model versions show
+readiness only, not accuracy. Remediation stays dry-run/approval-gated, and
+live infrastructure actions are disabled by default.
+
+## Operations console
+
+Start the local Console and its API/worker dependencies with Docker Compose:
+
+```bash
+docker compose up --build -d api console worker
+docker compose ps
+docker compose logs -f worker
+```
+
+Open [http://localhost:5723](http://localhost:5723). The current local sign-in
+screen is a **preview-only UI**, not authentication. Keep the Console and API
+on a trusted local network and put a real authentication gateway in front of
+them before any shared or production exposure. Do not expose the Kubernetes
+collector publicly.
+
+### Dashboards
+
+| Workspace | Route | What operators can inspect |
+| --- | --- | --- |
+| Operations overview | [`/app`](http://localhost:5723/app) | Recent persisted CPU, memory, storage, and network samples; resource gauges; model-family coverage; incidents and response-plan state. |
+| Infrastructure | [`/infrastructure`](http://localhost:5723/infrastructure) | Kubernetes inventory and health, Linux reporting hosts, and configured infrastructure domains. Missing cloud, storage, or database integrations are labeled unavailable. |
+| Topology | [`/infrastructure/topology`](http://localhost:5723/infrastructure/topology) | Expandable live cluster, namespace, workload, and pod hierarchy with search, health filters, and resource relationships. Links represent inventory relationships, not measured network traffic. |
+| Incidents | [`/incidents`](http://localhost:5723/incidents) | Incident queue, severity, arrival-time charts, and loaded-model readiness. Arrival charts are not historical active-incident counts; findings may be unconfirmed. |
+| Metrics | [`/observability/metrics`](http://localhost:5723/observability/metrics) | Persisted collector samples with metric, resource, source, aggregation, and time-range controls. Only series with available samples can be plotted. |
+| Logs | [`/observability/logs`](http://localhost:5723/observability/logs) | Actual OSHA API access logs and collector log records when available, with time, source, resource, and environment filters. |
+| Events | [`/observability/events`](http://localhost:5723/observability/events) | Collected events, collector issues, security observations, and completed framework stages. |
+| Traces | [`/observability/traces`](http://localhost:5723/observability/traces) | Measured local OSHA API request spans, including route, status, and latency; these are not distributed cross-service traces. |
+
+These screenshots were captured from the running local Console after each
+workspace had rendered its available live data. Counts and readings are a
+point-in-time snapshot and will change with the collectors and incident feed.
+
+### Dashboard screenshots
+
+**Operations overview**
+
+![OSHA operations overview with live infrastructure readings and telemetry trends](docs/images/osha-overview.png)
+
+**Infrastructure inventory and health**
+
+![Infrastructure dashboard showing Kubernetes inventory, health, and available domains](docs/images/osha-infrastructure.png)
+
+**Expandable Kubernetes topology**
+
+![Live expandable cluster and namespace topology](docs/images/osha-topology.png)
+
+**Incident queue and live arrival charts**
+
+![Incidents dashboard with live arrival chart and model-readiness panel](docs/images/osha-incidents.png)
+
+Incident detections can be unconfirmed model candidates; the screenshot's
+incident count is not a count of independently verified outages.
+
+**Live logs**
+
+![OSHA access-log stream with real API requests](docs/images/osha-logs.png)
+
+**Events**
+
+![Collected events and framework-stage observations](docs/images/osha-events.png)
+
+**Request traces**
+
+![Measured OSHA API request traces](docs/images/osha-traces.png)
 
 ---
 
