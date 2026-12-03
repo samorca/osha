@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "../../../../components/landing/Link";
 
 import type {
   ReactNode,
@@ -34,7 +34,7 @@ type Severity =
   | "Low";
 
 
-const assetFindings = [
+export const assetFindings = [
   {
     id: "FIND-1042",
     title: "Production database exposed publicly",
@@ -98,7 +98,7 @@ const vulnerabilities = [
 ] as const;
 
 
-const relationships = [
+export const relationships = [
   {
     id: "ASSET-1031",
     name: "payments-api",
@@ -218,7 +218,7 @@ export default function AssetDetailPage() {
         aria-label="Breadcrumb"
         className="asset-detail-breadcrumb"
       >
-        <Link href="/app/assets">
+        <Link href="/preview/assets">
           Assets
         </Link>
 
@@ -694,7 +694,7 @@ function OverviewTab({
           >
             <Link
               className="asset-panel-link"
-              href="/app/findings"
+              href="/preview/findings"
             >
               View all
             </Link>
@@ -735,8 +735,7 @@ function OverviewTab({
               <select
                 onChange={(event) => {
                   setStatus(
-                    event.target.value
-                    as AssetStatus
+                    event.target.value as AssetStatus
                   );
                 }}
                 value={status}
@@ -890,7 +889,7 @@ function OverviewTab({
 
 
             <Link
-              href="/app/integrations"
+              href="/preview/integrations"
             >
               Open integration
 
@@ -950,7 +949,7 @@ function FindingsTab() {
       >
         <Link
           className="asset-panel-link"
-          href="/app/findings"
+          href="/preview/findings"
         >
           Open findings workspace
         </Link>
@@ -981,7 +980,7 @@ function VulnerabilitiesTab() {
       >
         <Link
           className="asset-panel-link"
-          href="/app/vulnerabilities"
+          href="/preview/vulnerabilities"
         >
           View vulnerability workspace
         </Link>
@@ -993,7 +992,7 @@ function VulnerabilitiesTab() {
           (item) => (
             <Link
               className="asset-vulnerability-row"
-              href={`/app/vulnerabilities/${item.id}`}
+              href={`/preview/vulnerabilities/${item.id}`}
               key={item.id}
             >
               <SeverityBadge
@@ -1051,7 +1050,7 @@ function RelationshipsTab() {
             (relationship) => (
               <Link
                 className="asset-relationship-row"
-                href={`/app/assets/${relationship.id}`}
+                href={`/preview/assets/${relationship.id}`}
                 key={relationship.id}
               >
                 <span
@@ -1495,7 +1494,7 @@ function FindingRow({
   return (
     <Link
       className="asset-finding-row"
-      href={`/app/findings/${id}`}
+      href={`/preview/findings/${id}`}
     >
       <SeverityBadge
         severity={severity}

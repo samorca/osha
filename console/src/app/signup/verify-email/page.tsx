@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "../../../../components/landing/Link";
 
 import {
   useEffect,
@@ -14,12 +14,6 @@ const RESEND_COOLDOWN_SECONDS = 60;
 
 
 export default function VerifyEmailPage() {
-  const [
-    email,
-    setEmail,
-  ] = useState(
-    "alice@company.com"
-  );
 
   const [
     cooldown,
@@ -217,8 +211,8 @@ export default function VerifyEmailPage() {
             •
           </span>
 
-          <Link href="/privacy">
-            Privacy
+          <Link href="/docs">
+            Documentation
           </Link>
 
           <span aria-hidden="true">
@@ -268,7 +262,7 @@ export default function VerifyEmailPage() {
 
           <header className="verify-heading">
             <span>
-              Check your inbox
+              Development preview
             </span>
 
             <h2 id="verify-title">
@@ -276,11 +270,11 @@ export default function VerifyEmailPage() {
             </h2>
 
             <p>
-              We&apos;ll send a verification link to:
+              No email was sent. Example recipient:
             </p>
 
             <strong>
-              {email}
+              analyst@example.com
             </strong>
           </header>
 

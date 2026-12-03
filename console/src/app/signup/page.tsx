@@ -9,6 +9,7 @@ import {
 } from "react";
 
 import Link from "../../../components/landing/Link";
+import { useNavigate } from "react-router-dom";
 
 import "./signup.css";
 
@@ -20,6 +21,7 @@ type PasswordRequirement = {
 
 
 export default function SignupPage() {
+  const navigate = useNavigate();
   const [
     displayName,
     setDisplayName,
@@ -161,9 +163,7 @@ export default function SignupPage() {
       );
 
 
-      setMessage(
-        "Account registration is not connected yet."
-      );
+      navigate("/signup/verify-email");
 
     } finally {
       setSubmitting(false);
@@ -254,7 +254,9 @@ export default function SignupPage() {
             </h2>
 
             <p>
-              Set up your OSHA identity to continue.
+              Development preview only. Use sample values, not real credentials.
+              No account will be created.{" "}
+              <Link href="/signup/verify-email">Tour onboarding without filling out the form</Link>.
             </p>
           </header>
 
@@ -494,15 +496,7 @@ export default function SignupPage() {
               />
 
               <span>
-                I agree to the{" "}
-                <Link href="/#security">
-                  Terms
-                </Link>{" "}
-                and acknowledge the{" "}
-                <Link href="/#security">
-                  Privacy Policy
-                </Link>
-                .
+                I understand this is a demonstration, not an account registration.
               </span>
             </label>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "../../../components/landing/Link";
 
 import {
   useMemo,
@@ -47,7 +47,7 @@ type SeverityFilter =
   | Severity;
 
 
-const vulnerabilities: Vulnerability[] = [
+export const vulnerabilities: Vulnerability[] = [
   {
     id: "CVE-2025-4428",
     title: "Database extension privilege escalation",
@@ -557,9 +557,9 @@ export default function VulnerabilitiesPage() {
 
           <Link
             className="vulnerabilities-primary-action"
-            href="/app/scans"
+            href="/docs#scanning"
           >
-            Start scan
+            Explore scanning
 
             <span aria-hidden="true">
               +
@@ -1159,7 +1159,7 @@ export default function VulnerabilitiesPage() {
                       <td>
                         <Link
                           className="vulnerability-title"
-                          href={`/app/vulnerabilities/${vulnerability.id}`}
+                          href={`/preview/vulnerabilities/${vulnerability.id}`}
                         >
                           <strong>
                             {vulnerability.id}
@@ -1262,7 +1262,7 @@ export default function VulnerabilitiesPage() {
                         <Link
                           aria-label={`Open ${vulnerability.id}`}
                           className="vulnerability-row-action"
-                          href={`/app/vulnerabilities/${vulnerability.id}`}
+                          href={`/preview/vulnerabilities/${vulnerability.id}`}
                         >
                           →
                         </Link>

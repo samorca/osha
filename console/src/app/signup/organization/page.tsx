@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "../../../../components/landing/Link";
 
 import type {
   FormEvent,
@@ -192,14 +192,7 @@ export default function OrganizationPage() {
 
 
     try {
-      await new Prom*se(
-        (resolve) => {
-       *  window.setTimeout(
-            r*solve,
-            350
-          )*
-        }
-      );
+      await new Promise((resolve) => window.setTimeout(resolve, 350));
 
 
       setMessage(
@@ -281,139 +274,47 @@ export default function OrganizationPage() {
 
 
     try {
-      await new Prom*se(
-        (resolve) => {
-       *  window.setTimeout(
-            r*solve,
-            350
-          )*
-        }
-      );
-
-
-      setMes*age(
-        "Organization invitat*ons are not connected yet."
-      *;
+      await new Promise((resolve) => window.setTimeout(resolve, 350));
+      setMessage("Organization invitations are not connected yet.");
 
     } finally {
-      setSubmit*ing(
-        false
-      );
+      setSubmitting(false);
     }
-* }
+  }
 
 
   return (
-    <main classNam*="organization-page">
-      <secti*n className="organization-brand-pa*el">
-        <Link
-          aria-*abel="Return to OSHA homepage"
-   *      className="organization-bran*"
-          href="/"
-        >
-   *      <span
-            aria-hidde*="true"
-            className="org*nization-brand-mark"
-          >
- *          O
+    <main className="organization-page">
+      <section className="organization-brand-panel">
+        <Link aria-label="Return to OSHA homepage" className="organization-brand" href="/">
+          <span aria-hidden="true" className="organization-brand-mark">O</span>
+          <span className="organization-brand-copy">
+            <strong>OSHA</strong>
+            <small>Security Platform</small>
           </span>
-
-   *      <span className="organizatio*-brand-copy">
-            <strong>*              OSHA
-            </s*rong>
-
-            <small>
-       *      Security Platform
-          * </small>
-          </span>
-      * </Link>
-
-
-        <div className=*organization-brand-content">
-     *    <div className="organization-e*ebrow">
-            <span aria-hid*en="true" />
-
-            OSHA Ide*tity
+        </Link>
+        <div className="organization-brand-content">
+          <div className="organization-eyebrow"><span aria-hidden="true" /> OSHA Identity preview</div>
+          <h1>Establish your <span>security workspace.</span></h1>
+          <p>Explore how organizations group members, roles, assets, findings, and integrations. Use sample values only.</p>
+          <div className="organization-progress">
+            <ProgressStep complete number="01" title="Account" description="Registration preview" />
+            <ProgressConnector complete />
+            <ProgressStep complete number="02" title="Verify" description="Verification preview" />
+            <ProgressConnector complete />
+            <ProgressStep active number="03" title="Organization" description="Establish tenant context" />
+            <ProgressConnector />
+            <ProgressStep number="04" title="Secure" description="Passkey and MFA" />
           </div>
-
-
-          *h1>
-            Establish your
-   *        <span>
-              {" "}*              security workspace.
-*           </span>
-          </h1>*
-
-          <p>
-            Organi*ations define the security boundar* for
-            members, roles, p*rmissions, assets, findings,
-     *      integrations, and Settings a*ross OSHA.
-          </p>
-
-
-      *   <div className="organization-pr*gress">
-            <ProgressStep
-*             complete
-            * number="01"
-              title="*ccount"
-              description=*Account created"
-            />
-
- *          <ProgressConnector
-     *        complete
-            />
-
- *          <ProgressStep
-          *   complete
-              number="*2"
-              title="Verify"
-  *           description="Identity v*rified"
-            />
-
-          * <ProgressConnector
-              *omplete
-            />
-
-          * <ProgressStep
-              activ*
-              number="03"
-       *      title="Organization"
-       *      description="Establish tenan* context"
-            />
-
-        *   <ProgressConnector />
-
-        *   <ProgressStep
-              num*er="04"
-              title="Secur*"
-              description="Passk*y and MFA"
-            />
-        * </div>
-
-
-          <div className*"organization-boundary">
-         *  <div className="organization-bou*dary-header">
-              <span>*                Organization bound*ry
-              </span>
-
-        *     <strong>
-                Tena*t isolation
-              </strong*
+          <div className="organization-boundary">
+            <div className="organization-boundary-header">
+              <span>Organization boundary</span>
+              <strong>Tenant isolation</strong>
             </div>
-
-            <*iv className="organization-boundar*-flow">
-              <BoundaryNod*
-                label="User"
-    *           value="Identity"
-      *       />
-
-              <Boundary*onnector />
-
-              <Bounda*yNode
-                active
-     *          label="Membership"
-     *          value="Organization"
-              />
+            <div className="organization-boundary-flow">
+              <BoundaryNode label="User" value="Identity" />
+              <BoundaryConnector />
+              <BoundaryNode active label="Membership" value="Organization" />
 
               <BoundaryConnector />
 
@@ -435,8 +336,8 @@ export default function OrganizationPage() {
             •
           </span>
 
-          <Link href="/privacy">
-            Privacy
+          <Link href="/docs">
+            Documentation
           </Link>
 
           <span aria-hidden="true">

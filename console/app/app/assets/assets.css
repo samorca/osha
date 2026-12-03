@@ -1,0 +1,36 @@
+.assets-page {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.assets-page-header, .assets-header-actions, .assets-type-tabs, .assets-toolbar,
+.assets-toolbar-actions, .assets-filter-grid, .assets-filter-footer,
+.assets-pagination, .assets-bulk-bar, .assets-table-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.assets-page-header, .assets-toolbar, .assets-pagination { justify-content: space-between; }
+.assets-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  gap: 12px;
+}
+.assets-summary-card, .assets-filter-panel, .assets-table-panel {
+  min-width: 0;
+  padding: 16px;
+  background: white;
+  border: 1px solid #d6dfe7;
+  border-radius: 12px;
+}
+.assets-summary-card strong, .assets-asset-name strong { display: block; }
+.assets-table-scroll { width: 100%; overflow-x: auto; }
+.assets-table { border-collapse: collapse; width: 100%; }
+.assets-table th, .assets-table td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #d6dfe7;
+}
+.assets-type-tabs .is-active { background: #dcefe9; color: #183d33; }
+.assets-visually-hidden { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }

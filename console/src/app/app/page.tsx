@@ -6,7 +6,7 @@ import {
   ROUTES,
 } from "@/app/routes";
 
-import "./overview.css";
+import overviewStyles from "./overview.css?inline";
 
 
 const postureMetrics = [
@@ -18,7 +18,7 @@ const postureMetrics = [
     detail: "Open across all environments",
     icon: "!",
     tone: "critical",
-    to: `${ROUTES.app.findings}?severity=critical`,
+    to: "/preview/findings?severity=critical",
   },
   {
     label: "High findings",
@@ -28,7 +28,7 @@ const postureMetrics = [
     detail: "Open across all environments",
     icon: "↑",
     tone: "high",
-    to: `${ROUTES.app.findings}?severity=high`,
+    to: "/preview/findings?severity=high",
   },
   {
     label: "Security assets",
@@ -38,7 +38,7 @@ const postureMetrics = [
     detail: "Discovered in the last 30 days",
     icon: "◇",
     tone: "asset",
-    to: ROUTES.infrastructure.resources,
+    to: "/preview/assets",
   },
   {
     label: "Exposure score",
@@ -48,12 +48,12 @@ const postureMetrics = [
     detail: "Prioritized organizational risk",
     icon: "◎",
     tone: "exposure",
-    to: ROUTES.app.findings,
+    to: "/preview/findings",
   },
 ] as const;
 
 
-const priorityFindings = [
+export const priorityFindings = [
   {
     id: "FIND-1042",
     title: "Production database exposed publicly",
@@ -85,7 +85,7 @@ const priorityFindings = [
     age: "8h",
   },
   {
-    id: "FIND-1017",
+    id: "FIND-1016",
     title: "Cloud audit logging disabled",
     asset: "aws-prod-security",
     assetType: "Cloud account",
@@ -97,7 +97,7 @@ const priorityFindings = [
 ] as const;
 
 
-const openIncidents = [
+export const openIncidents = [
   {
     id: "INC-1042",
     title: "Exposed production database",
@@ -196,6 +196,7 @@ const recentActivity = [
 export default function OverviewPage() {
   return (
     <div className="overview-page">
+      <style>{overviewStyles}</style>
       <header className="overview-page-header">
         <div>
           <span className="overview-page-eyebrow">
@@ -231,7 +232,7 @@ export default function OverviewPage() {
 
           <Link
             className="overview-primary-action"
-            to={ROUTES.app.findings}
+            to="/preview/findings"
           >
             Review findings
 
@@ -433,7 +434,7 @@ export default function OverviewPage() {
             description="Current exposure distribution"
             title="Risk by environment"
           >
-            <Link to={ROUTES.infrastructure.resources}>
+            <Link to="/preview/assets">
               View assets
             </Link>
           </PanelHeader>
@@ -498,7 +499,7 @@ export default function OverviewPage() {
             description="Prioritized by exposure and context"
             title="Needs your attention"
           >
-            <Link to={ROUTES.app.findings}>
+            <Link to="/preview/findings">
               View all findings
             </Link>
           </PanelHeader>
@@ -551,7 +552,7 @@ export default function OverviewPage() {
                       <td>
                         <Link
                           className="overview-finding-title"
-                          to={ROUTES.app.findings}
+                          to={`/preview/findings/${finding.id}`}
                         >
                           <strong>
                             {finding.title}
@@ -597,7 +598,7 @@ export default function OverviewPage() {
                         <Link
                           aria-label={`Open ${finding.id}`}
                           className="overview-row-action"
-                          to={ROUTES.app.findings}
+                          to={`/preview/findings/${finding.id}`}
                         >
                           →
                         </Link>
@@ -616,7 +617,7 @@ export default function OverviewPage() {
             description="Finding lifecycle progress"
             title="Remediation"
           >
-            <Link to={ROUTES.app.findings}>
+            <Link to="/preview/findings">
               Details
             </Link>
           </PanelHeader>
@@ -704,7 +705,7 @@ export default function OverviewPage() {
             description="Active security investigations"
             title="Open incidents"
           >
-            <Link to={ROUTES.incidents.root}>
+            <Link to="/preview/incidents">
               View incidents
             </Link>
           </PanelHeader>
@@ -715,7 +716,7 @@ export default function OverviewPage() {
               (incident) => (
                 <Link
                   className="overview-incident-row"
-                  to={`${ROUTES.incidents.root}/${incident.id}`}
+                  to={`/preview/incidents/${incident.id}`}
                   key={incident.id}
                 >
                   <SeverityBadge
@@ -760,8 +761,8 @@ export default function OverviewPage() {
             description="Connector synchronization"
             title="Integration health"
           >
-            <Link to={ROUTES.sources.integrations}>
-              Manage
+            <Link to="/preview/integrations">
+              Explore
             </Link>
           </PanelHeader>
 

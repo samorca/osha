@@ -35,17 +35,6 @@ export function Hero() {
         className="landing-hero-grid"
       />
 
-      <div
-        aria-hidden="true"
-        className="landing-hero-glow landing-hero-glow-left"
-      />
-
-      <div
-        aria-hidden="true"
-        className="landing-hero-glow landing-hero-glow-right"
-      />
-
-
       <div className="landing-hero-inner">
         <div className="landing-hero-copy">
           <div className="landing-hero-eyebrow">
@@ -151,7 +140,7 @@ export function Hero() {
 
             <span className="landing-hero-live">
               <span aria-hidden="true" />
-              Operational
+              Workflow preview
             </span>
           </div>
 

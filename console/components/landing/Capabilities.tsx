@@ -1,4 +1,5 @@
 import Link from "./Link";
+import { Boxes, Radar, ScanLine, ShieldAlert, Siren, Workflow, type LucideIcon } from "lucide-react";
 
 
 const workflowSteps = [
@@ -38,7 +39,7 @@ const workflowSteps = [
 const capabilities = [
   {
     number: "01",
-    icon: "◎",
+    icon: Radar,
     title: "Findings",
     description:
       "Normalize security signals into a consistent workflow for prioritization, ownership, investigation, and remediation.",
@@ -52,7 +53,7 @@ const capabilities = [
   },
   {
     number: "02",
-    icon: "◇",
+    icon: Boxes,
     title: "Assets",
     description:
       "Build a security-oriented inventory across applications, infrastructure, cloud resources, identities, and services.",
@@ -66,7 +67,7 @@ const capabilities = [
   },
   {
     number: "03",
-    icon: "△",
+    icon: ShieldAlert,
     title: "Vulnerabilities",
     description:
       "Prioritize vulnerabilities using exposure, exploitability, environment, asset importance, and remediation status.",
@@ -80,11 +81,11 @@ const capabilities = [
   },
   {
     number: "04",
-    icon: "⌁",
+    icon: ScanLine,
     title: "Scans",
     description:
       "Create, schedule, monitor, and review supported security assessments without losing the context around their results.",
-    href: "/settings/advanced",
+    href: "/docs#scanning",
     accent: "violet",
     highlights: [
       "Scheduled",
@@ -94,7 +95,7 @@ const capabilities = [
   },
   {
     number: "05",
-    icon: "!",
+    icon: Siren,
     title: "Incidents",
     description:
       "Escalate important findings into structured investigations with responders, timelines, assets, evidence, and actions.",
@@ -108,7 +109,7 @@ const capabilities = [
   },
   {
     number: "06",
-    icon: "↯",
+    icon: Workflow,
     title: "Automation",
     description:
       "Turn security events into controlled workflows for notification, assignment, escalation, and operational response.",
@@ -136,6 +137,7 @@ export function Capabilities({
 } = {}) {
   const showWorkflow = view !== "product";
   const showProduct = view !== "solutions";
+  const Heading = view === "all" ? "h2" : "h1";
   const headingId =
     view === "product"
       ? "product-capabilities-title"
@@ -146,7 +148,7 @@ export function Capabilities({
   return (
     <section
       aria-labelledby={headingId}
-      className="capabilities-section"
+      className={`capabilities-section capabilities-${view}`}
       id="capabilities"
     >
       <div className="capabilities-inner">
@@ -159,13 +161,13 @@ export function Capabilities({
                   : "The platform"}
               </span>
 
-              <h2 id={headingId}>
+              <Heading id={headingId}>
                 From security signal
                 <span>
                   {" "}
                   to remediation.
                 </span>
-              </h2>
+              </Heading>
 
               <p>
                 Bring fragmented security data together,
@@ -229,13 +231,13 @@ export function Capabilities({
                   Product capabilities
                 </span>
 
-                <h2 id={view === "product" ? headingId : undefined}>
+                <Heading id={view === "product" ? headingId : undefined}>
                   Everything connected
                   <span>
                     {" "}
                     to the risk.
                   </span>
-                </h2>
+                </Heading>
               </div>
 
               <p>
@@ -411,7 +413,7 @@ export function Capabilities({
 
 type CapabilityCardProps = {
   number: string;
-  icon: string;
+  icon: LucideIcon;
   title: string;
   description: string;
   href: string;
@@ -428,7 +430,7 @@ type CapabilityCardProps = {
 
 function CapabilityCard({
   number,
-  icon,
+  icon: Icon,
   title,
   description,
   href,
@@ -445,7 +447,7 @@ function CapabilityCard({
           aria-hidden="true"
           className="capability-card-icon"
         >
-          {icon}
+          <Icon size={20} />
         </span>
 
         <span className="capability-card-number">

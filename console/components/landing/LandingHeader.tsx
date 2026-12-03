@@ -22,6 +22,10 @@ const navigation = [
     href: "/security",
   },
   {
+    label: "Preview",
+    href: "/preview",
+  },
+  {
     label: "Docs",
     href: "/docs",
   },
@@ -269,10 +273,10 @@ export function LandingHeader() {
 
           <div>
             <Link
-              href="/#security"
+              href="/docs/installation"
               onClick={closeMobileMenu}
             >
-              Privacy
+              Installation
             </Link>
 
             <Link

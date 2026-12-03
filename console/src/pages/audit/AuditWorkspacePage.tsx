@@ -28,7 +28,7 @@ const SECTION_TITLES: Record<AuditWorkspaceSection, string> = {
   retention: "Retention",
 };
 
-function AuditWorkspacePage({
+export default function AuditWorkspacePage({
   section,
 }: AuditWorkspacePageProps) {
   return (

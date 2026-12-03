@@ -13,7 +13,7 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="landing-page">
+    <main className="landing-page">
       <Hero />
 
       <PlatformPreview />
@@ -23,6 +23,6 @@ export default function HomePage() {
       <SecuritySection />
 
       <CTA />
-    </div>
+    </main>
   );
 }

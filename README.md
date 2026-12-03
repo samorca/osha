@@ -63,6 +63,12 @@ collector publicly.
 
 ### Dashboards
 
+The public [installation guide](http://localhost:5723/docs/installation) covers
+Compose and frontend-only development. The [preview directory](http://localhost:5723/preview)
+links to sample workspace screens; these are separate from the operational
+routes below. The signup tour demonstrates email verification, organization
+setup, and security enrollment without creating an account or enrolling credentials.
+
 | Workspace | Route | What operators can inspect |
 | --- | --- | --- |
 | Operations overview | [`/app`](http://localhost:5723/app) | Recent persisted CPU, memory, storage, and network samples; resource gauges; model-family coverage; incidents and response-plan state. |

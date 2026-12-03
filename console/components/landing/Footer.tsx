@@ -48,16 +48,12 @@ const footerGroups = [
         href: "/audit/exports",
       },
       {
-        label: "API",
-        href: "/docs",
-      },
-      {
-        label: "Webhooks",
+        label: "API settings",
         href: "/settings/api",
       },
       {
         label: "Identity",
-        href: "/security",
+        href: "/security/identity",
       },
     ],
   },
@@ -70,16 +66,16 @@ const footerGroups = [
         href: "/docs",
       },
       {
-        label: "API Documentation",
-        href: "/docs",
+        label: "Installation",
+        href: "/docs/installation",
       },
       {
-        label: "Guides",
+        label: "Solutions workflow",
         href: "/solutions",
       },
       {
-        label: "Changelog",
-        href: "/docs",
+        label: "Development previews",
+        href: "/preview",
       },
     ],
   },
@@ -92,50 +88,35 @@ const footerGroups = [
         href: "/security",
       },
       {
-        label: "Trust Center",
-        href: "/security",
+        label: "Security architecture",
+        href: "/#security",
       },
       {
-        label: "Responsible Disclosure",
-        href: "/security",
+        label: "Security policies",
+        href: "/security/policies",
       },
     ],
   },
 
   {
-    title: "Company",
+    title: "Get started",
     links: [
       {
-        label: "About",
+        label: "Home",
         href: "/",
       },
       {
-        label: "Contact",
-        href: "/#landing-cta-title",
+        label: "Sign in",
+        href: "/login",
       },
       {
-        label: "Pricing",
+        label: "Onboarding preview",
         href: "/signup",
       },
     ],
   },
 ] as const;
 
-
-const legalLinks = [
-  {
-    label: "Privacy",
-    href: "/#security",
-  },
-  {
-    label: "Terms",
-    href: "/#security",
-  },
-  {
-    label: "Cookie Policy",
-    href: "/#security",
-  },
-] as const;
 
 
 export function Footer() {
@@ -249,24 +230,6 @@ export function Footer() {
           </div>
 
 
-          <nav
-            aria-label="Legal navigation"
-            className="landing-footer-legal"
-          >
-            {legalLinks.map(
-              ({
-                label,
-                href,
-              }) => (
-                <Link
-                  href={href}
-                  key={href}
-                >
-                  {label}
-                </Link>
-              )
-            )}
-          </nav>
         </div>
       </div>
     </footer>

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "../../../../components/landing/Link";
 
 import {
   useState,
@@ -120,7 +120,7 @@ const activity = [
 ] as const;
 
 
-const relatedAssets = [
+export const relatedAssets = [
   {
     id: "ASSET-2041",
     name: "prod-postgres-01",
@@ -190,7 +190,7 @@ export default function FindingDetailPage() {
         aria-label="Breadcrumb"
         className="finding-detail-breadcrumb"
       >
-        <Link href="/app/findings">
+        <Link href="/preview/findings">
           Findings
         </Link>
 
@@ -546,7 +546,7 @@ function OverviewTab({
               </div>
 
               <div>
-                <Link href="/app/assets/ASSET-2041">
+                <Link href="/preview/assets/ASSET-2041">
                   prod-postgres-01
                 </Link>
 
@@ -676,8 +676,7 @@ function OverviewTab({
               <select
                 onChange={(event) => {
                   setStatus(
-                    event.target.value
-                    as FindingStatus
+                    event.target.value as FindingStatus
                   );
                 }}
                 value={status}
@@ -800,7 +799,7 @@ function OverviewTab({
               </span>
             </div>
 
-            <Link href="/app/incidents/INC-1042">
+            <Link href="/preview/incidents/INC-1042">
               Exposed production database
             </Link>
 
@@ -810,7 +809,7 @@ function OverviewTab({
 
             <Link
               className="finding-related-open"
-              href="/app/incidents/INC-1042"
+              href="/preview/incidents/INC-1042"
             >
               Open incident
 
@@ -906,7 +905,7 @@ function AssetsTab() {
           (asset) => (
             <Link
               className="finding-related-asset"
-              href={`/app/assets/${asset.id}`}
+              href={`/preview/assets/${asset.id}`}
               key={asset.id}
             >
               <div className="finding-related-asset-icon">

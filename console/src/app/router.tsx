@@ -21,6 +21,8 @@ import SignupPage from "@/app/signup/page";
 import ProductPage from "@/app/product/page";
 import SolutionsPage from "@/app/solutions/page";
 import DocumentationPage from "@/app/docs/page";
+import InstallationPage from "@/app/docs/InstallationPage";
+import { previewRoute } from "@/app/preview/routes";
 import AppFindingsPage from "@/app/app/findings/page";
 import InfrastructurePage from "@/pages/infrastructure/InfrastructurePage";
 import ResourcesPage from "@/pages/infrastructure/ResourcesPage";
@@ -176,6 +178,19 @@ export const router = createBrowserRouter([
         element: <SignupPage />,
       },
       {
+        path: "/signup/verify-email",
+        lazy: async () => ({ Component: (await import("./signup/verify-email/page")).default }),
+      },
+      {
+        path: "/signup/organization",
+        lazy: async () => ({ Component: (await import("./signup/organization/page")).default }),
+      },
+      {
+        path: "/signup/security",
+        lazy: async () => ({ Component: (await import("./signup/security/page")).default }),
+      },
+      previewRoute,
+      {
         path: "/product",
         element: <ProductPage />,
       },
@@ -187,6 +202,7 @@ export const router = createBrowserRouter([
         path: "/docs",
         element: <DocumentationPage />,
       },
+      { path: "/docs/installation", element: <InstallationPage /> },
     ],
   },
 

@@ -86,9 +86,6 @@
     "node_modules",
     "dist",
     "coverage",
-    "src/app/signup/organization/page.tsx",
-    "src/app/signup/security/page.tsx",
-    "src/app/signup/verify-email/page.tsx",
     "src/app/layout.tsx",
     "src/app/app/layout.tsx"
   ]

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "../../../../components/landing/Link";
 
 import {
   useState,
@@ -451,8 +451,8 @@ export default function SecuritySetupPage() {
             •
           </span>
 
-          <Link href="/privacy">
-            Privacy
+          <Link href="/docs">
+            Documentation
           </Link>
 
           <span aria-hidden="true">
@@ -488,7 +488,7 @@ export default function SecuritySetupPage() {
 
           <header className="security-setup-heading">
             <span>
-              Final step
+              Development preview · Final step
             </span>
 
             <h2 id="security-setup-title">
@@ -496,8 +496,7 @@ export default function SecuritySetupPage() {
             </h2>
 
             <p>
-              Choose a strong authentication method.
-              Passkeys are recommended.
+              Explore passkey and authenticator setup. No real credentials are enrolled.
             </p>
           </header>
 
@@ -955,9 +954,9 @@ export default function SecuritySetupPage() {
 
             <Link
               className="security-setup-continue"
-              href="/app"
+              href="/preview"
             >
-              Enter OSHA
+              Explore sample workspace
 
               <span aria-hidden="true">
                 →

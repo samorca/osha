@@ -117,7 +117,7 @@ export function SecuritySection() {
 
             <Link
               className="security-section-link"
-              href="/#security"
+              href="/security"
             >
               Explore security
 
@@ -352,9 +352,9 @@ export function SecuritySection() {
           </p>
 
           <Link
-            href="/#security"
+            href="/security/policies"
           >
-            Trust center
+            Explore policies
             <span aria-hidden="true">
               →
             </span>

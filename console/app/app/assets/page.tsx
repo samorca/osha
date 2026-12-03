@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "../../../components/landing/Link";
 
 import {
   useMemo,
@@ -42,7 +42,7 @@ type TypeFilter =
   | AssetType;
 
 
-const assets: Asset[] = [
+export const assets: Asset[] = [
   {
     id: "ASSET-2041",
     name: "prod-postgres-01",
@@ -552,9 +552,9 @@ export default function AssetsPage() {
 
           <Link
             className="assets-primary-action"
-            href="/app/integrations"
+            href="/preview/integrations"
           >
-            Connect source
+            Explore integrations
 
             <span aria-hidden="true">
               +
@@ -1102,7 +1102,7 @@ export default function AssetsPage() {
                       <td>
                         <Link
                           className="assets-asset-name"
-                          href={`/app/assets/${asset.id}`}
+                          href={`/preview/assets/${asset.id}`}
                         >
                           <AssetIcon
                             type={
@@ -1201,7 +1201,7 @@ export default function AssetsPage() {
                         <Link
                           aria-label={`Open ${asset.name}`}
                           className="assets-row-action"
-                          href={`/app/assets/${asset.id}`}
+                          href={`/preview/assets/${asset.id}`}
                         >
                           →
                         </Link>

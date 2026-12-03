@@ -302,9 +302,7 @@ export default function LoginPage() {
                   Password
                 </span>
 
-                <Link to="/forgot-password">
-                  Forgot password?
-                </Link>
+                <span>Preview only</span>
               </span>
 
 
@@ -435,22 +433,14 @@ export default function LoginPage() {
 
 
           <div className="login-help">
-            <Link to="/#platform">
-              Need help signing in?
+            <Link to="/docs/installation">
+              Local installation guide
             </Link>
           </div>
 
 
           <p className="login-legal">
-            By continuing, you agree to the{" "}
-            <Link to="/#security">
-              Terms
-            </Link>{" "}
-            and acknowledge the{" "}
-            <Link to="/#security">
-              Privacy Policy
-            </Link>
-            .
+            Local preview access is not authentication. Use sample values only.
           </p>
         </div>
       </section>
